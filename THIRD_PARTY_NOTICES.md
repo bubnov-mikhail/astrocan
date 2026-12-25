@@ -9,6 +9,40 @@ Where a component is offered under more than one license, Astrocan uses it under
 
 gphoto2, FFmpeg, and LibRaw are not included in this file. Astrocan starts them as separate programs, and they are installed separately by the user.
 
+## Debug media
+
+These clips are included in the application so the interface can be checked without a camera. They were cropped, scaled, and otherwise adapted for the debug stream.
+
+### Moon: Moon Close Up (Free to Use Stock Video Footage)
+
+- Author: Jeffrey Beach
+- License: Creative Commons Attribution 3.0 Unported
+- License URL: https://creativecommons.org/licenses/by/3.0/
+- Source: https://commons.wikimedia.org/wiki/File:Moon_Close_Up_(Free_to_Use_Stock_Video_Footage).webm
+- Changes: stabilized, cropped to 3:2, scaled, and given smooth focus ramps with two sharpness peaks.
+
+### Jupiter: Jupiter-HubbleSpaceTelescope-Animation-20190823
+
+- Author: NASA, ESA, A. Simon (Goddard Space Flight Center), M.H. Wong (University of California, Berkeley), and L. Hustak (STScI)
+- Source: https://commons.wikimedia.org/wiki/File:Jupiter-HubbleSpaceTelescope-Animation-20190823.webm
+- Changes: cropped, scaled, animated left to right, and given seeing, sensor noise, and two moons.
+
+### Saturn: Saturn - HST 2019-06-20 full size
+
+- Author: NASA, ESA, A. Simon (Goddard Space Flight Center), M.H. Wong (UC Berkeley), OPAL Team
+- License: Creative Commons Attribution 4.0 International
+- License URL: https://creativecommons.org/licenses/by/4.0/
+- Source: https://commons.wikimedia.org/wiki/File:Saturn_-_HST_2019-06-20_full_size.jpg
+- Changes: cropped, scaled, animated across the frame, and given seeing and sensor noise.
+
+### Mars: Mars at Closest Approach 2016
+
+- Author: Jesús Santos Garzás / APOD Videos
+- License: Creative Commons Attribution 3.0 Unported
+- License URL: https://creativecommons.org/licenses/by/3.0/
+- Source: https://commons.wikimedia.org/wiki/File:Mars_at_Closest_Approach_2016.webm
+- Changes: cropped, scaled, and animated left to right.
+
 ## MIT
 
 ### @tauri-apps/api 2.13.0

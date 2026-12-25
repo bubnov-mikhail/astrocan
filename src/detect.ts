@@ -38,7 +38,18 @@ type History = {
   missed: number;
 };
 
-const DETECT_WIDTH = 640;
+const DETECT_WIDTH = 320;
+const MAX_DETECTIONS = 5;
+const DETECT_BUDGET_MS = 100;
+
+let detectCanvas: HTMLCanvasElement | null = null;
+
+function detectionCanvas(width: number, height: number): CanvasRenderingContext2D | null {
+  if (!detectCanvas) detectCanvas = document.createElement("canvas");
+  if (detectCanvas.width !== width) detectCanvas.width = width;
+  if (detectCanvas.height !== height) detectCanvas.height = height;
+  return detectCanvas.getContext("2d", { willReadFrequently: true });
+}
 
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
@@ -52,17 +63,16 @@ export function detectSources(
   source: CanvasImageSource,
   frameW: number,
   frameH: number,
+  target?: TrackTarget,
 ): Detection[] {
   if (!frameW || !frameH) return [];
   const scale = Math.min(1, DETECT_WIDTH / frameW);
   const w = Math.max(8, Math.round(frameW * scale));
   const h = Math.max(8, Math.round(frameH * scale));
-  const canvas = document.createElement("canvas");
-  canvas.width = w;
-  canvas.height = h;
-  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  const ctx = detectionCanvas(w, h);
   if (!ctx) return [];
   ctx.drawImage(source, 0, 0, w, h);
+  const deadline = performance.now() + DETECT_BUDGET_MS;
   const pixels = ctx.getImageData(0, 0, w, h).data;
   const gray = new Uint8Array(w * h);
   const hist = new Uint32Array(256);
@@ -91,6 +101,7 @@ export function detectSources(
   const blobs: Blob[] = [];
   const stack: number[] = [];
   for (let y = 0; y < h; y += 1) {
+    if (performance.now() >= deadline) break;
     for (let x = 0; x < w; x += 1) {
       const start = y * w + x;
       if (seen[start] || gray[start] < threshold) continue;
@@ -106,6 +117,7 @@ export function detectSources(
       let maxy = y;
       let blobPeak = 0;
       while (stack.length) {
+        if (performance.now() >= deadline) break;
         const idx = stack.pop() as number;
         const cx = idx % w;
         const cy = (idx / w) | 0;
@@ -142,9 +154,9 @@ export function detectSources(
   const planetMin = Math.max(10, minSide * 0.035);
   const detections: Detection[] = [];
   blobs
-    .sort((a, b) => b.area - a.area)
-    .slice(0, 24)
-    .forEach((blob, index) => {
+    .sort((a, b) => b.peak - a.peak || b.area - a.area)
+    .forEach((blob) => {
+      if (detections.length >= MAX_DETECTIONS) return;
       const span = Math.max(blob.w, blob.h);
       const compact = blob.area / Math.max(1, blob.w * blob.h);
       let kind: TrackTarget = "star";
@@ -153,8 +165,9 @@ export function detectSources(
       } else if (blob.peak < starPeak || compact < 0.28) {
         return;
       }
+      if (target && kind !== target && !(target === "satellite" && kind === "star")) return;
       detections.push({
-        id: index + 1,
+        id: detections.length + 1,
         kind,
         cx: blob.cx / scale,
         cy: blob.cy / scale,

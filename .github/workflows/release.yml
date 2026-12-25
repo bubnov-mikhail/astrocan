@@ -45,6 +45,9 @@ jobs:
       - name: Sync version from VERSION
         run: npm run sync-version
 
+      - name: Check bundled debug clips
+        run: node scripts/check-debug-media.mjs
+
       - name: Build macOS app
         run: npm run tauri build
 

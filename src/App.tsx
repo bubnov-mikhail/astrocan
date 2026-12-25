@@ -21,6 +21,11 @@ import {
   stopLiveCapture,
 } from "./backend";
 import { DEBUG_CLIPS, debugClipById, type DebugClipId } from "./debug";
+import { Select } from "./Select";
+
+function optionsFrom(values: string[]) {
+  return values.map((value) => ({ value, label: value }));
+}
 import {
   cropToDataUrl,
   detectSources,
@@ -99,50 +104,42 @@ function ParamEditor({
       <div className="grid-2">
         <label className="field">
           ISO
-          <select
+          <Select
             value={params.iso}
             disabled={disabled}
-            onChange={(e) => onChange({ ...params, iso: e.target.value })}
-          >
-            {choices.iso.map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
+            options={optionsFrom(choices.iso)}
+            onChange={(iso) => onChange({ ...params, iso })}
+          />
         </label>
         <label className="field">
           Выдержка
-          <select
+          <Select
             value={params.shutter}
             disabled={disabled}
-            onChange={(e) => onChange({ ...params, shutter: e.target.value })}
-          >
-            {choices.shutter.map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
+            options={optionsFrom(choices.shutter)}
+            onChange={(shutter) => onChange({ ...params, shutter })}
+          />
         </label>
         <label className="field">
           Баланс белого
-          <select
+          <Select
             value={params.whiteBalance}
             disabled={disabled}
-            onChange={(e) => onChange({ ...params, whiteBalance: e.target.value })}
-          >
-            {choices.whiteBalance.map((v) => (
-              <option key={v}>{v}</option>
-            ))}
-          </select>
+            options={optionsFrom(choices.whiteBalance)}
+            onChange={(whiteBalance) => onChange({ ...params, whiteBalance })}
+          />
         </label>
         <label className="field">
           Цвет
-          <select
+          <Select
             value={params.mono ? "mono" : "color"}
             disabled={disabled}
-            onChange={(e) => onChange({ ...params, mono: e.target.value === "mono" })}
-          >
-            <option value="color">Цветной</option>
-            <option value="mono">Чёрно-белый</option>
-          </select>
+            options={[
+              { value: "color", label: "Цветной" },
+              { value: "mono", label: "Чёрно-белый" },
+            ]}
+            onChange={(color) => onChange({ ...params, mono: color === "mono" })}
+          />
         </label>
       </div>
       <button className="btn wide" style={{ marginTop: 8 }} disabled={disabled} onClick={onApply}>
@@ -181,6 +178,7 @@ export default function App() {
   const debugClipIdRef = useRef<DebugClipId | null>(null);
   const beeperRef = useRef<FocusBeeper | null>(null);
   const referenceSharpness = useRef<number | null>(null);
+  const detectBusyRef = useRef(false);
   const trackerRef = useRef(new SourceTracker());
   const stabilizerRef = useRef(new TrackStabilizer());
   const selectedIdRef = useRef<number | null>(null);
@@ -403,15 +401,22 @@ export default function App() {
   useEffect(() => {
     if (!trackingOn || !fullFrame) return;
     let cancelled = false;
-    const image = new Image();
-    image.onload = () => {
-      if (cancelled) return;
+    const run = () => {
+      if (cancelled || detectBusyRef.current) return;
+      const image = fullImageRef.current;
+      if (!image?.complete) return;
       const frameW = image.naturalWidth;
       const frameH = image.naturalHeight;
       if (!frameW || !frameH) return;
+      detectBusyRef.current = true;
       setFrameSize({ w: frameW, h: frameH });
-      const found = trackerRef.current.update(detectSources(image, frameW, frameH), frameW);
-      const visible = found.filter((item) => item.kind === trackingRef.current.target);
+      const found = trackerRef.current.update(
+        detectSources(image, frameW, frameH, trackingRef.current.target),
+        frameW,
+      );
+      const visible = found
+        .filter((item) => item.kind === trackingRef.current.target)
+        .slice(0, 5);
       const smoothed = visible.map((item) => {
         const prev = overlaySmoothRef.current.get(item.id);
         if (!prev) {
@@ -514,10 +519,18 @@ export default function App() {
           frameH,
         });
       }
+      detectBusyRef.current = false;
     };
-    image.src = fullFrame;
+    const image = fullImageRef.current;
+    if (image?.complete && image.naturalWidth) {
+      run();
+    } else {
+      image?.addEventListener("load", run, { once: true });
+    }
     return () => {
       cancelled = true;
+      detectBusyRef.current = false;
+      image?.removeEventListener("load", run);
     };
   }, [trackingOn, fullFrame, selectedId, settings?.trackingTarget, settings?.trackingMargin]);
 
@@ -653,22 +666,23 @@ export default function App() {
               </label>
               <label className="field">
                 Объект
-                <select
+                <Select
                   value={settings.trackingTarget}
                   disabled={!settings.trackingEnabled}
-                  onChange={(e) => {
+                  options={[
+                    { value: "planet", label: "Планеты" },
+                    { value: "star", label: "Звёзды" },
+                    { value: "satellite", label: "Спутники" },
+                  ]}
+                  onChange={(trackingTarget) => {
                     setSelectedId(null);
                     stabilizerRef.current.reset();
                     persist({
                       ...settings,
-                      trackingTarget: e.target.value as TrackTarget,
+                      trackingTarget: trackingTarget as TrackTarget,
                     });
                   }}
-                >
-                  <option value="planet">Планеты</option>
-                  <option value="star">Звёзды</option>
-                  <option value="satellite">Спутники</option>
-                </select>
+                />
               </label>
               <label className="field tracking-margin">
                 Поля
@@ -727,13 +741,14 @@ export default function App() {
             <div className="grid-2">
               <label className="field">
                 Длительность
-                <select
+                <Select
                   value={settings.liveCaptureMode}
-                  onChange={(e) => persist({ ...settings, liveCaptureMode: e.target.value })}
-                >
-                  <option value="seconds">Секунды</option>
-                  <option value="frames">Кадры</option>
-                </select>
+                  options={[
+                    { value: "seconds", label: "Секунды" },
+                    { value: "frames", label: "Кадры" },
+                  ]}
+                  onChange={(liveCaptureMode) => persist({ ...settings, liveCaptureMode })}
+                />
               </label>
               {settings.liveCaptureMode === "frames" ? (
                 <label className="field">
@@ -762,40 +777,37 @@ export default function App() {
               )}
               <label className="field">
                 Видео
-                <select
+                <Select
                   value={settings.videoCompressed ? "compressed" : "raw"}
-                  onChange={(e) =>
-                    persist({ ...settings, videoCompressed: e.target.value === "compressed" })
+                  options={[
+                    { value: "compressed", label: "Со сжатием" },
+                    { value: "raw", label: "Без сжатия" },
+                  ]}
+                  onChange={(video) =>
+                    persist({ ...settings, videoCompressed: video === "compressed" })
                   }
-                >
-                  <option value="compressed">Со сжатием</option>
-                  <option value="raw">Без сжатия</option>
-                </select>
+                />
               </label>
               {settings.videoCompressed ? (
                 <label className="field">
                   Кодек
-                  <select
+                  <Select
                     value={settings.videoCodec}
-                    onChange={(e) => persist({ ...settings, videoCodec: e.target.value })}
-                  >
-                    {codecs.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.label}
-                      </option>
-                    ))}
-                  </select>
+                    options={codecs.map((c) => ({ value: c.id, label: c.label }))}
+                    onChange={(videoCodec) => persist({ ...settings, videoCodec })}
+                  />
                 </label>
               ) : (
                 <label className="field">
                   Контейнер
-                  <select
+                  <Select
                     value={settings.videoCodec === "tiffseq" ? "tiffseq" : "avi"}
-                    onChange={(e) => persist({ ...settings, videoCodec: e.target.value })}
-                  >
-                    <option value="avi">AVI rawvideo</option>
-                    <option value="tiffseq">TIFF-последовательность</option>
-                  </select>
+                    options={[
+                      { value: "avi", label: "AVI rawvideo" },
+                      { value: "tiffseq", label: "TIFF-последовательность" },
+                    ]}
+                    onChange={(videoCodec) => persist({ ...settings, videoCodec })}
+                  />
                 </label>
               )}
             </div>
@@ -806,27 +818,31 @@ export default function App() {
             <div className="grid-2">
               <label className="field">
                 Пауза после зеркала
-                <select
-                  value={settings.mirrorDelaySec}
-                  onChange={(e) => persist({ ...settings, mirrorDelaySec: Number(e.target.value) })}
-                >
-                  <option value={1}>1 с</option>
-                  <option value={3}>3 с</option>
-                  <option value={5}>5 с</option>
-                  <option value={10}>10 с</option>
-                </select>
+                <Select
+                  value={String(settings.mirrorDelaySec)}
+                  options={[
+                    { value: "1", label: "1 с" },
+                    { value: "3", label: "3 с" },
+                    { value: "5", label: "5 с" },
+                    { value: "10", label: "10 с" },
+                  ]}
+                  onChange={(mirrorDelaySec) =>
+                    persist({ ...settings, mirrorDelaySec: Number(mirrorDelaySec) })
+                  }
+                />
               </label>
               <label className="field">
                 Формат фото
-                <select
+                <Select
                   value={settings.photoFormat}
-                  onChange={(e) => persist({ ...settings, photoFormat: e.target.value })}
-                >
-                  <option value="jpeg">JPEG</option>
-                  <option value="raw">RAW</option>
-                  <option value="fits">FITS для Siril</option>
-                  <option value="tiff">TIFF 16 бит</option>
-                </select>
+                  options={[
+                    { value: "jpeg", label: "JPEG" },
+                    { value: "raw", label: "RAW" },
+                    { value: "fits", label: "FITS для Siril" },
+                    { value: "tiff", label: "TIFF 16 бит" },
+                  ]}
+                  onChange={(photoFormat) => persist({ ...settings, photoFormat })}
+                />
               </label>
               <label className="field">
                 Кадров в серии

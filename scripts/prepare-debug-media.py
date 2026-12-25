@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Download source clips and prepare looped debug videos for Astrocan."""
+"""Download openly licensed source clips and prepare looped debug videos for Astrocan."""
 
 from __future__ import annotations
 
@@ -17,14 +17,12 @@ OUT = ROOT / "public" / "debug-media"
 SRC = Path("/tmp/astrocan-src")
 
 SOURCES = {
+    "moon-close.webm": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Moon_Close_Up_%28Free_to_Use_Stock_Video_Footage%29.webm",
     "jupiter.webm": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Jupiter-HubbleSpaceTelescope-Animation-20190823.webm",
     "saturn-hst-2019-full.jpg": "https://upload.wikimedia.org/wikipedia/commons/5/53/Saturn_-_HST_2019-06-20_full_size.jpg",
     "mars-2016.webm": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Mars_at_Closest_Approach_2016.webm",
 }
 
-MOON_SOURCE_URL = "https://rutube.ru/video/6f36f858e7a46de160ec7dc98eb454c2/"
-MOON_SOURCE_NAME = "moon-focus-rutube.mp4"
-MOON_START = 6 * 60 + 7
 MOON_DURATION = 13.0
 
 W, H, FPS = 960, 640, 15
@@ -56,32 +54,6 @@ def download() -> None:
                 ["curl", "-L", "--fail", "-A", UA, "-o", str(dest), url],
                 check=True,
             )
-    download_moon_source()
-
-
-def download_moon_source() -> None:
-    dest = SRC / MOON_SOURCE_NAME
-    if dest.exists() and dest.stat().st_size > 1000:
-        return
-    for cached in (SRC / "ref" / MOON_SOURCE_NAME, SRC / "candidates" / MOON_SOURCE_NAME):
-        if cached.exists() and cached.stat().st_size > 1000:
-            shutil.copy2(cached, dest)
-            return
-    if not shutil.which("yt-dlp"):
-        raise SystemExit("yt-dlp is required to download the Moon focus source clip")
-    print(f"download {MOON_SOURCE_NAME}")
-    run(
-        [
-            "yt-dlp",
-            "-f",
-            "bv*+ba/b",
-            "--merge-output-format",
-            "mp4",
-            "-o",
-            str(dest),
-            MOON_SOURCE_URL,
-        ]
-    )
 
 
 def extract(src: Path, dest: Path, start: float, duration: float, vf: str) -> None:
@@ -208,15 +180,30 @@ def seeing_warp(img: Image.Image, t: float, amp: float = 1.6) -> Image.Image:
     return out.filter(ImageFilter.GaussianBlur(radius=0.7 + 0.35 * abs(math.sin(t * 3.4))))
 
 
+def moon_centroid(img: Image.Image, threshold: int = 28) -> tuple[float, float]:
+    gray = img.convert("L")
+    width, height = gray.size
+    pixels = gray.load()
+    sx = sy = count = 0
+    for y in range(height):
+        for x in range(width):
+            if pixels[x, y] > threshold:
+                sx += x
+                sy += y
+                count += 1
+    if count == 0:
+        return width / 2, height / 2
+    return sx / count, sy / count
+
+
 def process_moon() -> None:
     frames = SRC / "moon-frames"
-    # 16:9 telescope close-up, cropped to the 3:2 sensor frame.
     extract(
-        SRC / MOON_SOURCE_NAME,
+        SRC / "moon-close.webm",
         frames,
-        start=MOON_START,
+        start=0,
         duration=MOON_DURATION,
-        vf="crop=1620:1080:150:0,scale=960:640",
+        vf="scale=-2:720",
     )
     files = sorted(frames.glob("*.png"))
     out = SRC / "moon-focus"
@@ -226,10 +213,21 @@ def process_moon() -> None:
     for i, path in enumerate(files):
         t = i / FPS
         img = Image.open(path).convert("RGB")
+        cx, cy = moon_centroid(img)
+        # Keep the lunar disk centered while the source clip slowly drifts.
+        canvas = Image.new("RGB", (img.width, img.height), (0, 0, 0))
+        canvas.paste(img, (int(round(img.width / 2 - cx)), int(round(img.height / 2 - cy))))
+        crop_h = img.height
+        crop_w = int(round(crop_h * W / H))
+        left = max(0, (img.width - crop_w) // 2)
+        top = 0
+        framed = canvas.crop((left, top, left + crop_w, top + crop_h)).resize(
+            (W, H), Image.Resampling.LANCZOS
+        )
         sigma = moon_sigma(t)
         if sigma > 0.35:
-            img = img.filter(ImageFilter.GaussianBlur(radius=sigma))
-        img.save(out / path.name)
+            framed = framed.filter(ImageFilter.GaussianBlur(radius=sigma))
+        framed.save(out / path.name)
     encode(out, OUT / "moon-focus.mp4", crf=18)
 
 

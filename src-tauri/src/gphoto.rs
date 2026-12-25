@@ -39,6 +39,7 @@ impl ShellSession {
             .map_err(|e| format!("PTY: {e}"))?;
 
         let mut cmd = CommandBuilder::new(bin);
+        cmd.arg("--force-overwrite");
         cmd.arg("--shell");
         cmd.cwd(&workdir);
         cmd.env("LANG", "C");
@@ -83,14 +84,22 @@ impl ShellSession {
             prompt_re: Regex::new(r"gphoto2:\s*\{.*\}\s*/>\s*$").unwrap(),
         };
         session.read_until_prompt(Duration::from_secs(8))?;
-        let _ = session.command("lcd astrocan-gphoto", Duration::from_secs(3));
+        let lcd = format!("lcd {}", session.workdir.display());
+        let _ = session.command(&lcd, Duration::from_secs(3));
+        clear_preview_files(&session.workdir);
         Ok(session)
     }
 
     pub fn command(&mut self, cmd: &str, timeout: Duration) -> Result<String, String> {
         write!(self.writer, "{cmd}\r").map_err(|e| e.to_string())?;
         self.writer.flush().map_err(|e| e.to_string())?;
-        let output = self.read_until_prompt(timeout)?;
+        let output = match self.read_until_prompt(timeout) {
+            Ok(output) => output,
+            Err(err) => {
+                self.recover_prompt();
+                return Err(err);
+            }
+        };
         if output.to_lowercase().contains("error")
             && (output.contains("***") || output.to_lowercase().contains("error:"))
         {
@@ -102,6 +111,7 @@ impl ShellSession {
     fn read_until_prompt(&mut self, timeout: Duration) -> Result<String, String> {
         let start = Instant::now();
         let mut collected = Vec::new();
+        let mut answered_overwrite = false;
         loop {
             if start.elapsed() > timeout {
                 return Err(format!(
@@ -117,10 +127,21 @@ impl ShellSession {
                 }
             }
             let text = String::from_utf8_lossy(&collected);
+            if !answered_overwrite && is_overwrite_prompt(&text) {
+                write!(self.writer, "y\r").map_err(|e| e.to_string())?;
+                self.writer.flush().map_err(|e| e.to_string())?;
+                answered_overwrite = true;
+            }
             if self.prompt_re.is_match(text.trim_end()) {
                 return Ok(text.to_string());
             }
         }
+    }
+
+    fn recover_prompt(&mut self) {
+        let _ = write!(self.writer, "n\r");
+        let _ = self.writer.flush();
+        let _ = self.read_until_prompt(Duration::from_secs(2));
     }
 }
 
@@ -207,20 +228,16 @@ pub fn find_config_name(list_text: &str, candidates: &[&str]) -> Option<String> 
     None
 }
 
-pub fn newest_jpeg(dir: &Path) -> Option<PathBuf> {
-    let mut files: Vec<_> = fs::read_dir(dir)
-        .ok()?
-        .filter_map(|e| e.ok())
-        .map(|e| e.path())
-        .filter(|p| {
-            p.extension()
-                .and_then(|e| e.to_str())
-                .map(|e| matches!(e.to_ascii_lowercase().as_str(), "jpg" | "jpeg"))
-                .unwrap_or(false)
-        })
-        .collect();
-    files.sort_by_key(|p| fs::metadata(p).and_then(|m| m.modified()).ok());
-    files.pop()
+pub fn clear_preview_files(dir: &Path) {
+    let _ = fs::remove_file(dir.join("capture_preview.jpg"));
+    if let Ok(entries) = fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let name = entry.file_name();
+            if name.to_string_lossy().starts_with("tmpfile") {
+                let _ = fs::remove_file(entry.path());
+            }
+        }
+    }
 }
 
 pub fn usb_link_info(model: &str) -> (Option<String>, Option<String>) {
@@ -254,6 +271,11 @@ pub fn usb_link_info(model: &str) -> (Option<String>, Option<String>) {
         }
     }
     (speed, manufacturer)
+}
+
+fn is_overwrite_prompt(text: &str) -> bool {
+    let lower = text.to_lowercase();
+    lower.contains("overwrite?") && lower.contains("[y|n]")
 }
 
 fn clean_output(text: &str) -> String {

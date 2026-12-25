@@ -37,13 +37,13 @@ brew install gphoto2 ffmpeg libraw
 
 Готовое приложение:
 
-1. Откройте `dist-macos/Astrocan_0.1.0_aarch64.dmg` или `Astrocan.app`.
+1. Откройте `dist-macos/Astrocan_0.1.1_aarch64.dmg` или `Astrocan.app`.
 2. Перетащите Astrocan в «Программы» либо запустите `.app` напрямую.
 3. Подключите камеру по USB и откройте Astrocan.
 
 Сборка подписана локально. Если macOS блокирует первый запуск, откройте приложение через контекстное меню «Открыть».
 
-Без камеры интерфейс можно проверить в браузере после установки для разработки: `npm run dev`, затем `http://localhost:5173`. Ролики отладки в git не хранятся.
+Без камеры интерфейс можно проверить в самом приложении: нажмите статус USB и выберите ролик Луны, Юпитера, Сатурна или Марса. Эти ролики входят в сборку.
 
 ## Установка для разработки
 
@@ -80,15 +80,14 @@ npm run landing
 
 Готовые файлы появятся в `dist-landing/`. В репозитории workflow `.github/workflows/release.yml` собирает DMG по тегу `v*` или ручному запуску, публикует GitHub Release и обновляет GitHub Pages. Для публикации в настройках репозитория источник Pages должен быть GitHub Actions.
 
-Для проверки без камеры подготовьте ролики отладки:
+Ролики отладки уже лежат в `public/debug-media/` и попадают в `.app` и DMG. Пересобрать их можно так:
 
 ```bash
 python3 -m pip install pillow
-brew install yt-dlp
 python3 scripts/prepare-debug-media.py
 ```
 
-Для скрипта нужен Python 3 с Pillow, а также `ffmpeg` и `yt-dlp`.
+Для скрипта нужен Python 3 с Pillow и `ffmpeg`.
 
 ## Credits
 
@@ -113,10 +112,16 @@ Astrocan использует сторонние программы и библ�
 - `serde`, `serde_json`, `chrono`, `dirs`, `parking_lot`, `regex`, `thiserror`, `image`, `base64`, `uuid` — MIT OR Apache-2.0
 - `portable-pty` — MIT
 
+### Ролики отладки
+
+- Луна: [Moon Close Up (Free to Use Stock Video Footage)](https://commons.wikimedia.org/wiki/File:Moon_Close_Up_(Free_to_Use_Stock_Video_Footage).webm), Jeffrey Beach, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Кадр стабилизирован, обрезан и дополнен плавным изменением резкости.
+- Юпитер: [Jupiter-HubbleSpaceTelescope-Animation-20190823](https://commons.wikimedia.org/wiki/File:Jupiter-HubbleSpaceTelescope-Animation-20190823.webm), NASA, ESA, A. Simon, M.H. Wong и L. Hustak / Hubble OPAL.
+- Сатурн: [Saturn - HST 2019-06-20 full size](https://commons.wikimedia.org/wiki/File:Saturn_-_HST_2019-06-20_full_size.jpg), NASA, ESA, A. Simon, M.H. Wong и OPAL Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Марс: [Mars at Closest Approach 2016](https://commons.wikimedia.org/wiki/File:Mars_at_Closest_Approach_2016.webm), Jesús Santos Garzás / APOD Videos, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+
 ### Подготовка роликов отладки
 
 - [Pillow](https://python-pillow.org/)
-- [yt-dlp](https://github.com/yt-dlp/yt-dlp)
 
 ## Лицензия
 

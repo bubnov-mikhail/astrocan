@@ -1,12 +1,12 @@
 {
   "name": "astrocan",
   "private": true,
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
   "scripts": {
     "sync-version": "node scripts/sync-version.mjs",
     "dev": "node scripts/sync-version.mjs && vite",
-    "build": "node scripts/sync-version.mjs && tsc -b && vite build",
+    "build": "node scripts/sync-version.mjs && node scripts/check-debug-media.mjs && tsc -b && vite build",
     "landing": "node scripts/build-landing.mjs",
     "lint": "oxlint",
     "preview": "vite preview",

@@ -15,5 +15,4 @@ dist-ssr
 src-tauri/target
 src-tauri/gen
 Astrocan.app
-public/debug-media/*.mp4
 dist-macos

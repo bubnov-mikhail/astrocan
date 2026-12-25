@@ -12,6 +12,15 @@ pub fn convert_raw_to_fits(raw_path: &Path, fits_path: &Path) -> Result<(), Stri
     result
 }
 
+pub fn convert_raw_to_jpeg(raw_path: &Path, jpeg_path: &Path) -> Result<(), String> {
+    let tiff = decode_raw_to_tiff(raw_path)?;
+    let result = image::open(&tiff)
+        .map_err(|e| format!("JPEG: {e}"))
+        .and_then(|img| img.save(jpeg_path).map_err(|e| e.to_string()));
+    let _ = fs::remove_file(&tiff);
+    result
+}
+
 pub fn convert_raw_to_tiff16(raw_path: &Path, tiff_path: &Path) -> Result<(), String> {
     let decoded = decode_raw_to_tiff(raw_path)?;
     fs::rename(&decoded, tiff_path).or_else(|_| {
@@ -26,27 +35,29 @@ fn decode_raw_to_tiff(raw_path: &Path) -> Result<PathBuf, String> {
         "Для FITS/TIFF нужен LibRaw. Установите: brew install libraw".to_string()
     })?;
     let status = Command::new(&bin)
-        .args(["-T", "-4", "-D", "-t", "0"])
+        .args(["-T", "-4", "-t", "0"])
         .arg(raw_path)
         .status()
         .map_err(|e| format!("Не удалось запустить {}: {e}", bin.display()))?;
     if !status.success() {
         return Err("Не удалось декодировать RAW через LibRaw".into());
     }
-    let tiff = raw_path.with_extension("tiff");
-    if tiff.exists() {
-        Ok(tiff)
-    } else {
-        let alt = raw_path.with_extension("tif");
-        if alt.exists() {
-            Ok(alt)
-        } else {
-            Err("LibRaw не создал TIFF-файл".into())
-        }
-    }
+    decoded_tiff_path(raw_path).ok_or_else(|| "LibRaw не создал TIFF-файл".into())
 }
 
-fn tiff_to_fits(tiff_path: &Path, fits_path: &Path) -> Result<(), String> {
+fn decoded_tiff_path(raw_path: &Path) -> Option<PathBuf> {
+    let mut candidates = vec![
+        raw_path.with_extension("tiff"),
+        raw_path.with_extension("tif"),
+    ];
+    if let Some(name) = raw_path.file_name().and_then(|n| n.to_str()) {
+        candidates.push(raw_path.with_file_name(format!("{name}.tiff")));
+        candidates.push(raw_path.with_file_name(format!("{name}.tif")));
+    }
+    candidates.into_iter().find(|path| path.exists())
+}
+
+pub fn tiff_to_fits(tiff_path: &Path, fits_path: &Path) -> Result<(), String> {
     let img = image::open(tiff_path).map_err(|e| format!("TIFF: {e}"))?;
     let (width, height) = img.dimensions();
     let rgb = img.to_rgb16();

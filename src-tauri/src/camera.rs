@@ -1,7 +1,7 @@
-use crate::fits::{convert_raw_to_fits, convert_raw_to_tiff16};
+use crate::fits::{convert_raw_to_fits, convert_raw_to_jpeg, convert_raw_to_tiff16, tiff_to_fits};
 use crate::gphoto::{
-    detect_camera, find_config_name, newest_jpeg, parse_choices, parse_current, usb_link_info,
-    ShellSession,
+    clear_preview_files, detect_camera, find_config_name, parse_choices, parse_current,
+    usb_link_info, ShellSession,
 };
 use crate::ptp::PtpGuard;
 use crate::settings::{dated_dir, save_settings, CameraParams, Settings};
@@ -92,6 +92,7 @@ struct Inner {
     preview: PreviewStream,
     tracking: TrackingCrop,
     live_stop: Arc<AtomicBool>,
+    live_running: Arc<AtomicBool>,
     record_stop: Arc<AtomicBool>,
     burst_stop: Arc<AtomicBool>,
 }
@@ -120,6 +121,7 @@ impl CameraHub {
                 preview: PreviewStream::default(),
                 tracking: TrackingCrop::default(),
                 live_stop: Arc::new(AtomicBool::new(false)),
+                live_running: Arc::new(AtomicBool::new(false)),
                 record_stop: Arc::new(AtomicBool::new(false)),
                 burst_stop: Arc::new(AtomicBool::new(false)),
             })),
@@ -377,9 +379,7 @@ impl CameraHub {
             inner.status.message = "Live View · зеркало поднято".into();
         }
 
-        let hub = self.clone();
-        let stop = self.inner.lock().live_stop.clone();
-        thread::spawn(move || hub.live_loop(app, stop));
+        self.spawn_live_loop(app);
         Ok("Live View включён, зеркало поднято".into())
     }
 
@@ -391,7 +391,7 @@ impl CameraHub {
             inner.status.live_view = false;
             inner.status.recording = false;
         }
-        thread::sleep(Duration::from_millis(250));
+        self.wait_live_loop_stopped();
         let mut inner = self.inner.lock();
         if inner.shell.is_some() {
             let _ = set_viewfinder_locked(&mut inner, false);
@@ -403,7 +403,58 @@ impl CameraHub {
         Ok(inner.status.message.clone())
     }
 
+    fn spawn_live_loop(&self, app: AppHandle) {
+        let hub = self.clone();
+        let stop = self.inner.lock().live_stop.clone();
+        thread::spawn(move || hub.live_loop(app, stop));
+    }
+
+    fn wait_live_loop_stopped(&self) {
+        let started = Instant::now();
+        while self
+            .inner
+            .lock()
+            .live_running
+            .load(Ordering::SeqCst)
+        {
+            if started.elapsed() > Duration::from_secs(10) {
+                break;
+            }
+            thread::sleep(Duration::from_millis(20));
+        }
+    }
+
+    fn pause_live_preview(&self) {
+        self.inner
+            .lock()
+            .live_stop
+            .store(true, Ordering::SeqCst);
+        self.wait_live_loop_stopped();
+    }
+
+    fn resume_live_preview(&self, app: AppHandle) -> Result<(), String> {
+        self.wait_live_loop_stopped();
+        {
+            let mut inner = self.inner.lock();
+            if inner.live_running.load(Ordering::SeqCst) {
+                inner.status.live_view = true;
+                return Ok(());
+            }
+            let params = inner.settings.live_params.clone();
+            apply_params_locked(&mut inner, &params)?;
+            set_viewfinder_locked(&mut inner, true)?;
+            inner.live_stop.store(false, Ordering::SeqCst);
+            inner.status.live_view = true;
+        }
+        self.spawn_live_loop(app);
+        Ok(())
+    }
+
     fn live_loop(&self, app: AppHandle, stop: Arc<AtomicBool>) {
+        self.inner
+            .lock()
+            .live_running
+            .store(true, Ordering::SeqCst);
         while !stop.load(Ordering::SeqCst) {
             let frame = {
                 let mut inner = self.inner.lock();
@@ -430,10 +481,22 @@ impl CameraHub {
                 }
             }
         }
+        self.inner
+            .lock()
+            .live_running
+            .store(false, Ordering::SeqCst);
     }
 
     fn burst_stop_flag(&self) -> Arc<AtomicBool> {
         self.inner.lock().burst_stop.clone()
+    }
+
+    fn prepare_still_capture(&self, params: &CameraParams, format: &str) -> Result<(), String> {
+        let mut inner = self.inner.lock();
+        apply_params_locked(&mut inner, params)?;
+        set_image_format_locked(&mut inner, format)?;
+        set_viewfinder_locked(&mut inner, true)?;
+        Ok(())
     }
 
     pub fn prepare_burst(&self) {
@@ -487,16 +550,9 @@ impl CameraHub {
             } else {
                 "Подготовка съёмки…".into()
             };
-            if resume_lv {
-                inner.live_stop.store(true, Ordering::SeqCst);
-                inner.status.live_view = false;
-            }
             stop_before_start
         };
         let _ = app.emit("status", self.status());
-        if resume_lv {
-            thread::sleep(Duration::from_millis(300));
-        }
 
         let dir = dated_dir(&save_root);
         let result = (|| {
@@ -506,12 +562,11 @@ impl CameraHub {
             }
             self.ensure_session()?;
             fs::create_dir_all(&dir).map_err(|e| e.to_string())?;
-            let mut inner = self.inner.lock();
-            apply_params_locked(&mut inner, &params)?;
-            set_image_format_locked(&mut inner, &format)?;
-            set_viewfinder_locked(&mut inner, true)?;
-            inner.status.message = format!("Зеркало поднято, пауза {delay} с…");
-            drop(inner);
+            self.prepare_still_capture(&params, &format)?;
+            {
+                let mut inner = self.inner.lock();
+                inner.status.message = format!("Зеркало поднято, пауза {delay} с…");
+            }
             let _ = app.emit("status", self.status());
             if burst {
                 if !sleep_while_running(&self.burst_stop_flag(), Duration::from_secs(delay as u64))
@@ -529,28 +584,42 @@ impl CameraHub {
                     cancelled = true;
                     break;
                 }
+                if resume_lv {
+                    self.pause_live_preview();
+                }
                 let mut inner = self.inner.lock();
                 inner.status.message = format!("Съёмка кадра {} из {count}…", i + 1);
                 drop(inner);
                 let _ = app.emit("status", self.status());
+                let tracking = self.inner.lock().tracking;
                 let files = {
                     let mut inner = self.inner.lock();
                     capture_and_download_locked(&mut inner)?
                 };
-                let tracking = self.inner.lock().tracking;
+                let files = select_capture_files(files, &format)?;
                 for file in files {
-                    let dest = finalize_photo(&file, &dir, &format, i + 1)?;
-                    crop_saved_photo(&dest, tracking)?;
+                    let dest = finalize_photo(&file, &dir, &format, i + 1, tracking)?;
                     saved.push(dest);
                 }
-                if i + 1 < count
-                    && !sleep_while_running(
+                if i + 1 < count {
+                    if resume_lv {
+                        self.resume_live_preview(app.clone())?;
+                        let mut inner = self.inner.lock();
+                        inner.status.message =
+                            format!("Трекинг между кадрами {} и {}…", i + 1, i + 2);
+                        drop(inner);
+                        let _ = app.emit("status", self.status());
+                    }
+                    if !sleep_while_running(
                         &self.burst_stop_flag(),
                         Duration::from_secs_f32(interval),
-                    )
-                {
-                    cancelled = true;
-                    break;
+                    ) {
+                        cancelled = true;
+                        break;
+                    }
+                    if resume_lv {
+                        self.prepare_still_capture(&params, &format)?;
+                    }
                 }
             }
             Ok::<_, String>((saved, cancelled))
@@ -567,7 +636,11 @@ impl CameraHub {
         }
 
         if resume_lv {
-            let _ = self.start_live_view(app.clone());
+            if let Err(err) = self.resume_live_preview(app.clone()) {
+                let mut inner = self.inner.lock();
+                inner.status.live_view = false;
+                inner.status.message = format!("Live View: {err}");
+            }
         }
 
         match result {
@@ -600,7 +673,7 @@ impl CameraHub {
 
         let debug_stream = self.inner.lock().preview.source.is_debug();
         if debug_stream {
-            if self.inner.lock().preview.latest().is_empty() {
+            if self.inner.lock().preview.latest_full().is_empty() {
                 return Err("Нет кадра потока отладки".into());
             }
         } else if !self.inner.lock().status.live_view {
@@ -750,20 +823,19 @@ fn set_viewfinder_locked(inner: &mut Inner, enabled: bool) -> Result<(), String>
 
 fn set_image_format_locked(inner: &mut Inner, format: &str) -> Result<(), String> {
     let Some(key) = inner.keys.as_ref().and_then(|k| k.image_format.clone()) else {
-        return Ok(());
+        return Err("Камера не сообщает доступные форматы снимка".into());
     };
     let choices = inner.choices.image_formats.clone();
-    let value = pick_image_format(&choices, format);
-    if let Some(value) = value {
-        let session = inner
-            .shell
-            .as_mut()
-            .ok_or_else(|| "Нет сессии камеры".to_string())?;
-        let _ = session.command(
-            &format!("set-config {key}={value}"),
-            Duration::from_secs(5),
-        );
-    }
+    let value = pick_image_format(&choices, format)
+        .ok_or_else(|| format!("Камера не поддерживает формат {format}"))?;
+    let session = inner
+        .shell
+        .as_mut()
+        .ok_or_else(|| "Нет сессии камеры".to_string())?;
+    session.command(
+        &format!("set-config {key}={value}"),
+        Duration::from_secs(5),
+    )?;
     Ok(())
 }
 
@@ -771,28 +843,45 @@ fn pick_image_format(choices: &[String], format: &str) -> Option<String> {
     if choices.is_empty() {
         return None;
     }
-    let want_raw = format != "jpeg";
-    choices
+    if format != "jpeg" {
+        return choices
+            .iter()
+            .find(|choice| {
+                let label = choice.to_lowercase();
+                label == "raw" || (label.contains("raw") && !label.contains('+') && !label.contains("jpeg"))
+            })
+            .cloned()
+            .or_else(|| {
+                choices
+                    .iter()
+                    .find(|choice| choice.to_lowercase().contains("raw"))
+                    .cloned()
+            });
+    }
+
+    let jpeg_choices: Vec<&String> = choices
         .iter()
-        .find(|c| {
-            let l = c.to_lowercase();
-            if want_raw {
-                l.contains("raw") && !l.contains("jpeg") && !l.contains("+")
-            } else {
-                l.contains("jpeg") && (l.contains("large") || l.contains("fine") || l.contains("l"))
-            }
+        .filter(|choice| {
+            let label = choice.to_lowercase();
+            !label.contains("raw") && !label.contains('+')
         })
-        .cloned()
+        .collect();
+    jpeg_choices
+        .iter()
+        .find(|choice| choice.eq_ignore_ascii_case("L"))
         .or_else(|| {
-            choices.iter().find(|c| {
-                let l = c.to_lowercase();
-                if want_raw {
-                    l.contains("raw")
-                } else {
-                    l.contains("jpeg")
-                }
-            }).cloned()
+            jpeg_choices.iter().find(|choice| {
+                let label = choice.to_lowercase();
+                label.contains("large") && label.contains("fine") && label.contains("jpeg")
+            })
         })
+        .or_else(|| {
+            jpeg_choices
+                .iter()
+                .find(|choice| choice.to_lowercase().contains("jpeg"))
+        })
+        .or_else(|| jpeg_choices.first())
+        .map(|choice| (*choice).clone())
 }
 
 fn capture_preview_locked(inner: &mut Inner) -> Result<Vec<u8>, String> {
@@ -801,11 +890,15 @@ fn capture_preview_locked(inner: &mut Inner) -> Result<Vec<u8>, String> {
         .as_ref()
         .map(|s| s.workdir.clone())
         .ok_or_else(|| "Нет сессии камеры".to_string())?;
+    clear_preview_files(&workdir);
     {
         let session = inner.shell.as_mut().unwrap();
         session.command("capture-preview", Duration::from_secs(6))?;
     }
-    let path = newest_jpeg(&workdir).ok_or_else(|| "Камера не вернула кадр Live View".to_string())?;
+    let path = workdir.join("capture_preview.jpg");
+    if !path.is_file() {
+        return Err("Камера не вернула кадр Live View".into());
+    }
     fs::read(path).map_err(|e| e.to_string())
 }
 
@@ -815,45 +908,92 @@ fn capture_and_download_locked(inner: &mut Inner) -> Result<Vec<PathBuf>, String
         .as_ref()
         .map(|s| s.workdir.clone())
         .ok_or_else(|| "Нет сессии камеры".to_string())?;
-    let before: Vec<_> = fs::read_dir(&workdir)
-        .map_err(|e| e.to_string())?
-        .filter_map(|e| e.ok())
-        .map(|e| e.path())
-        .collect();
+    clear_capture_files(&workdir);
     {
         let session = inner.shell.as_mut().unwrap();
         session.command("capture-image-and-download", Duration::from_secs(120))?;
     }
-    let mut after: Vec<_> = fs::read_dir(&workdir)
+    let after: Vec<_> = fs::read_dir(&workdir)
         .map_err(|e| e.to_string())?
         .filter_map(|e| e.ok())
         .map(|e| e.path())
-        .filter(|p| p.is_file() && !before.contains(p))
+        .filter(|p| p.is_file() && is_capture_image(p))
         .collect();
-    if after.is_empty() {
-        // Some cameras overwrite; take newest non-preview files.
-        after = fs::read_dir(&workdir)
-            .map_err(|e| e.to_string())?
-            .filter_map(|e| e.ok())
-            .map(|e| e.path())
-            .filter(|p| {
-                p.is_file()
-                    && p.file_name()
-                        .and_then(|n| n.to_str())
-                        .map(|n| !n.to_lowercase().contains("preview"))
-                        .unwrap_or(false)
-            })
-            .collect();
-        after.sort_by_key(|p| fs::metadata(p).and_then(|m| m.modified()).ok());
-        if let Some(last) = after.pop() {
-            after = vec![last];
-        }
-    }
     if after.is_empty() {
         Err("Камера не передала снимок".into())
     } else {
         Ok(after)
     }
+}
+
+fn clear_capture_files(dir: &Path) {
+    if let Ok(entries) = fs::read_dir(dir) {
+        for entry in entries.flatten() {
+            let path = entry.path();
+            if path.is_file() && is_capture_image(&path) {
+                let _ = fs::remove_file(path);
+            }
+        }
+    }
+}
+
+fn is_capture_image(path: &Path) -> bool {
+    let name = path
+        .file_name()
+        .and_then(|n| n.to_str())
+        .unwrap_or("")
+        .to_lowercase();
+    if name.contains("preview") {
+        return false;
+    }
+    matches!(
+        file_ext(path).as_str(),
+        "jpg" | "jpeg" | "cr2" | "cr3" | "nef" | "arw" | "dng" | "raw" | "raf"
+    )
+}
+
+fn file_ext(path: &Path) -> String {
+    path.extension()
+        .and_then(|e| e.to_str())
+        .unwrap_or("")
+        .to_lowercase()
+}
+
+fn is_jpeg_ext(ext: &str) -> bool {
+    matches!(ext, "jpg" | "jpeg")
+}
+
+fn is_raw_ext(ext: &str) -> bool {
+    matches!(ext, "cr2" | "cr3" | "nef" | "arw" | "dng" | "raw" | "raf")
+}
+
+fn select_capture_files(files: Vec<PathBuf>, format: &str) -> Result<Vec<PathBuf>, String> {
+    let want_jpeg = format == "jpeg";
+    let matched: Vec<_> = files
+        .iter()
+        .filter(|path| {
+            let ext = file_ext(path);
+            if want_jpeg {
+                is_jpeg_ext(&ext)
+            } else {
+                is_raw_ext(&ext)
+            }
+        })
+        .cloned()
+        .collect();
+    if !matched.is_empty() {
+        return Ok(matched);
+    }
+    if want_jpeg {
+        let raws: Vec<_> = files
+            .into_iter()
+            .filter(|path| is_raw_ext(&file_ext(path)))
+            .collect();
+        if !raws.is_empty() {
+            return Ok(raws);
+        }
+    }
+    Err("Камера не передала снимок в нужном формате".into())
 }
 
 fn crop_saved_photo(path: &Path, crop: TrackingCrop) -> Result<(), String> {
@@ -871,7 +1011,13 @@ fn crop_saved_photo(path: &Path, crop: TrackingCrop) -> Result<(), String> {
     Ok(())
 }
 
-fn finalize_photo(src: &Path, dir: &Path, format: &str, index: u32) -> Result<PathBuf, String> {
+fn finalize_photo(
+    src: &Path,
+    dir: &Path,
+    format: &str,
+    index: u32,
+    crop: TrackingCrop,
+) -> Result<PathBuf, String> {
     let stamp = Local::now().format("%H%M%S");
     let ext = src
         .extension()
@@ -881,28 +1027,47 @@ fn finalize_photo(src: &Path, dir: &Path, format: &str, index: u32) -> Result<Pa
     match format {
         "jpeg" => {
             let dest = dir.join(format!("astrocan_{stamp}_{index:03}.jpg"));
-            if ext == "jpg" || ext == "jpeg" {
+            if is_jpeg_ext(&ext) {
                 fs::copy(src, &dest).map_err(|e| e.to_string())?;
+            } else if is_raw_ext(&ext) {
+                convert_raw_to_jpeg(src, &dest)?;
             } else {
-                let img = image::open(src).map_err(|e| format!("JPEG: {e}"))?;
-                img.save(&dest).map_err(|e| e.to_string())?;
+                return Err(format!("Камера передала неподдерживаемый файл .{ext}"));
             }
+            crop_saved_photo(&dest, crop)?;
             Ok(dest)
         }
         "fits" => {
             let dest = dir.join(format!("astrocan_{stamp}_{index:03}.fits"));
-            convert_raw_to_fits(src, &dest)?;
+            if crop.is_active() {
+                let tmp = dir.join(format!(".astrocan_{stamp}_{index:03}.tiff"));
+                convert_raw_to_tiff16(src, &tmp)?;
+                let cropped = crop_image_file(&tmp, crop);
+                let converted = cropped.and_then(|_| tiff_to_fits(&tmp, &dest));
+                let _ = fs::remove_file(&tmp);
+                converted?;
+            } else {
+                convert_raw_to_fits(src, &dest)?;
+            }
             Ok(dest)
         }
         "tiff" => {
             let dest = dir.join(format!("astrocan_{stamp}_{index:03}.tiff"));
             convert_raw_to_tiff16(src, &dest)?;
+            crop_saved_photo(&dest, crop)?;
             Ok(dest)
         }
         _ => {
-            let dest = dir.join(format!("astrocan_{stamp}_{index:03}.{ext}"));
-            fs::copy(src, &dest).map_err(|e| e.to_string())?;
-            Ok(dest)
+            if crop.is_active() && is_raw_ext(&ext) {
+                let dest = dir.join(format!("astrocan_{stamp}_{index:03}.tiff"));
+                convert_raw_to_tiff16(src, &dest)?;
+                crop_saved_photo(&dest, crop)?;
+                Ok(dest)
+            } else {
+                let dest = dir.join(format!("astrocan_{stamp}_{index:03}.{ext}"));
+                fs::copy(src, &dest).map_err(|e| e.to_string())?;
+                Ok(dest)
+            }
         }
     }
 }
@@ -972,7 +1137,7 @@ impl CameraHub {
                 }
                 let (jpeg, tracking) = {
                     let inner = self.inner.lock();
-                    (inner.preview.latest(), inner.tracking)
+                    (inner.preview.latest_full(), inner.tracking)
                 };
                 if jpeg.is_empty() {
                     return Err("Нет кадра потока".into());
