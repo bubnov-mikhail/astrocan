@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Astrocan — астросъёмка на macOS</title>
+    <meta
+      name="description"
+      content="Astrocan — нативное приложение для астросъёмки: Live View, гид резкости, серии кадров, запись потока и трекинг планет."
+    />
+    <link rel="icon" href="assets/icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="sky" aria-hidden="true"></div>
+
+    <header class="top">
+      <a class="brand" href="#top">
+        <img src="assets/icon.png" alt="" />
+        <span>Astrocan</span>
+      </a>
+      <nav>
+        <a href="#about">О программе</a>
+        <a href="#features">Функции</a>
+        <a href="#screens">Скриншоты</a>
+        <a href="#install">Установка</a>
+      </nav>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow">macOS 12+</p>
+          <h1>Подключите камеру к телескопу — и снимайте планеты без суеты</h1>
+          <p class="lead">
+            Astrocan управляет камерой по USB, показывает живой кадр, помогает поймать резкость
+            и сохраняет материал для обработки. Планета может плыть по полю — трекинг удержит её в центре.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="https://github.com/bubnov-mikhail/astrocan/releases/latest">Скачать для macOS</a>
+            <a class="btn ghost" href="https://github.com/bubnov-mikhail/astrocan/releases">Все версии</a>
+          </div>
+          <ul class="pills">
+            <li>Live View</li>
+            <li>Гид резкости</li>
+            <li>RAW и FITS</li>
+            <li>Трекинг</li>
+          </ul>
+        </div>
+        <figure class="hero-shot">
+          <img src="assets/screenshots/saturn-lock.jpg" alt="Astrocan удерживает Сатурн в центре кадра" />
+        </figure>
+      </section>
+
+      <section id="about" class="panel about">
+        <div>
+          <p class="eyebrow">Зачем Astrocan</p>
+          <h2>Одна программа для ночной съёмки у телескопа</h2>
+        </div>
+        <p>
+          Подключите камеру, включите Live View и смотрите, что видит матрица. Отдельно задайте
+          параметры наведения и параметры кадра, снимите серию или запишите поток. Если объект
+          смещается, выберите его рамкой — Astrocan обрежет кадр и будет держать цель по центру.
+        </p>
+      </section>
+
+      <section id="features" class="features">
+        <article>
+          <span class="dot cyan"></span>
+          <h3>Live View и лупа</h3>
+          <p>Масштаб 1×–6× и лупа по выбранному участку, чтобы спокойно навестись на диск или край Луны.</p>
+        </article>
+        <article>
+          <span class="dot amber"></span>
+          <h3>Гид резкости</h3>
+          <p>Звуковой сигнал меняет частоту вместе с резкостью. Первый кадр задаёт середину диапазона.</p>
+        </article>
+        <article>
+          <span class="dot rose"></span>
+          <h3>Кадры и серии</h3>
+          <p>Один кадр или серия с паузами. Серию можно остановить кнопкой «Завершить серию».</p>
+        </article>
+        <article>
+          <span class="dot violet"></span>
+          <h3>RAW, FITS, TIFF</h3>
+          <p>JPEG для быстрого просмотра, RAW для архива, FITS для Siril и 16-битный TIFF.</p>
+        </article>
+        <article>
+          <span class="dot lime"></span>
+          <h3>Запись Live View</h3>
+          <p>Пишите поток по времени или по числу кадров: сжатое видео, AVI или последовательность TIFF.</p>
+        </article>
+        <article>
+          <span class="dot gold"></span>
+          <h3>Трекинг объекта</h3>
+          <p>Планеты, звёзды и спутники отмечаются рамкой. Выбранная цель остаётся в центре, рамка не прыгает.</p>
+        </article>
+        <article>
+          <span class="dot cyan"></span>
+          <h3>День и ночь</h3>
+          <p>Светлая тема для настройки и красная ночная — чтобы не слепить глаза у телескопа.</p>
+        </article>
+        <article>
+          <span class="dot amber"></span>
+          <h3>Режим отладки</h3>
+          <p>Без камеры можно открыть ролики Луны, Юпитера, Сатурна и Марса и проверить весь сценарий съёмки.</p>
+        </article>
+      </section>
+
+      <section id="screens" class="screens">
+        <div class="section-head">
+          <p class="eyebrow">Как это выглядит</p>
+          <h2>Скриншоты из живого интерфейса</h2>
+          <p>Кадры ниже сняты в режиме отладки: вместо камеры крутятся ролики Луны, Юпитера, Сатурна и Марса.</p>
+        </div>
+
+        <div class="gallery">
+          <figure class="wide">
+            <img src="assets/screenshots/jupiter-lock.jpg" alt="Юпитер в стабилизированном кадре трекинга" />
+            <figcaption>Трекинг Юпитера: объект выбран, кадр стабилизирован.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screenshots/saturn.jpg" alt="Сатурн с серой рамкой кандидата трекинга" />
+            <figcaption>Сатурн найден, рамку можно выбрать кликом.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screenshots/moon-lens.jpg" alt="Луна с лупой для наведения резкости" />
+            <figcaption>Лупа на Луне помогает поймать резкость по звуковому гиду.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screenshots/mars.jpg" alt="Марс в режиме отладки" />
+            <figcaption>Марс проходит кадр слева направо в отладочном ролике.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screenshots/jupiter-track.jpg" alt="Юпитер с рамкой кандидата" />
+            <figcaption>Серые рамки показывают найденные планеты до выбора цели.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screenshots/night.jpg" alt="Ночная тема Astrocan" />
+            <figcaption>Ночная тема оставляет интерфейс тёмно-красным.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/screenshots/day.jpg" alt="Дневная тема Astrocan" />
+            <figcaption>Дневная тема удобна для настройки параметров.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section id="install" class="panel install">
+        <div>
+          <p class="eyebrow">Установка</p>
+          <h2>Три шага до первого кадра</h2>
+        </div>
+        <ol>
+          <li>
+            Поставьте обязательные программы через Homebrew:
+            <code>brew install gphoto2 ffmpeg libraw</code>
+          </li>
+          <li>
+            Скачайте <a href="https://github.com/bubnov-mikhail/astrocan/releases/latest">Astrocan</a> и перетащите приложение в «Программы».
+          </li>
+          <li>Подключите камеру по USB и откройте Astrocan. Если macOS спросит, выберите «Открыть».</li>
+        </ol>
+        <p class="note">
+          gphoto2 нужен для камеры, ffmpeg — для записи Live View, LibRaw — для FITS и TIFF 16 бит.
+          Исходный код и описание для разработки лежат в
+          <a href="https://github.com/bubnov-mikhail/astrocan">репозитории</a>.
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Astrocan · автор Mikhail Bubnov</p>
+      <p>
+        Лицензия PolyForm Noncommercial 1.0.0: копировать и изменять можно, продавать нельзя.
+        <a href="https://github.com/bubnov-mikhail/astrocan/blob/main/LICENSE">Текст лицензии</a>
+      </p>
+    </footer>
+  </body>
+</html>

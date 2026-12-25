@@ -1,0 +1,284 @@
+import { invoke } from "@tauri-apps/api/core";
+import { listen } from "@tauri-apps/api/event";
+import type { UnlistenFn } from "@tauri-apps/api/event";
+import { open } from "@tauri-apps/plugin-dialog";
+import type {
+  CameraChoices,
+  CameraParams,
+  CameraStatus,
+  CodecOption,
+  Settings,
+  Theme,
+  TrackingCrop,
+} from "./types";
+
+const isTauri = () =>
+  typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
+
+const mockSettings: Settings = {
+  saveRoot: "/Users/myububnov/Pictures/Astrocan",
+  photoFormat: "raw",
+  videoCompressed: true,
+  videoCodec: "h264_videotoolbox",
+  liveParams: {
+    iso: "400",
+    shutter: "1/125",
+    whiteBalance: "Auto",
+    mono: false,
+  },
+  photoParams: {
+    iso: "800",
+    shutter: "2",
+    whiteBalance: "Auto",
+    mono: false,
+  },
+  mirrorDelaySec: 3,
+  burstCount: 10,
+  burstIntervalSec: 2,
+  liveCaptureMode: "seconds",
+  liveCaptureSeconds: 30,
+  liveCaptureFrames: 200,
+  theme: "night",
+  keepInTray: true,
+  trackingEnabled: false,
+  trackingTarget: "planet",
+  trackingMargin: 0.35,
+};
+
+let mockTrackingCrop: TrackingCrop = {
+  active: false,
+  x: 0,
+  y: 0,
+  w: 0,
+  h: 0,
+  frameW: 0,
+  frameH: 0,
+};
+
+const mockStatus: CameraStatus = {
+  connected: true,
+  cameraName: "USB camera",
+  port: "usb:001,001",
+  battery: "78%",
+  usbSpeed: "480 Мбит/с",
+  bandwidthKbps: 0,
+  liveView: false,
+  recording: false,
+  busy: false,
+  bursting: false,
+  ptpGuard: true,
+  ptpInterfering: false,
+  message: "Готово",
+  saveDir: "/Users/myububnov/Pictures/Astrocan/25.12.2026",
+  fps: 0,
+  gphotoAvailable: true,
+};
+
+const mockChoices: CameraChoices = {
+  iso: ["100", "200", "400", "800", "1600"],
+  shutter: ["30", "8", "2", "1", "1/30", "1/60", "1/125", "1/250"],
+  whiteBalance: ["Auto", "Daylight", "Cloudy", "Tungsten", "Shade"],
+  imageFormats: ["RAW", "Large Fine JPEG"],
+};
+
+const mockCodecs: CodecOption[] = [
+  { id: "h264_videotoolbox", label: "H.264 (Apple VideoToolbox)", container: "mp4" },
+  { id: "hevc_videotoolbox", label: "H.265 / HEVC (Apple VideoToolbox)", container: "mp4" },
+  { id: "prores_ks", label: "Apple ProRes", container: "mov" },
+];
+
+let mockPreviewSource: "camera" | "debug" = "camera";
+let mockLatestJpeg = "";
+let mockRecordedFrames = 0;
+
+export async function getSettings(): Promise<Settings> {
+  if (!isTauri()) return { ...mockSettings };
+  return invoke<Settings>("get_settings");
+}
+
+export async function saveSettings(settings: Settings): Promise<Settings> {
+  if (!isTauri()) {
+    Object.assign(mockSettings, settings);
+    return { ...mockSettings };
+  }
+  return invoke<Settings>("save_settings", { settings });
+}
+
+export async function getStatus(): Promise<CameraStatus> {
+  if (!isTauri()) return { ...mockStatus };
+  return invoke<CameraStatus>("get_status");
+}
+
+export async function getChoices(): Promise<CameraChoices> {
+  if (!isTauri()) return mockChoices;
+  return invoke<CameraChoices>("get_choices");
+}
+
+export async function getCodecs(): Promise<CodecOption[]> {
+  if (!isTauri()) return mockCodecs;
+  return invoke<CodecOption[]>("get_codecs");
+}
+
+export async function applyParams(target: string, params: CameraParams): Promise<string> {
+  if (!isTauri()) return "Параметры камеры применены";
+  return invoke<string>("apply_params", { target, params });
+}
+
+export async function setLiveView(enabled: boolean): Promise<string> {
+  if (!isTauri()) {
+    mockStatus.liveView = enabled;
+    mockStatus.message = enabled
+      ? "Live View · зеркало поднято"
+      : "Live View выключен, зеркало опущено";
+    return mockStatus.message;
+  }
+  return invoke<string>("set_live_view", { enabled });
+}
+
+let mockBurstStop = false;
+
+function sleep(ms: number): Promise<void> {
+  return new Promise((resolve) => window.setTimeout(resolve, ms));
+}
+
+export async function captureStill(burst: boolean): Promise<string> {
+  if (!isTauri()) {
+    if (mockPreviewSource === "debug" && !mockLatestJpeg) {
+      throw new Error("Нет кадра потока отладки");
+    }
+    if (!burst) {
+      mockBurstStop = false;
+      mockStatus.message = "Кадр сохранён";
+      return mockStatus.message;
+    }
+    mockStatus.busy = true;
+    mockStatus.bursting = true;
+    const count = Math.max(1, mockSettings.burstCount);
+    const intervalMs = Math.max(200, mockSettings.burstIntervalSec * 1000);
+    let saved = 0;
+    let cancelled = false;
+    for (let i = 0; i < count; i += 1) {
+      if (mockBurstStop) {
+        cancelled = true;
+        break;
+      }
+      mockStatus.message = `Съёмка кадра ${i + 1} из ${count}…`;
+      saved += 1;
+      if (i + 1 < count) {
+        const deadline = Date.now() + intervalMs;
+        while (Date.now() < deadline) {
+          if (mockBurstStop) {
+            cancelled = true;
+            break;
+          }
+          await sleep(50);
+        }
+        if (cancelled) break;
+      }
+    }
+    mockStatus.busy = false;
+    mockStatus.bursting = false;
+    mockBurstStop = false;
+    mockStatus.message = cancelled
+      ? `Серия завершена · сохранено ${saved} файл(ов)`
+      : "Серия сохранена";
+    return mockStatus.message;
+  }
+  return invoke<string>("capture_still", { burst });
+}
+
+export async function stopBurst(): Promise<string> {
+  if (!isTauri()) {
+    if (!mockStatus.bursting) return "Серия уже завершена";
+    mockBurstStop = true;
+    mockStatus.message = "Завершение серии…";
+    return mockStatus.message;
+  }
+  return invoke<string>("stop_burst");
+}
+
+export async function startLiveCapture(): Promise<string> {
+  if (!isTauri()) {
+    if (mockPreviewSource === "debug" && !mockLatestJpeg) {
+      throw new Error("Нет кадра потока отладки");
+    }
+    mockRecordedFrames = 0;
+    mockStatus.recording = true;
+    mockStatus.message = "Идёт запись Live View…";
+    return "Запись Live View запущена";
+  }
+  return invoke<string>("start_live_capture");
+}
+
+export async function stopLiveCapture(): Promise<string> {
+  if (!isTauri()) {
+    mockStatus.recording = false;
+    mockStatus.message =
+      mockPreviewSource === "debug"
+        ? `Видео сохранено · ${mockRecordedFrames} кадр(ов) потока`
+        : "Запись остановлена";
+    return mockStatus.message;
+  }
+  return invoke<string>("stop_live_capture");
+}
+
+export async function latestLiveFrame(): Promise<string> {
+  if (!isTauri()) return mockLatestJpeg;
+  return invoke<string>("latest_live_frame");
+}
+
+export async function setPreviewSource(source: "camera" | "debug"): Promise<string> {
+  if (!isTauri()) {
+    if (mockStatus.recording) {
+      throw new Error("Сначала остановите запись Live View");
+    }
+    mockPreviewSource = source;
+    mockLatestJpeg = "";
+    return source === "debug" ? "Поток отладки" : "Поток камеры";
+  }
+  return invoke<string>("set_preview_source", { source });
+}
+
+export async function pushPreviewFrame(jpeg: string): Promise<void> {
+  if (!jpeg) return;
+  if (!isTauri()) {
+    if (mockPreviewSource !== "debug") return;
+    mockLatestJpeg = jpeg;
+    if (mockStatus.recording) mockRecordedFrames += 1;
+    return;
+  }
+  await invoke("push_preview_frame", { jpeg });
+}
+
+export async function setTrackingCrop(crop: TrackingCrop): Promise<void> {
+  if (!isTauri()) {
+    mockTrackingCrop = crop;
+    return;
+  }
+  await invoke("set_tracking_crop", { crop });
+}
+
+export function currentMockTrackingCrop(): TrackingCrop {
+  return mockTrackingCrop;
+}
+
+export async function pickDirectory(defaultPath: string): Promise<string | null> {
+  if (!isTauri()) return defaultPath;
+  const selected = await open({ directory: true, defaultPath });
+  return typeof selected === "string" ? selected : null;
+}
+
+export async function onStatus(handler: (status: CameraStatus) => void): Promise<UnlistenFn> {
+  if (!isTauri()) return () => undefined;
+  return listen<CameraStatus>("status", (event) => handler(event.payload));
+}
+
+export async function onLiveFrame(handler: () => void): Promise<UnlistenFn> {
+  if (!isTauri()) return () => undefined;
+  return listen("live-frame", () => handler());
+}
+
+export async function onTheme(handler: (theme: Theme) => void): Promise<UnlistenFn> {
+  if (!isTauri()) return () => undefined;
+  return listen<Theme>("theme", (event) => handler(event.payload));
+}

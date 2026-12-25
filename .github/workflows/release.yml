@@ -1,0 +1,110 @@
+name: Release and landing
+
+on:
+  push:
+    tags:
+      - "v*"
+    branches:
+      - main
+    paths:
+      - "landing/**"
+      - "VERSION"
+      - "scripts/build-landing.mjs"
+      - ".github/workflows/release.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: release-and-landing
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: startsWith(github.ref, 'refs/tags/v') || github.event_name == 'workflow_dispatch'
+    runs-on: macos-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Sync version from VERSION
+        run: npm run sync-version
+
+      - name: Build macOS app
+        run: npm run tauri build
+
+      - name: Collect release artifacts
+        id: artifacts
+        run: |
+          VERSION="$(tr -d '[:space:]' < VERSION)"
+          DMG="$(find src-tauri/target/release/bundle/dmg -name "Astrocan_${VERSION}_aarch64.dmg" | head -n 1)"
+          if [ -z "$DMG" ]; then
+            echo "DMG for version $VERSION was not found" >&2
+            exit 1
+          fi
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "dmg=$DMG" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.artifacts.outputs.version }}"
+          TAG="v${VERSION}"
+          DMG="${{ steps.artifacts.outputs.dmg }}"
+          if [ "${{ github.ref_type }}" = "tag" ]; then
+            TAG="${{ github.ref_name }}"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" "$DMG" --clobber
+          else
+            gh release create "$TAG" "$DMG" \
+              --title "Astrocan ${VERSION}" \
+              --notes "Astrocan ${VERSION} для macOS. Скачайте DMG и установите gphoto2, ffmpeg и libraw."
+          fi
+
+  landing:
+    needs: [release]
+    if: always() && (needs.release.result == 'success' || needs.release.result == 'skipped')
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Build landing
+        run: node scripts/build-landing.mjs
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload landing
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist-landing
+
+      - name: Deploy landing
+        id: deployment
+        uses: actions/deploy-pages@v4
