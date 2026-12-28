@@ -108,10 +108,13 @@ pub fn settings_path() -> PathBuf {
 
 pub fn load_settings() -> Settings {
     let path = settings_path();
-    fs::read_to_string(&path)
+    let mut settings: Settings = fs::read_to_string(&path)
         .ok()
         .and_then(|s| serde_json::from_str(&s).ok())
-        .unwrap_or_default()
+        .unwrap_or_default();
+    // Tracking is a session switch: every launch starts with it off.
+    settings.tracking_enabled = false;
+    settings
 }
 
 pub fn save_settings(settings: &Settings) -> Result<(), String> {

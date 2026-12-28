@@ -83,7 +83,8 @@ jobs:
 
   landing:
     needs: [release]
-    if: always() && (needs.release.result == 'success' || needs.release.result == 'skipped')
+    # GitHub Pages environment accepts deployments from main only; tag runs publish the DMG.
+    if: always() && github.ref == 'refs/heads/main' && (needs.release.result == 'success' || needs.release.result == 'skipped')
     runs-on: ubuntu-latest
     environment:
       name: github-pages

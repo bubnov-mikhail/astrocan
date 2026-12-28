@@ -95,16 +95,8 @@ fn stop_live_capture(state: tauri::State<AppState>) -> Result<String, String> {
 }
 
 #[tauri::command]
-fn latest_live_frame(state: tauri::State<AppState>) -> Result<String, String> {
-    let bytes = state.hub.latest_jpeg();
-    if bytes.is_empty() {
-        Ok(String::new())
-    } else {
-        Ok(base64::Engine::encode(
-            &base64::engine::general_purpose::STANDARD,
-            bytes,
-        ))
-    }
+fn latest_live_frame(state: tauri::State<AppState>) -> tauri::ipc::Response {
+    tauri::ipc::Response::new(state.hub.latest_frame())
 }
 
 #[tauri::command]
@@ -116,10 +108,14 @@ fn set_preview_source(state: tauri::State<AppState>, source: String) -> Result<S
 fn push_preview_frame(
     app: AppHandle,
     state: tauri::State<AppState>,
-    jpeg: String,
+    request: tauri::ipc::Request<'_>,
 ) -> Result<(), String> {
-    let bytes = base64::Engine::decode(&base64::engine::general_purpose::STANDARD, jpeg)
-        .map_err(|e| e.to_string())?;
+    let bytes = match request.body() {
+        tauri::ipc::InvokeBody::Raw(data) => data.clone(),
+        tauri::ipc::InvokeBody::Json(_) => {
+            return Err("Кадр потока должен прийти бинарным буфером".into());
+        }
+    };
     state.hub.push_preview_frame(bytes, app)
 }
 

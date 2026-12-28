@@ -109,6 +109,7 @@ export function detectSources(
       stack.push(start);
       seen[start] = 1;
       let area = 0;
+      let weightSum = 0;
       let sx = 0;
       let sy = 0;
       let minx = x;
@@ -116,32 +117,37 @@ export function detectSources(
       let miny = y;
       let maxy = y;
       let blobPeak = 0;
+      const consider = (next: number, cx: number, cy: number) => {
+        if (next < 0 || next >= gray.length || seen[next] || gray[next] < threshold) return;
+        const nx = next % w;
+        if (Math.abs(nx - cx) + Math.abs(((next / w) | 0) - cy) !== 1) return;
+        seen[next] = 1;
+        stack.push(next);
+      };
       while (stack.length) {
         if (performance.now() >= deadline) break;
         const idx = stack.pop() as number;
         const cx = idx % w;
         const cy = (idx / w) | 0;
+        const weight = Math.max(1, gray[idx] - p50);
         area += 1;
-        sx += cx;
-        sy += cy;
+        weightSum += weight;
+        sx += cx * weight;
+        sy += cy * weight;
         blobPeak = Math.max(blobPeak, gray[idx]);
         if (cx < minx) minx = cx;
         if (cx > maxx) maxx = cx;
         if (cy < miny) miny = cy;
         if (cy > maxy) maxy = cy;
-        const neighbors = [idx - 1, idx + 1, idx - w, idx + w];
-        for (const next of neighbors) {
-          if (next < 0 || next >= gray.length || seen[next] || gray[next] < threshold) continue;
-          const nx = next % w;
-          if (Math.abs(nx - cx) + Math.abs(((next / w) | 0) - cy) !== 1) continue;
-          seen[next] = 1;
-          stack.push(next);
-        }
+        consider(idx - 1, cx, cy);
+        consider(idx + 1, cx, cy);
+        consider(idx - w, cx, cy);
+        consider(idx + w, cx, cy);
       }
       if (area < 3) continue;
       blobs.push({
-        cx: sx / area,
-        cy: sy / area,
+        cx: sx / weightSum,
+        cy: sy / weightSum,
         w: maxx - minx + 1,
         h: maxy - miny + 1,
         area,
@@ -151,7 +157,7 @@ export function detectSources(
   }
 
   const minSide = Math.min(w, h);
-  const planetMin = Math.max(10, minSide * 0.035);
+  const planetMin = Math.max(8, minSide * 0.03);
   const detections: Detection[] = [];
   blobs
     .sort((a, b) => b.peak - a.peak || b.area - a.area)
@@ -291,6 +297,10 @@ export class TrackStabilizer {
     this.cropH = 0;
   }
 
+  lead(): { cx: number; cy: number } {
+    return { cx: this.cx + this.vx, cy: this.cy + this.vy };
+  }
+
   holdCropSize(width: number, height: number): { w: number; h: number } {
     if (!this.cropW || !this.cropH) {
       this.cropW = width;
@@ -313,11 +323,27 @@ export class TrackStabilizer {
       return this.ready && this.missed < 10;
     }
 
+    if (this.ready) {
+      const jump = Math.hypot(det.cx - this.cx, det.cy - this.cy);
+      if (jump > frameW * 0.18) {
+        this.missed += 1;
+        if (this.missed < 4) {
+          this.cx += this.vx;
+          this.cy += this.vy;
+          return true;
+        }
+        this.histX = [];
+        this.histY = [];
+        this.histW = [];
+        this.histH = [];
+      }
+    }
+
     this.histX.push(det.cx);
     this.histY.push(det.cy);
     this.histW.push(det.w);
     this.histH.push(det.h);
-    if (this.histX.length > 5) {
+    if (this.histX.length > 3) {
       this.histX.shift();
       this.histY.shift();
       this.histW.shift();
@@ -339,32 +365,29 @@ export class TrackStabilizer {
       this.missed = 0;
       return true;
     }
-    const jump = Math.hypot(mx - this.cx, my - this.cy);
-    if (jump > frameW * 0.18 && this.missed === 0) {
-      this.missed += 1;
-      this.cx += this.vx;
-      this.cy += this.vy;
-      return true;
-    }
 
     const predX = this.cx + this.vx;
     const predY = this.cy + this.vy;
     const rx = mx - predX;
     const ry = my - predY;
     const residual = Math.hypot(rx, ry);
-    const deadzone = Math.max(1.6, frameW * 0.0022);
+    const deadzone = Math.max(0.45, frameW * 0.0005);
     if (residual <= deadzone) {
-      this.vx *= 0.72;
-      this.vy *= 0.72;
+      this.cx = predX + rx * 0.35;
+      this.cy = predY + ry * 0.35;
+      if (Math.hypot(this.vx, this.vy) < 0.2) {
+        this.vx *= 0.75;
+        this.vy *= 0.75;
+      }
       this.ow = this.ow * 0.94 + mw * 0.06;
       this.oh = this.oh * 0.94 + mh * 0.06;
       this.missed = 0;
       return true;
     }
 
-    const follow = clamp((residual - deadzone) / Math.max(8, frameW * 0.035), 0, 1);
-    const alpha = 0.1 + 0.22 * follow;
-    const beta = 0.05 + 0.12 * follow;
+    const follow = clamp((residual - deadzone) / Math.max(8, frameW * 0.01), 0, 1);
+    const alpha = 0.48 + 0.22 * follow;
+    const beta = 0.16 + 0.12 * follow;
     this.cx = predX + alpha * rx;
     this.cy = predY + alpha * ry;
     this.vx += beta * rx;
@@ -408,8 +431,8 @@ export function trackingCrop(
     return { x: 0, y: 0, w: even(frameW), h: even(frameH), frameW, frameH };
   }
   return {
-    x: Math.round(cx - w / 2),
-    y: Math.round(cy - h / 2),
+    x: cx - w / 2,
+    y: cy - h / 2,
     w,
     h,
     frameW,
@@ -417,12 +440,11 @@ export function trackingCrop(
   };
 }
 
-export function cropToDataUrl(source: CanvasImageSource, crop: CropRect, quality = 0.86): string {
-  const canvas = document.createElement("canvas");
-  canvas.width = crop.w;
-  canvas.height = crop.h;
+export function drawCrop(canvas: HTMLCanvasElement, source: CanvasImageSource, crop: CropRect) {
+  if (canvas.width !== crop.w) canvas.width = crop.w;
+  if (canvas.height !== crop.h) canvas.height = crop.h;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
+  if (!ctx) return;
   ctx.fillStyle = "#000";
   ctx.fillRect(0, 0, crop.w, crop.h);
   const sx = Math.max(0, crop.x);
@@ -434,5 +456,4 @@ export function cropToDataUrl(source: CanvasImageSource, crop: CropRect, quality
   if (sw > 0 && sh > 0) {
     ctx.drawImage(source, sx, sy, sw, sh, sx - crop.x, sy - crop.y, sw, sh);
   }
-  return canvas.toDataURL("image/jpeg", quality);
 }

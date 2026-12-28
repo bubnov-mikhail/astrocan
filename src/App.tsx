@@ -27,8 +27,8 @@ function optionsFrom(values: string[]) {
   return values.map((value) => ({ value, label: value }));
 }
 import {
-  cropToDataUrl,
   detectSources,
+  drawCrop,
   SourceTracker,
   trackingCrop,
   TrackStabilizer,
@@ -36,9 +36,15 @@ import {
   type Detection,
   type TrackTarget,
 } from "./detect";
-import { beepIntervalMs, FocusBeeper, measureSharpness } from "./focus";
+import {
+  beepIntervalMs,
+  FocusBeeper,
+  liftFocusReference,
+  measureSharpness,
+  SharpnessSmoother,
+} from "./focus";
 import { makePreviewFrame } from "./preview";
-import { grabJpegDataUrl, jpegDataUrlToBase64, sourceSize } from "./stream";
+import { drawSource, frameMime, packRawFrame, sourceReady, sourceSize } from "./stream";
 import type {
   CameraChoices,
   CameraParams,
@@ -77,8 +83,6 @@ const fallbackChoices: CameraChoices = {
 const LENS_SIZE = 0.3;
 const isTauri = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
 
-type PreviewSource = HTMLImageElement;
-
 function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
@@ -89,14 +93,12 @@ function ParamEditor({
   choices,
   disabled,
   onChange,
-  onApply,
 }: {
   title: string;
   params: CameraParams;
   choices: CameraChoices;
   disabled: boolean;
   onChange: (next: CameraParams) => void;
-  onApply: () => void;
 }) {
   return (
     <section className="panel">
@@ -142,9 +144,6 @@ function ParamEditor({
           />
         </label>
       </div>
-      <button className="btn wide" style={{ marginTop: 8 }} disabled={disabled} onClick={onApply}>
-        Применить
-      </button>
     </section>
   );
 }
@@ -154,7 +153,6 @@ export default function App() {
   const [status, setStatus] = useState<CameraStatus>(emptyStatus);
   const [choices, setChoices] = useState<CameraChoices>(fallbackChoices);
   const [codecs, setCodecs] = useState<CodecOption[]>([]);
-  const [frame, setFrame] = useState("");
   const [zoom, setZoom] = useState(4);
   const [lensOn, setLensOn] = useState(false);
   const [lens, setLens] = useState({ x: 0.5, y: 0.5 });
@@ -164,35 +162,109 @@ export default function App() {
   const [bursting, setBursting] = useState(false);
   const [debugClipId, setDebugClipId] = useState<DebugClipId | null>(null);
   const [debugMenuOpen, setDebugMenuOpen] = useState(false);
-  const [fullFrame, setFullFrame] = useState("");
   const [detections, setDetections] = useState<Detection[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [trackCrop, setTrackCrop] = useState<CropRect | null>(null);
   const [frameSize, setFrameSize] = useState({ w: 0, h: 0 });
-  const imageRef = useRef<PreviewSource | null>(null);
-  const fullImageRef = useRef<HTMLImageElement | null>(null);
+  const fullCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const viewCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const lensBufferRef = useRef<HTMLCanvasElement | null>(null);
   const debugVideoRef = useRef<HTMLVideoElement | null>(null);
-  const lensCanvasRef = useRef<HTMLCanvasElement | null>(null);
+  const frameSeqRef = useRef(0);
+  const pushBusyRef = useRef(false);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const debugMenuRef = useRef<HTMLDivElement | null>(null);
   const debugClipIdRef = useRef<DebugClipId | null>(null);
   const beeperRef = useRef<FocusBeeper | null>(null);
   const referenceSharpness = useRef<number | null>(null);
+  const sharpnessSmoother = useRef(new SharpnessSmoother());
   const detectBusyRef = useRef(false);
   const trackerRef = useRef(new SourceTracker());
   const stabilizerRef = useRef(new TrackStabilizer());
   const selectedIdRef = useRef<number | null>(null);
   const trackingRef = useRef({ enabled: false, target: "planet" as TrackTarget, margin: 0.35 });
   const overlaySmoothRef = useRef(new Map<number, Detection>());
+  const settingsRef = useRef<Settings | null>(null);
+  const paramWriteRef = useRef(Promise.resolve());
 
   const theme: Theme = settings?.theme ?? "night";
   const busy = status.busy;
   const seriesActive = bursting || status.bursting;
   const debugClip = debugClipById(debugClipId);
-  const previewReady = Boolean(fullFrame || frame);
+  const previewReady = frameSize.w > 0 && frameSize.h > 0;
   const captureReady = Boolean(debugClip) || status.connected;
   const trackingOn = Boolean(settings?.trackingEnabled);
   const trackingLocked = trackingOn && selectedId !== null && Boolean(trackCrop);
+  const lensOnRef = useRef(lensOn);
+  const lensRef = useRef(lens);
+  const zoomRef = useRef(zoom);
+  const trackCropRef = useRef(trackCrop);
+  const trackingLockedRef = useRef(trackingLocked);
+  lensOnRef.current = lensOn;
+  lensRef.current = lens;
+  zoomRef.current = zoom;
+  trackCropRef.current = trackCrop;
+  trackingLockedRef.current = trackingLocked;
+
+  const paintLens = () => {
+    if (!lensOnRef.current) return;
+    const view = viewCanvasRef.current;
+    if (!sourceReady(view)) return;
+    const size = sourceSize(view);
+    if (!size.w || !size.h) return;
+    const zoomValue = Math.max(zoomRef.current, 1);
+    const point = lensRef.current;
+    const cropW = size.w * (LENS_SIZE / zoomValue);
+    const cropH = size.h * (LENS_SIZE / zoomValue);
+    const cropX = clamp(point.x * size.w - cropW / 2, 0, size.w - cropW);
+    const cropY = clamp(point.y * size.h - cropH / 2, 0, size.h - cropH);
+    const boxW = size.w * LENS_SIZE;
+    const boxH = size.h * LENS_SIZE;
+    const boxX = clamp(point.x * size.w - boxW / 2, 0, size.w - boxW);
+    const boxY = clamp(point.y * size.h - boxH / 2, 0, size.h - boxH);
+    if (!lensBufferRef.current) lensBufferRef.current = document.createElement("canvas");
+    const buffer = lensBufferRef.current;
+    if (buffer.width !== Math.max(1, Math.round(cropW)) || buffer.height !== Math.max(1, Math.round(cropH))) {
+      buffer.width = Math.max(1, Math.round(cropW));
+      buffer.height = Math.max(1, Math.round(cropH));
+    }
+    const bufferCtx = buffer.getContext("2d");
+    const viewCtx = view.getContext("2d");
+    if (!bufferCtx || !viewCtx) return;
+    bufferCtx.drawImage(view, cropX, cropY, cropW, cropH, 0, 0, buffer.width, buffer.height);
+    viewCtx.drawImage(buffer, 0, 0, buffer.width, buffer.height, boxX, boxY, boxW, boxH);
+    viewCtx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue("--accent").trim() || "#c43333";
+    viewCtx.lineWidth = Math.max(1, size.w / 480);
+    viewCtx.strokeRect(boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1);
+  };
+
+  const showFullFrame = (source: CanvasImageSource, width: number, height: number) => {
+    const full = fullCanvasRef.current;
+    if (!full || !width || !height) return;
+    drawSource(full, source, width, height);
+    const locked = trackingRef.current.enabled && selectedIdRef.current !== null;
+    if (!locked) {
+      const view = viewCanvasRef.current;
+      if (view) {
+        drawSource(view, full, width, height);
+        paintLens();
+      }
+      setSensorRatio(width / height);
+    }
+    setFrameSize((prev) => (prev.w === width && prev.h === height ? prev : { w: width, h: height }));
+    setFrameReady((n) => n + 1);
+  };
+
+  const clearPreview = () => {
+    frameSeqRef.current += 1;
+    for (const canvas of [fullCanvasRef.current, viewCanvasRef.current]) {
+      if (!canvas) continue;
+      canvas.width = 0;
+      canvas.height = 0;
+    }
+    setFrameSize({ w: 0, h: 0 });
+    setFrameReady(0);
+  };
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -206,13 +278,15 @@ export default function App() {
     let alive = true;
     (async () => {
       try {
-        const [s, st, ch, cd] = await Promise.all([
+        const [loaded, st, ch, cd] = await Promise.all([
           getSettings(),
           getStatus(),
           getChoices(),
           getCodecs(),
         ]);
         if (!alive) return;
+        const s = { ...loaded, trackingEnabled: false };
+        settingsRef.current = s;
         setSettings(s);
         setStatus(st);
         if (ch.iso.length) setChoices(ch);
@@ -230,15 +304,26 @@ export default function App() {
     });
     const unFrame = onLiveFrame(async () => {
       if (debugClipIdRef.current) return;
-      const b64 = await latestLiveFrame();
-      if (b64) {
-        const next = `data:image/jpeg;base64,${b64}`;
-        setFullFrame(next);
-        if (!(trackingRef.current.enabled && selectedIdRef.current !== null)) setFrame(next);
+      const bytes = await latestLiveFrame();
+      if (!bytes.length) return;
+      const seq = ++frameSeqRef.current;
+      const copy = new Uint8Array(bytes.byteLength);
+      copy.set(bytes);
+      const bitmap = await createImageBitmap(new Blob([copy], { type: frameMime(bytes) }));
+      if (seq !== frameSeqRef.current || debugClipIdRef.current) {
+        bitmap.close();
+        return;
       }
+      showFullFrame(bitmap, bitmap.width, bitmap.height);
+      bitmap.close();
     });
     const unTheme = onTheme((next) => {
-      setSettings((prev) => (prev ? { ...prev, theme: next } : prev));
+      setSettings((prev) => {
+        if (!prev) return prev;
+        const updated = { ...prev, theme: next };
+        settingsRef.current = updated;
+        return updated;
+      });
     });
 
     return () => {
@@ -263,12 +348,10 @@ export default function App() {
     const timer = window.setInterval(() => {
       tick += 1;
       const next = makePreviewFrame(tick);
-      setFullFrame(next);
-      if (!(trackingRef.current.enabled && selectedIdRef.current !== null)) setFrame(next);
+      showFullFrame(next, next.width, next.height);
     }, 120);
     const first = makePreviewFrame(0);
-    setFullFrame(first);
-    setFrame(first);
+    showFullFrame(first, first.width, first.height);
     return () => window.clearInterval(timer);
   }, [status.liveView, debugClipId]);
 
@@ -297,12 +380,13 @@ export default function App() {
       if (!alive || !video) return;
       const size = sourceSize(video);
       if (!size.w || !size.h) return;
-      const dataUrl = grabJpegDataUrl(video, size.w, size.h);
-      if (!dataUrl) return;
-      setFullFrame(dataUrl);
-      if (!(trackingRef.current.enabled && selectedIdRef.current !== null)) setFrame(dataUrl);
-      setSensorRatio(size.w / size.h);
-      void pushPreviewFrame(jpegDataUrlToBase64(dataUrl));
+      showFullFrame(video, size.w, size.h);
+      const packed = packRawFrame(video, size.w, size.h);
+      if (!packed.length || pushBusyRef.current) return;
+      pushBusyRef.current = true;
+      void pushPreviewFrame(packed).finally(() => {
+        pushBusyRef.current = false;
+      });
     };
 
     const timer = window.setInterval(pump, 66);
@@ -314,26 +398,45 @@ export default function App() {
   }, [debugClipId]);
 
   useEffect(() => {
+    return () => {
+      beeperRef.current?.close();
+      beeperRef.current = null;
+    };
+  }, []);
+
+  useEffect(() => {
     if (!lensOn || !previewReady) {
       beeperRef.current?.stop();
       referenceSharpness.current = null;
+      sharpnessSmoother.current.reset();
       return;
     }
     const beeper = beeperRef.current ?? new FocusBeeper();
     beeperRef.current = beeper;
+    sharpnessSmoother.current.reset();
     void beeper.start();
 
     const analyze = () => {
-      const image = fullImageRef.current ?? imageRef.current;
-      if (!image?.complete) return;
-      const size = sourceSize(image);
+      const image = fullCanvasRef.current;
+      if (!sourceReady(image)) return;
+      const fullSize = sourceSize(image);
+      const lockedCrop = trackingLockedRef.current ? trackCropRef.current : null;
+      const size = lockedCrop ? { w: lockedCrop.w, h: lockedCrop.h } : fullSize;
       if (!size.w || !size.h) return;
-      const cropW = size.w * (LENS_SIZE / Math.max(zoom, 1));
-      const cropH = size.h * (LENS_SIZE / Math.max(zoom, 1));
-      const cropX = clamp(lens.x * size.w - cropW / 2, 0, size.w - cropW);
-      const cropY = clamp(lens.y * size.h - cropH / 2, 0, size.h - cropH);
-      const sharpness = measureSharpness(image, { x: cropX, y: cropY, w: cropW, h: cropH });
-      if (referenceSharpness.current === null) referenceSharpness.current = Math.max(sharpness, 1);
+      const point = lensRef.current;
+      const zoomValue = Math.max(zoomRef.current, 1);
+      const cropW = size.w * (LENS_SIZE / zoomValue);
+      const cropH = size.h * (LENS_SIZE / zoomValue);
+      const cropX = clamp(point.x * size.w - cropW / 2, 0, size.w - cropW) + (lockedCrop?.x ?? 0);
+      const cropY = clamp(point.y * size.h - cropH / 2, 0, size.h - cropH) + (lockedCrop?.y ?? 0);
+      const sharpness = sharpnessSmoother.current.push(
+        measureSharpness(image, { x: cropX, y: cropY, w: cropW, h: cropH }),
+      );
+      if (referenceSharpness.current === null) {
+        referenceSharpness.current = Math.max(sharpness, 1e-6);
+      } else {
+        referenceSharpness.current = liftFocusReference(sharpness, referenceSharpness.current);
+      }
       beeper.setIntervalMs(beepIntervalMs(sharpness, referenceSharpness.current));
     };
 
@@ -343,27 +446,17 @@ export default function App() {
       window.clearInterval(timer);
       beeper.stop();
     };
-  }, [lensOn, fullFrame, lens, zoom, previewReady, debugClipId]);
+  }, [lensOn, lens, zoom, previewReady, debugClipId, trackingLocked]);
 
   useEffect(() => {
-    const image = fullImageRef.current ?? imageRef.current;
-    const canvas = lensCanvasRef.current;
-    if (!lensOn || !image?.complete || !canvas || !frameReady) return;
-    const size = sourceSize(image);
-    if (!size.w || !size.h) return;
-    const cropW = size.w * (LENS_SIZE / Math.max(zoom, 1));
-    const cropH = size.h * (LENS_SIZE / Math.max(zoom, 1));
-    const cropX = clamp(lens.x * size.w - cropW / 2, 0, size.w - cropW);
-    const cropY = clamp(lens.y * size.h - cropH / 2, 0, size.h - cropH);
-    const nextHeight = Math.round(360 / sensorRatio);
-    if (canvas.width !== 360 || canvas.height !== nextHeight) {
-      canvas.width = 360;
-      canvas.height = nextHeight;
-    }
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-    ctx.drawImage(image, cropX, cropY, cropW, cropH, 0, 0, canvas.width, canvas.height);
-  }, [fullFrame, frameReady, lensOn, lens, zoom, sensorRatio, debugClipId]);
+    const full = fullCanvasRef.current;
+    const view = viewCanvasRef.current;
+    if (!lensOn || !sourceReady(full) || !sourceReady(view) || !frameReady) return;
+    const crop = trackingLocked ? trackCrop : null;
+    if (crop) drawCrop(view, full, crop);
+    else drawSource(view, full, full.width, full.height);
+    paintLens();
+  }, [frameReady, lensOn, lens, zoom, sensorRatio, debugClipId, trackingLocked, trackCrop]);
 
   useEffect(() => {
     selectedIdRef.current = selectedId;
@@ -399,14 +492,13 @@ export default function App() {
   }, [settings?.trackingEnabled, settings?.trackingTarget, settings?.trackingMargin]);
 
   useEffect(() => {
-    if (!trackingOn || !fullFrame) return;
+    if (!trackingOn || !previewReady) return;
     let cancelled = false;
     const run = () => {
       if (cancelled || detectBusyRef.current) return;
-      const image = fullImageRef.current;
-      if (!image?.complete) return;
-      const frameW = image.naturalWidth;
-      const frameH = image.naturalHeight;
+      const image = fullCanvasRef.current;
+      if (!sourceReady(image)) return;
+      const { w: frameW, h: frameH } = sourceSize(image);
       if (!frameW || !frameH) return;
       detectBusyRef.current = true;
       setFrameSize({ w: frameW, h: frameH });
@@ -464,19 +556,13 @@ export default function App() {
       if (currentId !== null && !selected && stabilizerRef.current.ready) {
         stabilizerRef.current.update(null, frameW);
       } else if (selected) {
-        if (
-          stabilizerRef.current.ready &&
-          Math.hypot(selected.cx - stabilizerRef.current.cx, selected.cy - stabilizerRef.current.cy) >
-            frameW * 0.18
-        ) {
-          stabilizerRef.current.reset();
-        }
         stabilizerRef.current.update(selected, frameW);
       }
       if (currentId !== null && stabilizerRef.current.ready) {
+        const lead = stabilizerRef.current.lead();
         const rawCrop = trackingCrop(
-          stabilizerRef.current.cx,
-          stabilizerRef.current.cy,
+          lead.cx,
+          lead.cy,
           stabilizerRef.current.ow,
           stabilizerRef.current.oh,
           frameW,
@@ -491,12 +577,16 @@ export default function App() {
                 ...rawCrop,
                 w: held.w,
                 h: held.h,
-                x: Math.round(stabilizerRef.current.cx - held.w / 2),
-                y: Math.round(stabilizerRef.current.cy - held.h / 2),
+                x: lead.cx - held.w / 2,
+                y: lead.cy - held.h / 2,
               };
         setTrackCrop(crop);
-        const cropped = cropToDataUrl(image, crop);
-        if (cropped) setFrame(cropped);
+        const view = viewCanvasRef.current;
+        if (view) {
+          drawCrop(view, image, crop);
+          paintLens();
+          if (crop.w > 0 && crop.h > 0) setSensorRatio(crop.w / crop.h);
+        }
         void setTrackingCrop({
           active: true,
           x: crop.x,
@@ -508,7 +598,12 @@ export default function App() {
         });
       } else {
         setTrackCrop(null);
-        setFrame(fullFrame);
+        const view = viewCanvasRef.current;
+        if (view) {
+          drawSource(view, image, frameW, frameH);
+          paintLens();
+          setSensorRatio(frameW / frameH);
+        }
         void setTrackingCrop({
           active: false,
           x: 0,
@@ -521,23 +616,44 @@ export default function App() {
       }
       detectBusyRef.current = false;
     };
-    const image = fullImageRef.current;
-    if (image?.complete && image.naturalWidth) {
-      run();
-    } else {
-      image?.addEventListener("load", run, { once: true });
-    }
+    run();
     return () => {
       cancelled = true;
       detectBusyRef.current = false;
-      image?.removeEventListener("load", run);
     };
-  }, [trackingOn, fullFrame, selectedId, settings?.trackingTarget, settings?.trackingMargin]);
+  }, [trackingOn, previewReady, frameReady, selectedId, settings?.trackingTarget, settings?.trackingMargin]);
 
   const persist = async (next: Settings) => {
+    settingsRef.current = next;
     setSettings(next);
     const saved = await saveSettings(next);
-    setSettings(saved);
+    if (settingsRef.current === next) {
+      settingsRef.current = saved;
+      setSettings(saved);
+    }
+  };
+
+  const commitCameraParams = (target: "live" | "photo", params: CameraParams) => {
+    const current = settingsRef.current;
+    if (!current) return;
+    const next =
+      target === "live" ? { ...current, liveParams: params } : { ...current, photoParams: params };
+    settingsRef.current = next;
+    setSettings(next);
+    paramWriteRef.current = paramWriteRef.current.catch(() => undefined).then(() =>
+      run(async () => {
+        const latest = settingsRef.current;
+        if (!latest) return;
+        const saved = await saveSettings(latest);
+        if (settingsRef.current === latest) {
+          settingsRef.current = saved;
+          setSettings(saved);
+        }
+        const applied = settingsRef.current;
+        if (!applied) return;
+        await applyParams(target, target === "live" ? applied.liveParams : applied.photoParams);
+      }),
+    );
   };
 
   const run = async (fn: () => Promise<unknown>) => {
@@ -597,8 +713,7 @@ export default function App() {
               run(async () => {
                 await setLiveView(!status.liveView);
                 if (status.liveView) {
-                  setFrame("");
-                  setFullFrame("");
+                  clearPreview();
                   setLensOn(false);
                 }
               })
@@ -614,7 +729,7 @@ export default function App() {
             Снять кадр
           </button>
           <button
-            className={`btn ${seriesActive ? "danger" : ""}`}
+            className={`btn ${seriesActive ? "danger" : "primary"}`}
             disabled={seriesActive ? false : busy || !captureReady}
             onClick={() => {
               if (seriesActive) {
@@ -713,13 +828,7 @@ export default function App() {
             params={settings.liveParams}
             choices={choices}
             disabled={busy || !status.connected}
-            onChange={(liveParams) => setSettings({ ...settings, liveParams })}
-            onApply={() =>
-              run(async () => {
-                await persist(settings);
-                await applyParams("live", settings.liveParams);
-              })
-            }
+            onChange={(liveParams) => commitCameraParams("live", liveParams)}
           />
 
           <ParamEditor
@@ -727,13 +836,7 @@ export default function App() {
             params={settings.photoParams}
             choices={choices}
             disabled={busy || !status.connected}
-            onChange={(photoParams) => setSettings({ ...settings, photoParams })}
-            onApply={() =>
-              run(async () => {
-                await persist(settings);
-                await applyParams("photo", settings.photoParams);
-              })
-            }
+            onChange={(photoParams) => commitCameraParams("photo", photoParams)}
           />
 
           <section className="panel">
@@ -912,6 +1015,18 @@ export default function App() {
             </div>
             <div className="hint">{status.message}</div>
           </div>
+          {debugClip && (
+            <video
+              key={debugClip.id}
+              ref={debugVideoRef}
+              className="debug-decoder"
+              src={debugClip.src}
+              loop
+              muted
+              autoPlay
+              playsInline
+            />
+          )}
           <div className="stage-frame">
             <div
               ref={stageRef}
@@ -919,43 +1034,9 @@ export default function App() {
               style={{ ["--sensor-ratio" as string]: String(sensorRatio) }}
               onClick={placeLens}
             >
-              {debugClip && (
-                <video
-                  key={debugClip.id}
-                  ref={debugVideoRef}
-                  className="debug-decoder"
-                  src={debugClip.src}
-                  loop
-                  muted
-                  autoPlay
-                  playsInline
-                />
-              )}
-              {fullFrame && (
-                <img
-                  ref={fullImageRef}
-                  className="full-decoder"
-                  src={fullFrame}
-                  alt=""
-                />
-              )}
-              {frame ? (
-                <img
-                  ref={(node) => {
-                    imageRef.current = node;
-                  }}
-                  className="live"
-                  src={frame}
-                  alt="Live View"
-                  onLoad={(e) => {
-                    const img = e.currentTarget;
-                    if (img.naturalWidth && img.naturalHeight) {
-                      setSensorRatio(img.naturalWidth / img.naturalHeight);
-                      setFrameReady((n) => n + 1);
-                    }
-                  }}
-                />
-              ) : (
+              <canvas ref={fullCanvasRef} className="full-decoder" />
+              <canvas ref={viewCanvasRef} className="live" aria-label="Live View" />
+              {!previewReady && (
                 <div className="placeholder">
                   {status.connected
                     ? "Включите Live View, чтобы увидеть изображение с камеры"
@@ -1002,19 +1083,6 @@ export default function App() {
                   <span className="tick e" />
                 </div>
               )}
-              {lensOn && previewReady && (
-                <div
-                  className="lens"
-                  style={{
-                    width: `${LENS_SIZE * 100}%`,
-                    height: `${LENS_SIZE * 100}%`,
-                    left: `${(lens.x - LENS_SIZE / 2) * 100}%`,
-                    top: `${(lens.y - LENS_SIZE / 2) * 100}%`,
-                  }}
-                >
-                  <canvas ref={lensCanvasRef} />
-                </div>
-              )}
             </div>
           </div>
           {error && <div className="hint">{error}</div>}
@@ -1041,10 +1109,8 @@ export default function App() {
                   setDebugClipId(null);
                   setDebugMenuOpen(false);
                   setLensOn(false);
-                  setFrame("");
-                  setFullFrame("");
+                  clearPreview();
                   setSelectedId(null);
-                  imageRef.current = null;
                 }}
               >
                 <strong>Камера</strong>
@@ -1057,14 +1123,14 @@ export default function App() {
                   onClick={() => {
                     setDebugClipId(clip.id);
                     setDebugMenuOpen(false);
-                    setFrame("");
-                    setFullFrame("");
+                    clearPreview();
                     setSelectedId(null);
                     trackerRef.current.reset();
                     stabilizerRef.current.reset();
                     overlaySmoothRef.current.clear();
                     setLensOn(false);
                     referenceSharpness.current = null;
+                    sharpnessSmoother.current.reset();
                   }}
                 >
                   <strong>{clip.label}</strong>

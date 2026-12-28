@@ -27,14 +27,6 @@ These clips are included in the application so the interface can be checked with
 - Source: https://commons.wikimedia.org/wiki/File:Jupiter-HubbleSpaceTelescope-Animation-20190823.webm
 - Changes: cropped, scaled, animated left to right, and given seeing, sensor noise, and two moons.
 
-### Saturn: Saturn - HST 2019-06-20 full size
-
-- Author: NASA, ESA, A. Simon (Goddard Space Flight Center), M.H. Wong (UC Berkeley), OPAL Team
-- License: Creative Commons Attribution 4.0 International
-- License URL: https://creativecommons.org/licenses/by/4.0/
-- Source: https://commons.wikimedia.org/wiki/File:Saturn_-_HST_2019-06-20_full_size.jpg
-- Changes: cropped, scaled, animated across the frame, and given seeing and sensor noise.
-
 ### Mars: Mars at Closest Approach 2016
 
 - Author: Jesús Santos Garzás / APOD Videos

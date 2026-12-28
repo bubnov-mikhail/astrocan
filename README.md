@@ -37,7 +37,7 @@ brew install gphoto2 ffmpeg libraw
 
 Готовое приложение:
 
-1. Откройте `dist-macos/Astrocan_0.1.1_aarch64.dmg` или `Astrocan.app`.
+1. Откройте `dist-macos/Astrocan_1.0.0_aarch64.dmg` или `Astrocan.app`.
 2. Перетащите Astrocan в «Программы» либо запустите `.app` напрямую.
 3. Подключите камеру по USB и откройте Astrocan.
 
@@ -109,14 +109,14 @@ Astrocan использует сторонние программы и библ�
 
 ### Rust
 
-- `serde`, `serde_json`, `chrono`, `dirs`, `parking_lot`, `regex`, `thiserror`, `image`, `base64`, `uuid` — MIT OR Apache-2.0
+- `serde`, `serde_json`, `chrono`, `dirs`, `parking_lot`, `regex`, `thiserror`, `image`, `uuid` — MIT OR Apache-2.0
 - `portable-pty` — MIT
 
 ### Ролики отладки
 
 - Луна: [Moon Close Up (Free to Use Stock Video Footage)](https://commons.wikimedia.org/wiki/File:Moon_Close_Up_(Free_to_Use_Stock_Video_Footage).webm), Jeffrey Beach, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Кадр стабилизирован, обрезан и дополнен плавным изменением резкости.
 - Юпитер: [Jupiter-HubbleSpaceTelescope-Animation-20190823](https://commons.wikimedia.org/wiki/File:Jupiter-HubbleSpaceTelescope-Animation-20190823.webm), NASA, ESA, A. Simon, M.H. Wong и L. Hustak / Hubble OPAL.
-- Сатурн: [Saturn - HST 2019-06-20 full size](https://commons.wikimedia.org/wiki/File:Saturn_-_HST_2019-06-20_full_size.jpg), NASA, ESA, A. Simon, M.H. Wong и OPAL Team, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+- Сатурн: собственная съёмка автора.
 - Марс: [Mars at Closest Approach 2016](https://commons.wikimedia.org/wiki/File:Mars_at_Closest_Approach_2016.webm), Jesús Santos Garzás / APOD Videos, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 
 ### Подготовка роликов отладки

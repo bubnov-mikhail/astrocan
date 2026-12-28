@@ -1,9 +1,12 @@
-export function makePreviewFrame(tick: number): string {
-  const canvas = document.createElement("canvas");
-  canvas.width = 960;
-  canvas.height = 640;
+let previewCanvas: HTMLCanvasElement | null = null;
+
+export function makePreviewFrame(tick: number): HTMLCanvasElement {
+  if (!previewCanvas) previewCanvas = document.createElement("canvas");
+  const canvas = previewCanvas;
+  if (canvas.width !== 960) canvas.width = 960;
+  if (canvas.height !== 640) canvas.height = 640;
   const ctx = canvas.getContext("2d");
-  if (!ctx) return "";
+  if (!ctx) return canvas;
   ctx.fillStyle = "#05070c";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
   for (let i = 0; i < 180; i += 1) {
@@ -24,5 +27,5 @@ export function makePreviewFrame(tick: number): string {
   ctx.beginPath();
   ctx.arc(cx, cy, 28, 0, Math.PI * 2);
   ctx.fill();
-  return canvas.toDataURL("image/jpeg", 0.86);
+  return canvas;
 }

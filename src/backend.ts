@@ -88,7 +88,7 @@ const mockCodecs: CodecOption[] = [
 ];
 
 let mockPreviewSource: "camera" | "debug" = "camera";
-let mockLatestJpeg = "";
+let mockHasDebugFrame = false;
 let mockRecordedFrames = 0;
 
 export async function getSettings(): Promise<Settings> {
@@ -143,7 +143,7 @@ function sleep(ms: number): Promise<void> {
 
 export async function captureStill(burst: boolean): Promise<string> {
   if (!isTauri()) {
-    if (mockPreviewSource === "debug" && !mockLatestJpeg) {
+    if (mockPreviewSource === "debug" && !mockHasDebugFrame) {
       throw new Error("Нет кадра потока отладки");
     }
     if (!burst) {
@@ -199,7 +199,7 @@ export async function stopBurst(): Promise<string> {
 
 export async function startLiveCapture(): Promise<string> {
   if (!isTauri()) {
-    if (mockPreviewSource === "debug" && !mockLatestJpeg) {
+    if (mockPreviewSource === "debug" && !mockHasDebugFrame) {
       throw new Error("Нет кадра потока отладки");
     }
     mockRecordedFrames = 0;
@@ -222,9 +222,16 @@ export async function stopLiveCapture(): Promise<string> {
   return invoke<string>("stop_live_capture");
 }
 
-export async function latestLiveFrame(): Promise<string> {
-  if (!isTauri()) return mockLatestJpeg;
-  return invoke<string>("latest_live_frame");
+function asBytes(data: ArrayBuffer | Uint8Array | number[] | string): Uint8Array {
+  if (data instanceof Uint8Array) return data;
+  if (data instanceof ArrayBuffer) return new Uint8Array(data);
+  if (Array.isArray(data)) return Uint8Array.from(data);
+  return new Uint8Array();
+}
+
+export async function latestLiveFrame(): Promise<Uint8Array> {
+  if (!isTauri()) return new Uint8Array();
+  return asBytes(await invoke<ArrayBuffer | Uint8Array | number[]>("latest_live_frame"));
 }
 
 export async function setPreviewSource(source: "camera" | "debug"): Promise<string> {
@@ -233,21 +240,21 @@ export async function setPreviewSource(source: "camera" | "debug"): Promise<stri
       throw new Error("Сначала остановите запись Live View");
     }
     mockPreviewSource = source;
-    mockLatestJpeg = "";
+    mockHasDebugFrame = false;
     return source === "debug" ? "Поток отладки" : "Поток камеры";
   }
   return invoke<string>("set_preview_source", { source });
 }
 
-export async function pushPreviewFrame(jpeg: string): Promise<void> {
-  if (!jpeg) return;
+export async function pushPreviewFrame(frame: Uint8Array): Promise<void> {
+  if (!frame.length) return;
   if (!isTauri()) {
     if (mockPreviewSource !== "debug") return;
-    mockLatestJpeg = jpeg;
+    mockHasDebugFrame = true;
     if (mockStatus.recording) mockRecordedFrames += 1;
     return;
   }
-  await invoke("push_preview_frame", { jpeg });
+  await invoke("push_preview_frame", frame);
 }
 
 export async function setTrackingCrop(crop: TrackingCrop): Promise<void> {

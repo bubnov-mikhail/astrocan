@@ -5,8 +5,8 @@ use crate::gphoto::{
 };
 use crate::ptp::PtpGuard;
 use crate::settings::{dated_dir, save_settings, CameraParams, Settings};
-use crate::stream::{PreviewSource, PreviewStream};
-use crate::track::{crop_image_file, crop_jpeg, TrackingCrop};
+use crate::stream::{decode_frame, is_jpeg, PreviewSource, PreviewStream};
+use crate::track::{crop_image, crop_image_file, TrackingCrop};
 use crate::video::{available_codecs, CodecOption, Recorder};
 use chrono::Local;
 use parking_lot::Mutex;
@@ -163,7 +163,7 @@ impl CameraHub {
         self.inner.lock().codecs.clone()
     }
 
-    pub fn latest_jpeg(&self) -> Vec<u8> {
+    pub fn latest_frame(&self) -> Vec<u8> {
         self.inner.lock().preview.latest()
     }
 
@@ -190,8 +190,8 @@ impl CameraHub {
         })
     }
 
-    pub fn push_preview_frame(&self, jpeg: Vec<u8>, app: AppHandle) -> Result<(), String> {
-        if jpeg.is_empty() {
+    pub fn push_preview_frame(&self, frame: Vec<u8>, app: AppHandle) -> Result<(), String> {
+        if frame.is_empty() {
             return Err("Пустой кадр потока".into());
         }
         {
@@ -199,7 +199,7 @@ impl CameraHub {
             if !inner.preview.source.is_debug() {
                 return Ok(());
             }
-            self.ingest_locked(&mut inner, jpeg);
+            self.ingest_locked(&mut inner, frame);
         }
         let _ = app.emit("live-frame", ());
         Ok(())
@@ -1073,13 +1073,19 @@ fn finalize_photo(
 }
 
 impl CameraHub {
-    fn ingest_locked(&self, inner: &mut Inner, jpeg: Vec<u8>) {
-        let cropped = if inner.preview.recorder.is_some() && inner.tracking.is_active() {
-            crop_jpeg(&jpeg, inner.tracking).ok()
+    fn ingest_locked(&self, inner: &mut Inner, frame: Vec<u8>) {
+        let record = if inner.preview.recorder.is_some() {
+            decode_frame(&frame).ok().and_then(|image| {
+                if inner.tracking.is_active() {
+                    crop_image(&image, inner.tracking).ok().or(Some(image))
+                } else {
+                    Some(image)
+                }
+            })
         } else {
             None
         };
-        let stats = inner.preview.ingest(jpeg, cropped.as_deref());
+        let stats = inner.preview.ingest(frame, record.as_ref());
         if stats.fps > 0.0 {
             inner.status.fps = if inner.status.fps > 0.0 {
                 0.8 * inner.status.fps + 0.2 * stats.fps
@@ -1135,17 +1141,16 @@ impl CameraHub {
                     cancelled = true;
                     break;
                 }
-                let (jpeg, tracking) = {
+                let (frame, tracking) = {
                     let inner = self.inner.lock();
                     (inner.preview.latest_full(), inner.tracking)
                 };
-                if jpeg.is_empty() {
+                if frame.is_empty() {
                     return Err("Нет кадра потока".into());
                 }
-                let jpeg = crop_jpeg(&jpeg, tracking)?;
                 self.inner.lock().status.message = format!("Съёмка кадра {} из {count}…", i + 1);
                 let _ = app.emit("status", self.status());
-                let dest = save_preview_jpeg(&jpeg, &dir, &format, i + 1)?;
+                let dest = save_preview_frame(&frame, &dir, &format, i + 1, tracking)?;
                 saved.push(dest);
                 if i + 1 < count
                     && !sleep_while_running(
@@ -1206,27 +1211,35 @@ fn capture_done_message(saved: usize, dir: &Path, cancelled: bool) -> String {
     }
 }
 
-fn save_preview_jpeg(jpeg: &[u8], dir: &Path, format: &str, index: u32) -> Result<PathBuf, String> {
+fn save_preview_frame(
+    frame: &[u8],
+    dir: &Path,
+    format: &str,
+    index: u32,
+    crop: TrackingCrop,
+) -> Result<PathBuf, String> {
     let stamp = Local::now().format("%H%M%S");
-    let jpeg_path = dir.join(format!("astrocan_{stamp}_{index:03}.jpg"));
-    fs::write(&jpeg_path, jpeg).map_err(|e| e.to_string())?;
+    if !crop.is_active() && is_jpeg(frame) && format != "tiff" && format != "fits" {
+        let dest = dir.join(format!("astrocan_{stamp}_{index:03}.jpg"));
+        fs::write(&dest, frame).map_err(|e| e.to_string())?;
+        return Ok(dest);
+    }
+    let image = crop_image(&decode_frame(frame)?, crop)?;
     match format {
-        "tiff" => {
+        "tiff" | "fits" => {
             let dest = dir.join(format!("astrocan_{stamp}_{index:03}.tiff"));
-            let img = image::load_from_memory(jpeg).map_err(|e| e.to_string())?;
-            img.save(&dest).map_err(|e| e.to_string())?;
-            let _ = fs::remove_file(&jpeg_path);
+            image.save(&dest).map_err(|e| e.to_string())?;
             Ok(dest)
         }
-        "fits" => {
-            // Preview frames are already JPEG, so keep a FITS-friendly TIFF copy.
-            let dest = dir.join(format!("astrocan_{stamp}_{index:03}.tiff"));
-            let img = image::load_from_memory(jpeg).map_err(|e| e.to_string())?;
-            img.save(&dest).map_err(|e| e.to_string())?;
-            let _ = fs::remove_file(&jpeg_path);
+        _ => {
+            let dest = dir.join(format!("astrocan_{stamp}_{index:03}.jpg"));
+            let mut file = fs::File::create(&dest).map_err(|e| e.to_string())?;
+            let encoder = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut file, 95);
+            image
+                .write_with_encoder(encoder)
+                .map_err(|e| e.to_string())?;
             Ok(dest)
         }
-        _ => Ok(jpeg_path),
     }
 }
 

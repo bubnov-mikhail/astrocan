@@ -22,8 +22,8 @@ export const DEBUG_CLIPS: DebugClip[] = [
   },
   {
     id: "saturn-drift",
-    label: "Сатурн · без tracking",
-    hint: "Полные кольца, шум и seeing, диск плывёт по кадру",
+    label: "Сатурн",
+    hint: "Собственная съёмка: небольшой диск с кольцами медленно смещается по кадру",
     src: "/debug-media/saturn-drift.mp4",
   },
   {

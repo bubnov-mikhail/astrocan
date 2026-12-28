@@ -1,6 +1,5 @@
 use image::{DynamicImage, ImageBuffer, Rgb, RgbImage};
 use serde::Deserialize;
-use std::io::Cursor;
 
 #[derive(Debug, Clone, Copy, Deserialize, Default)]
 #[serde(rename_all = "camelCase")]
@@ -18,19 +17,6 @@ impl TrackingCrop {
     pub fn is_active(self) -> bool {
         self.active && self.w >= 2.0 && self.h >= 2.0 && self.frame_w >= 2.0 && self.frame_h >= 2.0
     }
-}
-
-pub fn crop_jpeg(jpeg: &[u8], crop: TrackingCrop) -> Result<Vec<u8>, String> {
-    if !crop.is_active() {
-        return Ok(jpeg.to_vec());
-    }
-    let img = image::load_from_memory(jpeg).map_err(|e| e.to_string())?;
-    let cropped = crop_image(&img, crop)?;
-    let mut out = Cursor::new(Vec::new());
-    cropped
-        .write_to(&mut out, image::ImageFormat::Jpeg)
-        .map_err(|e| e.to_string())?;
-    Ok(out.into_inner())
 }
 
 pub fn crop_image(img: &DynamicImage, crop: TrackingCrop) -> Result<DynamicImage, String> {

@@ -19,7 +19,6 @@ SRC = Path("/tmp/astrocan-src")
 SOURCES = {
     "moon-close.webm": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Moon_Close_Up_%28Free_to_Use_Stock_Video_Footage%29.webm",
     "jupiter.webm": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Jupiter-HubbleSpaceTelescope-Animation-20190823.webm",
-    "saturn-hst-2019-full.jpg": "https://upload.wikimedia.org/wikipedia/commons/5/53/Saturn_-_HST_2019-06-20_full_size.jpg",
     "mars-2016.webm": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Mars_at_Closest_Approach_2016.webm",
 }
 
@@ -284,47 +283,6 @@ def process_jupiter() -> None:
     encode(out, OUT / "jupiter.mp4", crf=23)
 
 
-def process_saturn() -> None:
-    still = punch_black(Image.open(SRC / "saturn-hst-2019-full.jpg"), threshold=12)
-    # Keep the full ring span, with a little padding so tips never clip.
-    bbox = still.getbbox()
-    if bbox is None:
-        raise SystemExit("Saturn mask is empty")
-    pad = 18
-    left = max(0, bbox[0] - pad)
-    top = max(0, bbox[1] - pad)
-    right = min(still.width, bbox[2] + pad)
-    bottom = min(still.height, bbox[3] + pad)
-    planet = still.crop((left, top, right, bottom))
-    target_w = 248
-    target_h = max(1, int(planet.height * (target_w / planet.width)))
-    planet = planet.resize((target_w, target_h), Image.Resampling.LANCZOS)
-
-    out = SRC / "saturn-comp"
-    out.mkdir(exist_ok=True)
-    for old in out.glob("*.png"):
-        old.unlink()
-    duration = 12.0
-    count = int(duration * FPS)
-    rng = random.Random(11)
-    max_x = W - planet.width - 24
-    max_y = H - planet.height - 24
-    for i in range(count):
-        t = i / FPS
-        p = i / max(count - 1, 1)
-        canvas = Image.new("RGB", (W, H), (2, 3, 6))
-        warped = seeing_warp(planet, t, amp=1.9)
-        warped = warped.filter(ImageFilter.GaussianBlur(radius=0.85))
-        x = int(24 + p * max_x + 2.4 * math.sin(t * 3.3) + rng.uniform(-1.1, 1.1))
-        y = int(max_y - p * (max_y - 24) + 2.0 * math.cos(t * 2.6) + rng.uniform(-1.0, 1.0))
-        x = min(max(8, x), W - warped.width - 8)
-        y = min(max(8, y), H - warped.height - 8)
-        canvas.paste(warped, (x, y), warped)
-        canvas = add_sensor_noise(canvas, amount=15, seed=2000 + i)
-        canvas.save(out / f"{i + 1:04d}.png")
-    encode(out, OUT / "saturn-drift.mp4", crf=23)
-
-
 def process_mars() -> None:
     frames = SRC / "mars-frames"
     # Real 2016 opposition footage from a small telescope. Crop author overlays.
@@ -365,8 +323,10 @@ def main() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     process_moon()
     process_jupiter()
-    process_saturn()
     process_mars()
+    saturn = OUT / "saturn-drift.mp4"
+    if not saturn.exists() or saturn.stat().st_size < 1000:
+        raise SystemExit("Saturn debug clip is missing: public/debug-media/saturn-drift.mp4")
     old_mars = OUT / "mars-stars.mp4"
     if old_mars.exists():
         old_mars.unlink()
