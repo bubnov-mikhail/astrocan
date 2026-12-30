@@ -215,10 +215,16 @@ footer {
   padding: 28px;
 }
 
-.about {
+.about,
+.support {
   display: grid;
   grid-template-columns: 0.9fr 1.1fr;
   gap: 24px;
+}
+
+.support p {
+  margin: 0 0 16px;
+  color: var(--muted);
 }
 
 .features {
@@ -359,6 +365,7 @@ footer {
 @media (max-width: 900px) {
   .hero,
   .about,
+  .support,
   .features,
   .gallery {
     grid-template-columns: 1fr;

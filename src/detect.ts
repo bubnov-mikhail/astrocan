@@ -271,7 +271,7 @@ export class TrackStabilizer {
   ready = false;
   private vx = 0;
   private vy = 0;
-  private missed = 0;
+  missed = 0;
   private histX: number[] = [];
   private histY: number[] = [];
   private histW: number[] = [];

@@ -26,6 +26,7 @@ export type Settings = {
   trackingEnabled: boolean;
   trackingTarget: "planet" | "star" | "satellite" | "region";
   trackingMargin: number;
+  trackingEdgeAlert: boolean;
   mirrorHorizontal: boolean;
   mirrorVertical: boolean;
 };

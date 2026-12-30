@@ -13,9 +13,20 @@ use camera::{CameraChoices, CameraHub, CameraStatus};
 use settings::{CameraParams, Settings};
 use track::TrackingCrop;
 use std::sync::Arc;
-use tauri::menu::{Menu, MenuItem};
+use tauri::menu::{
+    AboutMetadata, CheckMenuItem, Menu, MenuItem, PredefinedMenuItem, Submenu, HELP_SUBMENU_ID,
+    WINDOW_SUBMENU_ID,
+};
 use tauri::tray::{MouseButton, MouseButtonState, TrayIconBuilder, TrayIconEvent};
 use tauri::{AppHandle, Emitter, Manager, WindowEvent};
+
+const BOOSTY_URL: &str =
+    "https://boosty.to/mikhail_bubnov/posts/aa513f4d-c468-4aa2-8348-6c49d3603244";
+
+struct ThemeChecks {
+    day: CheckMenuItem<tauri::Wry>,
+    night: CheckMenuItem<tauri::Wry>,
+}
 use video::CodecOption;
 
 struct AppState {
@@ -28,8 +39,14 @@ fn get_settings(state: tauri::State<AppState>) -> Settings {
 }
 
 #[tauri::command]
-fn save_settings(state: tauri::State<AppState>, settings: Settings) -> Result<Settings, String> {
-    state.hub.update_settings(settings)
+fn save_settings(
+    app: AppHandle,
+    state: tauri::State<AppState>,
+    settings: Settings,
+) -> Result<Settings, String> {
+    let saved = state.hub.update_settings(settings)?;
+    sync_theme_checks(&app, &saved.theme);
+    Ok(saved)
 }
 
 #[tauri::command]
@@ -152,6 +169,133 @@ fn show_main(app: &AppHandle) {
     }
 }
 
+fn sync_theme_checks(app: &AppHandle, theme: &str) {
+    if let Some(checks) = app.try_state::<ThemeChecks>() {
+        let day = theme == "day";
+        let _ = checks.day.set_checked(day);
+        let _ = checks.night.set_checked(!day);
+    }
+}
+
+fn apply_theme(app: &AppHandle, theme: &str) {
+    if let Some(state) = app.try_state::<AppState>() {
+        let mut settings = state.hub.settings();
+        settings.theme = theme.to_string();
+        let _ = state.hub.update_settings(settings);
+    }
+    sync_theme_checks(app, theme);
+    let _ = app.emit("theme", theme);
+}
+
+fn open_boosty() {
+    let _ = std::process::Command::new("open").arg(BOOSTY_URL).spawn();
+}
+
+fn build_app_menu(app: &AppHandle, theme: &str) -> tauri::Result<(Menu<tauri::Wry>, ThemeChecks)> {
+    let pkg_info = app.package_info();
+    let config = app.config();
+    let about_metadata = AboutMetadata {
+        name: Some(pkg_info.name.clone()),
+        version: Some(pkg_info.version.to_string()),
+        copyright: config.bundle.copyright.clone(),
+        authors: config.bundle.publisher.clone().map(|publisher| vec![publisher]),
+        ..Default::default()
+    };
+    let day_checked = theme == "day";
+    let day = CheckMenuItem::with_id(
+        app,
+        "view-day",
+        "Дневная тема",
+        true,
+        day_checked,
+        None::<&str>,
+    )?;
+    let night = CheckMenuItem::with_id(
+        app,
+        "view-night",
+        "Ночная тема",
+        true,
+        !day_checked,
+        None::<&str>,
+    )?;
+    let boosty = MenuItem::with_id(
+        app,
+        "boosty",
+        "Отблагодарить на Boosty",
+        true,
+        None::<&str>,
+    )?;
+
+    let window_menu = Submenu::with_id_and_items(
+        app,
+        WINDOW_SUBMENU_ID,
+        "Window",
+        true,
+        &[
+            &PredefinedMenuItem::minimize(app, None)?,
+            &PredefinedMenuItem::maximize(app, None)?,
+            &PredefinedMenuItem::separator(app)?,
+            &PredefinedMenuItem::close_window(app, None)?,
+        ],
+    )?;
+    let help_menu = Submenu::with_id_and_items(app, HELP_SUBMENU_ID, "Help", true, &[&boosty])?;
+    let menu = Menu::with_items(
+        app,
+        &[
+            &Submenu::with_items(
+                app,
+                pkg_info.name.clone(),
+                true,
+                &[
+                    &PredefinedMenuItem::about(app, None, Some(about_metadata))?,
+                    &PredefinedMenuItem::separator(app)?,
+                    &PredefinedMenuItem::services(app, None)?,
+                    &PredefinedMenuItem::separator(app)?,
+                    &PredefinedMenuItem::hide(app, None)?,
+                    &PredefinedMenuItem::hide_others(app, None)?,
+                    &PredefinedMenuItem::separator(app)?,
+                    &PredefinedMenuItem::quit(app, None)?,
+                ],
+            )?,
+            &Submenu::with_items(
+                app,
+                "File",
+                true,
+                &[&PredefinedMenuItem::close_window(app, None)?],
+            )?,
+            &Submenu::with_items(
+                app,
+                "Edit",
+                true,
+                &[
+                    &PredefinedMenuItem::undo(app, None)?,
+                    &PredefinedMenuItem::redo(app, None)?,
+                    &PredefinedMenuItem::separator(app)?,
+                    &PredefinedMenuItem::cut(app, None)?,
+                    &PredefinedMenuItem::copy(app, None)?,
+                    &PredefinedMenuItem::paste(app, None)?,
+                    &PredefinedMenuItem::select_all(app, None)?,
+                ],
+            )?,
+            &Submenu::with_items(
+                app,
+                "View",
+                true,
+                &[
+                    &PredefinedMenuItem::fullscreen(app, None)?,
+                    &PredefinedMenuItem::separator(app)?,
+                    &day,
+                    &night,
+                ],
+            )?,
+            &window_menu,
+            &help_menu,
+        ],
+    )?;
+
+    Ok((menu, ThemeChecks { day, night }))
+}
+
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     let hub = Arc::new(CameraHub::new());
@@ -183,6 +327,17 @@ pub fn run() {
         .setup(move |app| {
             hub_setup.start_background(app.handle().clone());
 
+            let (app_menu, theme_checks) =
+                build_app_menu(app.handle(), &hub_setup.settings().theme)?;
+            app.manage(theme_checks);
+            app.set_menu(app_menu)?;
+            app.on_menu_event(|app, event| match event.id.as_ref() {
+                "view-day" => apply_theme(app, "day"),
+                "view-night" => apply_theme(app, "night"),
+                "boosty" => open_boosty(),
+                _ => {}
+            });
+
             let show = MenuItem::with_id(app, "show", "Открыть Astrocan", true, None::<&str>)?;
             let night = MenuItem::with_id(app, "night", "Ночной режим", true, None::<&str>)?;
             let day = MenuItem::with_id(app, "day", "Дневной режим", true, None::<&str>)?;
@@ -202,11 +357,11 @@ pub fn run() {
                 .on_menu_event(|app, event| match event.id.as_ref() {
                     "show" => show_main(app),
                     "night" => {
-                        let _ = app.emit("theme", "night");
+                        apply_theme(app, "night");
                         show_main(app);
                     }
                     "day" => {
-                        let _ = app.emit("theme", "day");
+                        apply_theme(app, "day");
                         show_main(app);
                     }
                     "quit" => {

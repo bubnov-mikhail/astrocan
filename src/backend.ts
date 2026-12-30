@@ -46,6 +46,7 @@ const mockSettings: Settings = {
   trackingEnabled: false,
   trackingTarget: "planet",
   trackingMargin: 0.35,
+  trackingEdgeAlert: true,
   mirrorHorizontal: false,
   mirrorVertical: false,
 };

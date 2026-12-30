@@ -539,6 +539,125 @@ input[type="text"] {
 .region-handle.se { transform: translate(50%, 50%); }
 .region-handle.sw { transform: translate(-50%, 50%); }
 
+.edge-alerts {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 4;
+  overflow: hidden;
+}
+
+.edge-alerts .edge {
+  position: absolute;
+  display: block;
+}
+
+.edge-alerts .edge::after {
+  content: "";
+  position: absolute;
+  border-style: solid;
+  border-color: transparent;
+}
+
+.edge-alerts .edge.left,
+.edge-alerts .edge.right {
+  top: 0;
+  bottom: 0;
+  width: 34%;
+}
+
+.edge-alerts .edge.top,
+.edge-alerts .edge.bottom {
+  left: 0;
+  right: 0;
+  height: 34%;
+}
+
+.edge-alerts .edge.left {
+  left: 0;
+  background: radial-gradient(ellipse 72% 58% at 0% 50%, rgba(214, 48, 42, 0.78), rgba(214, 48, 42, 0.16) 46%, transparent 72%);
+}
+
+.edge-alerts .edge.right {
+  right: 0;
+  background: radial-gradient(ellipse 72% 58% at 100% 50%, rgba(214, 48, 42, 0.78), rgba(214, 48, 42, 0.16) 46%, transparent 72%);
+}
+
+.edge-alerts .edge.top {
+  top: 0;
+  background: radial-gradient(ellipse 58% 72% at 50% 0%, rgba(214, 48, 42, 0.78), rgba(214, 48, 42, 0.16) 46%, transparent 72%);
+}
+
+.edge-alerts .edge.bottom {
+  bottom: 0;
+  background: radial-gradient(ellipse 58% 72% at 50% 100%, rgba(214, 48, 42, 0.78), rgba(214, 48, 42, 0.16) 46%, transparent 72%);
+}
+
+.edge-alerts .edge.left::after {
+  left: 8px;
+  top: 50%;
+  margin-top: -9px;
+  border-width: 9px 12px 9px 0;
+  border-right-color: rgba(255, 214, 206, 0.92);
+}
+
+.edge-alerts .edge.right::after {
+  right: 8px;
+  top: 50%;
+  margin-top: -9px;
+  border-width: 9px 0 9px 12px;
+  border-left-color: rgba(255, 214, 206, 0.92);
+}
+
+.edge-alerts .edge.top::after {
+  top: 8px;
+  left: 50%;
+  margin-left: -9px;
+  border-width: 0 9px 12px;
+  border-bottom-color: rgba(255, 214, 206, 0.92);
+}
+
+.edge-alerts .edge.bottom::after {
+  bottom: 8px;
+  left: 50%;
+  margin-left: -9px;
+  border-width: 12px 9px 0;
+  border-top-color: rgba(255, 214, 206, 0.92);
+}
+
+.edge-alerts.calm .edge,
+.edge-alerts.near .edge {
+  animation: edge-warn 1.15s ease-in-out infinite;
+}
+
+.edge-alerts.urgent .edge,
+.edge-alerts.lost .edge {
+  animation: edge-warn 0.42s ease-in-out infinite;
+}
+
+
+[data-theme="night"] .edge-alerts .edge.left {
+  background: radial-gradient(ellipse 72% 58% at 0% 50%, rgba(196, 42, 42, 0.7), rgba(140, 16, 16, 0.18) 48%, transparent 72%);
+}
+
+[data-theme="night"] .edge-alerts .edge.right {
+  background: radial-gradient(ellipse 72% 58% at 100% 50%, rgba(196, 42, 42, 0.7), rgba(140, 16, 16, 0.18) 48%, transparent 72%);
+}
+
+[data-theme="night"] .edge-alerts .edge.top {
+  background: radial-gradient(ellipse 58% 72% at 50% 0%, rgba(196, 42, 42, 0.7), rgba(140, 16, 16, 0.18) 48%, transparent 72%);
+}
+
+[data-theme="night"] .edge-alerts .edge.bottom {
+  background: radial-gradient(ellipse 58% 72% at 50% 100%, rgba(196, 42, 42, 0.7), rgba(140, 16, 16, 0.18) 48%, transparent 72%);
+}
+
+@keyframes edge-warn {
+  0%,
+  100% { filter: brightness(0.82); }
+  50% { filter: brightness(1.18); }
+}
+
 .track-lock {
   position: absolute;
   inset: 0;
@@ -583,8 +702,13 @@ input[type="text"] {
   left: calc(50% + 14px);
 }
 
+.tracking-edge-alert,
 .tracking-margin {
   grid-column: 1 / -1;
+}
+
+.tracking-edge-alert .toggle {
+  align-self: flex-start;
 }
 
 .tracking-margin input[type="range"] {
@@ -649,6 +773,61 @@ input[type="text"] {
 
 .switch.on {
   border-color: var(--accent);
+}
+
+.toggle {
+  position: relative;
+  align-self: flex-start;
+  width: 44px;
+  height: 26px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #c5d0dc;
+  cursor: pointer;
+}
+
+.toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  box-shadow: 0 1px 2px rgba(27, 36, 48, 0.18);
+  transition: transform 0.16s ease;
+}
+
+.toggle.on {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.toggle.on .toggle-knob {
+  transform: translateX(18px);
+  border-color: transparent;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+[data-theme="night"] .toggle:not(.on) {
+  background: #2a0c0c;
+}
+
+[data-theme="night"] .toggle-knob {
+  background: #f0b4b4;
+  border-color: #6e1c1c;
+  box-shadow: none;
+}
+
+[data-theme="night"] .toggle.on .toggle-knob {
+  background: #1a0505;
+  border-color: transparent;
 }
 
 .stage.lens-on {

@@ -23,11 +23,43 @@ import {
   stopLiveCapture,
 } from "./backend";
 import { DEBUG_CLIPS, debugClipById, type DebugClipId } from "./debug";
+import {
+  EdgeSiren,
+  emptyEdgeAlert,
+  evaluateEdgeAlert,
+  sameEdgeAlert,
+  type EdgeAlertView,
+  type EdgeCrop,
+  type EdgeMemory,
+} from "./edgeAlert";
 import { RegionOverlay } from "./RegionOverlay";
 import { Select } from "./Select";
 
 function optionsFrom(values: string[]) {
   return values.map((value) => ({ value, label: value }));
+}
+
+function Toggle({
+  on,
+  label,
+  onToggle,
+}: {
+  on: boolean;
+  label: string;
+  onToggle: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      className={`toggle ${on ? "on" : ""}`}
+      onClick={onToggle}
+    >
+      <span className="toggle-knob" aria-hidden="true" />
+    </button>
+  );
 }
 import {
   clampCrop,
@@ -213,6 +245,7 @@ export default function App() {
   const [detections, setDetections] = useState<Detection[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [trackCrop, setTrackCrop] = useState<CropRect | null>(null);
+  const [edgeAlert, setEdgeAlert] = useState<EdgeAlertView>(emptyEdgeAlert);
   const [regionRect, setRegionRect] = useState<RegionRect | null>(null);
   const [frameSize, setFrameSize] = useState({ w: 0, h: 0 });
   const fullCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -225,6 +258,10 @@ export default function App() {
   const debugMenuRef = useRef<HTMLDivElement | null>(null);
   const debugClipIdRef = useRef<DebugClipId | null>(null);
   const beeperRef = useRef<FocusBeeper | null>(null);
+  const sirenRef = useRef<EdgeSiren | null>(null);
+  const edgeMemoryRef = useRef<EdgeMemory | null>(null);
+  const edgeAlertRef = useRef<EdgeAlertView>(emptyEdgeAlert);
+  const edgeMissRef = useRef(0);
   const referenceSharpness = useRef<number | null>(null);
   const sharpnessSmoother = useRef(new SharpnessSmoother());
   const detectBusyRef = useRef(false);
@@ -471,8 +508,22 @@ export default function App() {
     return () => {
       beeperRef.current?.close();
       beeperRef.current = null;
+      sirenRef.current?.close();
+      sirenRef.current = null;
     };
   }, []);
+
+  const edgeAlertOn = settings?.trackingEdgeAlert !== false;
+
+  useEffect(() => {
+    const siren = sirenRef.current ?? new EdgeSiren();
+    sirenRef.current = siren;
+    if (!edgeAlertOn || !trackingOn || !edgeAlert.level) {
+      siren.setMode(null);
+      return;
+    }
+    void siren.unlock().then(() => siren.setMode(edgeAlert.level));
+  }, [edgeAlert.level, edgeAlertOn, trackingOn]);
 
   useEffect(() => {
     if (!lensOn || !previewReady) {
@@ -584,6 +635,10 @@ export default function App() {
       stabilizerRef.current.reset();
       motionRef.current.reset();
       overlaySmoothRef.current.clear();
+      edgeMemoryRef.current = null;
+      edgeMissRef.current = 0;
+      edgeAlertRef.current = emptyEdgeAlert;
+      setEdgeAlert(emptyEdgeAlert);
       setDetections([]);
       setSelectedId(null);
       setTrackCrop(null);
@@ -601,6 +656,36 @@ export default function App() {
       });
     }
   }, [settings?.trackingEnabled, settings?.trackingTarget, settings?.trackingMargin]);
+
+  const clearEdgeAlert = () => {
+    edgeMemoryRef.current = null;
+    edgeMissRef.current = 0;
+    if (edgeAlertRef.current.level || Object.keys(edgeAlertRef.current.sides).length) {
+      edgeAlertRef.current = emptyEdgeAlert;
+      setEdgeAlert(emptyEdgeAlert);
+    }
+  };
+
+  const publishEdgeAlert = (
+    crop: EdgeCrop,
+    guidedW: number,
+    guidedH: number,
+    matched: boolean,
+  ) => {
+    if (!edgeAlertOn || selectedIdRef.current === null) {
+      clearEdgeAlert();
+      return;
+    }
+    if (matched) edgeMissRef.current = 0;
+    else edgeMissRef.current += 1;
+    const lost = edgeMissRef.current >= 3;
+    const next = evaluateEdgeAlert(crop, guidedW, guidedH, edgeMemoryRef.current, lost);
+    edgeMemoryRef.current = next.memory;
+    if (!sameEdgeAlert(edgeAlertRef.current, next.view)) {
+      edgeAlertRef.current = next.view;
+      setEdgeAlert(next.view);
+    }
+  };
 
   useEffect(() => {
     if (!trackingOn || !previewReady) return;
@@ -643,6 +728,19 @@ export default function App() {
             y: center.cy - held.h / 2,
           });
           setTrackCrop(crop);
+          publishEdgeAlert(
+            {
+              x: center.cx - held.w / 2,
+              y: center.cy - held.h / 2,
+              w: held.w,
+              h: held.h,
+              frameW,
+              frameH,
+            },
+            regionTrackerRef.current.lockedW || stabilizerRef.current.ow,
+            regionTrackerRef.current.lockedH || stabilizerRef.current.oh,
+            Boolean(matched),
+          );
           const view = viewCanvasRef.current;
           if (view) {
             drawCrop(view, image, crop);
@@ -663,6 +761,7 @@ export default function App() {
             vy: motion.vy,
           });
         } else {
+          clearEdgeAlert();
           motionRef.current.reset();
           setTrackCrop(null);
           const view = viewCanvasRef.current;
@@ -765,6 +864,21 @@ export default function App() {
                 y: lead.cy - held.h / 2,
               };
         setTrackCrop(crop);
+        publishEdgeAlert(
+          trackingRef.current.margin >= 0.999
+            ? crop
+            : {
+                x: lead.cx - held.w / 2,
+                y: lead.cy - held.h / 2,
+                w: held.w,
+                h: held.h,
+                frameW,
+                frameH,
+              },
+          stabilizerRef.current.ow,
+          stabilizerRef.current.oh,
+          Boolean(selected),
+        );
         const view = viewCanvasRef.current;
         if (view) {
           drawCrop(view, image, crop);
@@ -785,6 +899,7 @@ export default function App() {
           vy: motion.vy,
         });
       } else {
+        clearEdgeAlert();
         motionRef.current.reset();
         setTrackCrop(null);
         const view = viewCanvasRef.current;
@@ -967,14 +1082,16 @@ export default function App() {
             <div className="grid-2">
               <label className="field">
                 Слежение
-                <button
-                  className={`switch ${settings.trackingEnabled ? "on" : ""}`}
-                  onClick={() =>
-                    persist({ ...settings, trackingEnabled: !settings.trackingEnabled })
-                  }
-                >
-                  {settings.trackingEnabled ? "Вкл" : "Выкл"}
-                </button>
+                <Toggle
+                  on={settings.trackingEnabled}
+                  label="Слежение"
+                  onToggle={() => {
+                    const siren = sirenRef.current ?? new EdgeSiren();
+                    sirenRef.current = siren;
+                    void siren.unlock();
+                    persist({ ...settings, trackingEnabled: !settings.trackingEnabled });
+                  }}
+                />
               </label>
               <label className="field">
                 Объект
@@ -995,6 +1112,19 @@ export default function App() {
                       ...settings,
                       trackingTarget: trackingTarget as TrackTarget,
                     });
+                  }}
+                />
+              </label>
+              <label className="field tracking-edge-alert">
+                Оповещение о приближении к краю
+                <Toggle
+                  on={edgeAlertOn}
+                  label="Оповещение о приближении к краю"
+                  onToggle={() => {
+                    const siren = sirenRef.current ?? new EdgeSiren();
+                    sirenRef.current = siren;
+                    void siren.unlock();
+                    persist({ ...settings, trackingEdgeAlert: !edgeAlertOn });
                   }}
                 />
               </label>
@@ -1188,29 +1318,27 @@ export default function App() {
             <div className="grid-2">
               <label className="field">
                 Горизонталь
-                <button
-                  className={`switch ${settings.mirrorHorizontal ? "on" : ""}`}
-                  onClick={() => {
+                <Toggle
+                  on={settings.mirrorHorizontal}
+                  label="Отразить по горизонтали"
+                  onToggle={() => {
                     setSelectedId(null);
                     stabilizerRef.current.reset();
                     persist({ ...settings, mirrorHorizontal: !settings.mirrorHorizontal });
                   }}
-                >
-                  {settings.mirrorHorizontal ? "Вкл" : "Выкл"}
-                </button>
+                />
               </label>
               <label className="field">
                 Вертикаль
-                <button
-                  className={`switch ${settings.mirrorVertical ? "on" : ""}`}
-                  onClick={() => {
+                <Toggle
+                  on={settings.mirrorVertical}
+                  label="Отразить по вертикали"
+                  onToggle={() => {
                     setSelectedId(null);
                     stabilizerRef.current.reset();
                     persist({ ...settings, mirrorVertical: !settings.mirrorVertical });
                   }}
-                >
-                  {settings.mirrorVertical ? "Вкл" : "Выкл"}
-                </button>
+                />
               </label>
             </div>
           </section>
@@ -1308,6 +1436,9 @@ export default function App() {
                       if (!locked) return;
                       regionBaseRef.current = { w: regionRect.w, h: regionRect.h };
                       stabilizerRef.current.reset();
+                      const siren = sirenRef.current ?? new EdgeSiren();
+                      sirenRef.current = siren;
+                      void siren.unlock();
                       setSelectedId(1);
                       void persist({ ...settings, trackingMargin: 0.5 });
                     }}
@@ -1341,6 +1472,9 @@ export default function App() {
                         onClick={(event) => {
                           event.stopPropagation();
                           stabilizerRef.current.reset();
+                          const siren = sirenRef.current ?? new EdgeSiren();
+                          sirenRef.current = siren;
+                          void siren.unlock();
                           setSelectedId(det.id);
                         }}
                       />
@@ -1354,6 +1488,26 @@ export default function App() {
                   <span className="tick s" />
                   <span className="tick w" />
                   <span className="tick e" />
+                </div>
+              )}
+              {trackingLocked && edgeAlertOn && edgeAlert.level && (
+                <div
+                  className={`edge-alerts ${edgeAlert.level}`}
+                  data-edge-level={edgeAlert.level}
+                  aria-hidden="true"
+                >
+                  {(["left", "right", "top", "bottom"] as const).map((side) => {
+                    const strength = edgeAlert.sides[side] ?? 0;
+                    if (strength <= 0) return null;
+                    return (
+                      <span
+                        key={side}
+                        className={`edge ${side}`}
+                        data-edge-side={side}
+                        style={{ opacity: Math.min(1, strength) }}
+                      />
+                    );
+                  })}
                 </div>
               )}
             </div>

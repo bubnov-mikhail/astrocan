@@ -53,6 +53,8 @@ pub struct Settings {
     pub tracking_target: String,
     #[serde(default = "default_tracking_margin")]
     pub tracking_margin: f32,
+    #[serde(default = "default_tracking_edge_alert")]
+    pub tracking_edge_alert: bool,
     #[serde(default)]
     pub mirror_horizontal: bool,
     #[serde(default)]
@@ -85,6 +87,7 @@ impl Default for Settings {
             tracking_enabled: false,
             tracking_target: default_tracking_target(),
             tracking_margin: default_tracking_margin(),
+            tracking_edge_alert: default_tracking_edge_alert(),
             mirror_horizontal: false,
             mirror_vertical: false,
         }
@@ -97,6 +100,10 @@ fn default_tracking_target() -> String {
 
 fn default_tracking_margin() -> f32 {
     0.35
+}
+
+fn default_tracking_edge_alert() -> bool {
+    true
 }
 
 pub fn pictures_dir() -> PathBuf {
