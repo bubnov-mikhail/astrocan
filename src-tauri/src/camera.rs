@@ -5,8 +5,9 @@ use crate::gphoto::{
 };
 use crate::ptp::PtpGuard;
 use crate::settings::{dated_dir, save_settings, CameraParams, Settings};
-use crate::stream::{decode_frame, is_jpeg, PreviewSource, PreviewStream};
-use crate::track::{crop_image, crop_image_file, TrackingCrop};
+use crate::stream::{decode_frame, is_jpeg, mirror_image, orient_frame, PreviewSource, PreviewStream};
+use crate::track::{crop_image, shutter_seconds, TrackingCrop};
+use crate::uvc::{self, UvcCapture, VideoSource};
 use crate::video::{available_codecs, CodecOption, Recorder};
 use chrono::Local;
 use parking_lot::Mutex;
@@ -19,13 +20,41 @@ use std::thread;
 use std::time::{Duration, Instant};
 use tauri::{AppHandle, Emitter};
 
-#[derive(Debug, Clone, Serialize, Default)]
+#[derive(Debug, Clone, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CameraChoices {
     pub iso: Vec<String>,
     pub shutter: Vec<String>,
     pub white_balance: Vec<String>,
     pub image_formats: Vec<String>,
+    pub exposure: Vec<String>,
+    pub control_mode: String,
+}
+
+impl Default for CameraChoices {
+    fn default() -> Self {
+        Self {
+            iso: Vec::new(),
+            shutter: Vec::new(),
+            white_balance: Vec::new(),
+            image_formats: Vec::new(),
+            exposure: Vec::new(),
+            control_mode: "separate".into(),
+        }
+    }
+}
+
+impl CameraChoices {
+    fn exposure_only() -> Self {
+        Self {
+            iso: Vec::new(),
+            shutter: Vec::new(),
+            white_balance: Vec::new(),
+            image_formats: vec!["JPEG".into(), "TIFF".into(), "FITS".into()],
+            exposure: uvc::exposure_choices(),
+            control_mode: "exposure".into(),
+        }
+    }
 }
 
 #[derive(Debug, Clone, Serialize)]
@@ -47,6 +76,8 @@ pub struct CameraStatus {
     pub save_dir: String,
     pub fps: f64,
     pub gphoto_available: bool,
+    pub control_mode: String,
+    pub video_source: String,
 }
 
 impl Default for CameraStatus {
@@ -68,6 +99,8 @@ impl Default for CameraStatus {
             save_dir: String::new(),
             fps: 0.0,
             gphoto_available: crate::tools::find_bin("gphoto2").is_some(),
+            control_mode: "separate".into(),
+            video_source: String::new(),
         }
     }
 }
@@ -91,10 +124,15 @@ struct Inner {
     keys: Option<ConfigKeys>,
     preview: PreviewStream,
     tracking: TrackingCrop,
+    tracking_at: Instant,
     live_stop: Arc<AtomicBool>,
     live_running: Arc<AtomicBool>,
     record_stop: Arc<AtomicBool>,
     burst_stop: Arc<AtomicBool>,
+    uvc: Option<UvcCapture>,
+    uvc_id: Option<String>,
+    uvc_name: String,
+    uvc_raw: Vec<u8>,
 }
 
 #[derive(Clone)]
@@ -120,10 +158,15 @@ impl CameraHub {
                 keys: None,
                 preview: PreviewStream::default(),
                 tracking: TrackingCrop::default(),
+                tracking_at: Instant::now(),
                 live_stop: Arc::new(AtomicBool::new(false)),
                 live_running: Arc::new(AtomicBool::new(false)),
                 record_stop: Arc::new(AtomicBool::new(false)),
                 burst_stop: Arc::new(AtomicBool::new(false)),
+                uvc: None,
+                uvc_id: None,
+                uvc_name: String::new(),
+                uvc_raw: Vec::new(),
             })),
             ptp: PtpGuard::default(),
         };
@@ -168,7 +211,22 @@ impl CameraHub {
     }
 
     pub fn set_tracking_crop(&self, crop: TrackingCrop) {
-        self.inner.lock().tracking = crop;
+        let mut inner = self.inner.lock();
+        inner.tracking = crop;
+        inner.tracking_at = Instant::now();
+    }
+
+    fn predicted_still_crop(&self, half_exposure: bool) -> TrackingCrop {
+        let inner = self.inner.lock();
+        let crop = inner.tracking;
+        if !crop.is_active() {
+            return crop;
+        }
+        let mut dt = inner.tracking_at.elapsed().as_secs_f32();
+        if half_exposure {
+            dt += shutter_seconds(&inner.settings.photo_params.shutter) * 0.5;
+        }
+        crop.predict(dt)
     }
 
     pub fn set_preview_source(&self, source: &str) -> Result<String, String> {
@@ -177,11 +235,16 @@ impl CameraHub {
         if inner.status.recording {
             return Err("Сначала остановите запись Live View".into());
         }
+        let switching_to_debug = next.is_debug() && inner.preview.source != next;
         if inner.preview.source != next {
             inner.preview.set_source(next);
             inner.preview.clear_frames();
             inner.status.fps = 0.0;
             inner.status.bandwidth_kbps = 0.0;
+        }
+        drop(inner);
+        if switching_to_debug {
+            let _ = self.select_video_source(None);
         }
         Ok(if next.is_debug() {
             "Поток отладки".into()
@@ -215,7 +278,82 @@ impl CameraHub {
         Ok(settings)
     }
 
+    pub fn list_video_sources(&self) -> Vec<VideoSource> {
+        uvc::refresh_video_sources()
+    }
+
+    pub fn select_video_source(&self, id: Option<String>) -> Result<String, String> {
+        if self.inner.lock().status.recording {
+            return Err("Сначала остановите запись Live View".into());
+        }
+        self.stop_uvc();
+        {
+            let mut inner = self.inner.lock();
+            if inner.status.live_view {
+                inner.live_stop.store(true, Ordering::SeqCst);
+                inner.status.live_view = false;
+            }
+            inner.preview.clear_frames();
+            inner.uvc_raw.clear();
+            inner.uvc_id = id.clone();
+            if id.is_some() {
+                inner.preview.set_source(PreviewSource::Camera);
+            }
+            if let Some(id) = id {
+                let source = uvc::refresh_video_sources()
+                    .into_iter()
+                    .find(|item| item.id == id)
+                    .ok_or_else(|| "Камера больше не доступна".to_string())?;
+                inner.uvc_name = source.name.clone();
+                inner.status.connected = true;
+                inner.status.camera_name = source.name.clone();
+                inner.status.port = format!("video:{}", source.id);
+                inner.status.battery.clear();
+                inner.status.usb_speed = "USB".into();
+                inner.status.control_mode = "exposure".into();
+                inner.status.video_source = source.id;
+                inner.status.message = format!("Выбрана {}", source.name);
+                inner.choices = CameraChoices::exposure_only();
+                return Ok(inner.status.message.clone());
+            }
+            inner.uvc_name.clear();
+            inner.status.control_mode = "separate".into();
+            inner.status.video_source.clear();
+        }
+        self.refresh_connection();
+        Ok("Выбрана камера USB".into())
+    }
+
+    fn stop_uvc(&self) {
+        let capture = self.inner.lock().uvc.take();
+        if let Some(capture) = capture {
+            capture.stop();
+        }
+    }
+
+    fn uvc_active(&self) -> bool {
+        self.inner.lock().uvc_id.is_some()
+    }
+
     pub fn refresh_connection(&self) {
+        if self.uvc_active() {
+            let present = {
+                let id = self.inner.lock().uvc_id.clone();
+                id.and_then(|id| uvc::list_video_sources().into_iter().find(|item| item.id == id))
+            };
+            if present.is_none() {
+                self.stop_uvc();
+                let mut inner = self.inner.lock();
+                inner.uvc_id = None;
+                inner.uvc_raw.clear();
+                inner.status.live_view = false;
+                inner.status.connected = false;
+                inner.status.control_mode = "separate".into();
+                inner.status.video_source.clear();
+                inner.status.message = "Видеокамера отключена".into();
+            }
+            return;
+        }
         self.ptp.start();
         let detected = detect_camera();
         let mut inner = self.inner.lock();
@@ -327,12 +465,26 @@ impl CameraHub {
                 inner.status.battery = parse_current(&text);
             }
         }
+        let iso_choices = nonempty_or(parse_choices(&iso).1, default_iso());
+        let shutter_choices = nonempty_or(parse_choices(&shutter).1, default_shutters());
+        let separate = iso_choices.len() > 1 && shutter_choices.len() > 1;
         inner.choices = CameraChoices {
-            iso: nonempty_or(parse_choices(&iso).1, default_iso()),
-            shutter: nonempty_or(parse_choices(&shutter).1, default_shutters()),
+            iso: iso_choices,
+            shutter: shutter_choices,
             white_balance: nonempty_or(parse_choices(&wb).1, default_wb()),
             image_formats: parse_choices(&formats).1,
+            exposure: if separate {
+                Vec::new()
+            } else {
+                uvc::exposure_choices()
+            },
+            control_mode: if separate {
+                "separate".into()
+            } else {
+                "exposure".into()
+            },
         };
+        inner.status.control_mode = inner.choices.control_mode.clone();
         inner.keys = Some(keys);
         if inner.status.connected && !inner.status.live_view && !inner.status.busy {
             inner.status.message = format!("Готово · {}", inner.status.camera_name);
@@ -341,6 +493,16 @@ impl CameraHub {
     }
 
     pub fn apply_params(&self, target: &str, params: CameraParams) -> Result<String, String> {
+        if self.uvc_active() {
+            let mut inner = self.inner.lock();
+            if target == "live" {
+                inner.settings.live_params = params;
+            } else {
+                inner.settings.photo_params = params;
+            }
+            let _ = save_settings(&inner.settings);
+            return Ok("Экспозиция применена".into());
+        }
         self.ensure_session()?;
         let mut inner = self.inner.lock();
         if target == "live" {
@@ -362,6 +524,9 @@ impl CameraHub {
     }
 
     fn start_live_view(&self, app: AppHandle) -> Result<String, String> {
+        if self.uvc_active() {
+            return self.start_uvc_live(app);
+        }
         self.ensure_session()?;
         {
             let mut inner = self.inner.lock();
@@ -383,7 +548,70 @@ impl CameraHub {
         Ok("Live View включён, зеркало поднято".into())
     }
 
+    fn start_uvc_live(&self, app: AppHandle) -> Result<String, String> {
+        {
+            let inner = self.inner.lock();
+            if inner.status.live_view && inner.uvc.is_some() {
+                return Ok("Live View уже включён".into());
+            }
+        }
+        let device_id = self
+            .inner
+            .lock()
+            .uvc_id
+            .clone()
+            .ok_or_else(|| "Видеокамера не выбрана".to_string())?;
+        self.stop_uvc();
+        {
+            let mut inner = self.inner.lock();
+            inner.status.live_view = true;
+            inner.status.message = format!("Открываю {}…", inner.uvc_name);
+        }
+        let hub = self.clone();
+        let capture = match uvc::start_capture(&device_id, move |jpeg| {
+            let (exposure, mono) = {
+                let inner = hub.inner.lock();
+                (
+                    inner.settings.live_params.exposure.clone(),
+                    inner.settings.live_params.mono,
+                )
+            };
+            let frame = uvc::apply_exposure(&jpeg, &exposure, mono).unwrap_or_else(|_| jpeg.clone());
+            {
+                let mut inner = hub.inner.lock();
+                if !inner.status.live_view {
+                    return;
+                }
+                inner.uvc_raw = jpeg;
+                hub.ingest_locked(&mut inner, frame);
+            }
+            let _ = app.emit("live-frame", ());
+        }) {
+            Ok(capture) => capture,
+            Err(err) => {
+                let mut inner = self.inner.lock();
+                inner.status.live_view = false;
+                inner.status.message = err.clone();
+                return Err(err);
+            }
+        };
+        let mut inner = self.inner.lock();
+        inner.uvc = Some(capture);
+        inner.status.live_view = true;
+        inner.status.message = format!("Live View · {}", inner.uvc_name);
+        Ok(inner.status.message.clone())
+    }
+
     fn stop_live_view(&self) -> Result<String, String> {
+        if self.uvc_active() {
+            self.stop_uvc();
+            let mut inner = self.inner.lock();
+            inner.status.live_view = false;
+            inner.preview.clear_frames();
+            inner.uvc_raw.clear();
+            inner.status.message = "Live View выключен".into();
+            return Ok(inner.status.message.clone());
+        }
         {
             let mut inner = self.inner.lock();
             inner.live_stop.store(true, Ordering::SeqCst);
@@ -517,6 +745,19 @@ impl CameraHub {
     }
 
     pub fn capture_still(&self, burst: bool, app: AppHandle) -> Result<String, String> {
+        if self.uvc_active() {
+            if self.inner.lock().preview.latest_full().is_empty() {
+                self.start_uvc_live(app.clone())?;
+                let started = Instant::now();
+                while self.inner.lock().preview.latest_full().is_empty() {
+                    if started.elapsed() > Duration::from_secs(4) {
+                        return Err("Камера не отдала кадр. Разрешите Astrocan доступ к камере.".into());
+                    }
+                    thread::sleep(Duration::from_millis(40));
+                }
+            }
+            return self.capture_preview_still(burst, app);
+        }
         if self.inner.lock().preview.source.is_debug() {
             return self.capture_preview_still(burst, app);
         }
@@ -591,14 +832,29 @@ impl CameraHub {
                 inner.status.message = format!("Съёмка кадра {} из {count}…", i + 1);
                 drop(inner);
                 let _ = app.emit("status", self.status());
-                let tracking = self.inner.lock().tracking;
+                let tracking = self.predicted_still_crop(true);
+                let (mirror_horizontal, mirror_vertical) = {
+                    let inner = self.inner.lock();
+                    (
+                        inner.settings.mirror_horizontal,
+                        inner.settings.mirror_vertical,
+                    )
+                };
                 let files = {
                     let mut inner = self.inner.lock();
                     capture_and_download_locked(&mut inner)?
                 };
                 let files = select_capture_files(files, &format)?;
                 for file in files {
-                    let dest = finalize_photo(&file, &dir, &format, i + 1, tracking)?;
+                    let dest = finalize_photo(
+                        &file,
+                        &dir,
+                        &format,
+                        i + 1,
+                        tracking,
+                        mirror_horizontal,
+                        mirror_vertical,
+                    )?;
                     saved.push(dest);
                 }
                 if i + 1 < count {
@@ -671,8 +927,18 @@ impl CameraHub {
             )
         };
 
-        let debug_stream = self.inner.lock().preview.source.is_debug();
-        if debug_stream {
+        if self.uvc_active() {
+            if self.inner.lock().preview.latest_full().is_empty() {
+                self.start_uvc_live(app.clone())?;
+                let started = Instant::now();
+                while self.inner.lock().preview.latest_full().is_empty() {
+                    if started.elapsed() > Duration::from_secs(4) {
+                        return Err("Камера не отдала кадр. Разрешите Astrocan доступ к камере.".into());
+                    }
+                    thread::sleep(Duration::from_millis(40));
+                }
+            }
+        } else if self.inner.lock().preview.source.is_debug() {
             if self.inner.lock().preview.latest_full().is_empty() {
                 return Err("Нет кадра потока отладки".into());
             }
@@ -996,8 +1262,13 @@ fn select_capture_files(files: Vec<PathBuf>, format: &str) -> Result<Vec<PathBuf
     Err("Камера не передала снимок в нужном формате".into())
 }
 
-fn crop_saved_photo(path: &Path, crop: TrackingCrop) -> Result<(), String> {
-    if !crop.is_active() {
+fn orient_saved_photo(
+    path: &Path,
+    crop: TrackingCrop,
+    mirror_horizontal: bool,
+    mirror_vertical: bool,
+) -> Result<(), String> {
+    if !mirror_horizontal && !mirror_vertical && !crop.is_active() {
         return Ok(());
     }
     let ext = path
@@ -1005,10 +1276,13 @@ fn crop_saved_photo(path: &Path, crop: TrackingCrop) -> Result<(), String> {
         .and_then(|e| e.to_str())
         .unwrap_or("")
         .to_lowercase();
-    if matches!(ext.as_str(), "jpg" | "jpeg" | "tif" | "tiff" | "png") {
-        crop_image_file(path, crop)?;
+    if !matches!(ext.as_str(), "jpg" | "jpeg" | "tif" | "tiff" | "png") {
+        return Ok(());
     }
-    Ok(())
+    let image = image::open(path).map_err(|e| e.to_string())?;
+    let image = mirror_image(image, mirror_horizontal, mirror_vertical);
+    let image = crop_image(&image, crop)?;
+    image.save(path).map_err(|e| e.to_string())
 }
 
 fn finalize_photo(
@@ -1017,6 +1291,8 @@ fn finalize_photo(
     format: &str,
     index: u32,
     crop: TrackingCrop,
+    mirror_horizontal: bool,
+    mirror_vertical: bool,
 ) -> Result<PathBuf, String> {
     let stamp = Local::now().format("%H%M%S");
     let ext = src
@@ -1024,6 +1300,7 @@ fn finalize_photo(
         .and_then(|e| e.to_str())
         .unwrap_or("dat")
         .to_lowercase();
+    let rewrite = mirror_horizontal || mirror_vertical || crop.is_active();
     match format {
         "jpeg" => {
             let dest = dir.join(format!("astrocan_{stamp}_{index:03}.jpg"));
@@ -1034,16 +1311,16 @@ fn finalize_photo(
             } else {
                 return Err(format!("Камера передала неподдерживаемый файл .{ext}"));
             }
-            crop_saved_photo(&dest, crop)?;
+            orient_saved_photo(&dest, crop, mirror_horizontal, mirror_vertical)?;
             Ok(dest)
         }
         "fits" => {
             let dest = dir.join(format!("astrocan_{stamp}_{index:03}.fits"));
-            if crop.is_active() {
+            if rewrite {
                 let tmp = dir.join(format!(".astrocan_{stamp}_{index:03}.tiff"));
                 convert_raw_to_tiff16(src, &tmp)?;
-                let cropped = crop_image_file(&tmp, crop);
-                let converted = cropped.and_then(|_| tiff_to_fits(&tmp, &dest));
+                let oriented = orient_saved_photo(&tmp, crop, mirror_horizontal, mirror_vertical);
+                let converted = oriented.and_then(|_| tiff_to_fits(&tmp, &dest));
                 let _ = fs::remove_file(&tmp);
                 converted?;
             } else {
@@ -1054,14 +1331,14 @@ fn finalize_photo(
         "tiff" => {
             let dest = dir.join(format!("astrocan_{stamp}_{index:03}.tiff"));
             convert_raw_to_tiff16(src, &dest)?;
-            crop_saved_photo(&dest, crop)?;
+            orient_saved_photo(&dest, crop, mirror_horizontal, mirror_vertical)?;
             Ok(dest)
         }
         _ => {
-            if crop.is_active() && is_raw_ext(&ext) {
+            if rewrite && is_raw_ext(&ext) {
                 let dest = dir.join(format!("astrocan_{stamp}_{index:03}.tiff"));
                 convert_raw_to_tiff16(src, &dest)?;
-                crop_saved_photo(&dest, crop)?;
+                orient_saved_photo(&dest, crop, mirror_horizontal, mirror_vertical)?;
                 Ok(dest)
             } else {
                 let dest = dir.join(format!("astrocan_{stamp}_{index:03}.{ext}"));
@@ -1074,6 +1351,11 @@ fn finalize_photo(
 
 impl CameraHub {
     fn ingest_locked(&self, inner: &mut Inner, frame: Vec<u8>) {
+        let frame = orient_frame(
+            frame,
+            inner.settings.mirror_horizontal,
+            inner.settings.mirror_vertical,
+        );
         let record = if inner.preview.recorder.is_some() {
             decode_frame(&frame).ok().and_then(|image| {
                 if inner.tracking.is_active() {
@@ -1141,10 +1423,20 @@ impl CameraHub {
                     cancelled = true;
                     break;
                 }
-                let (frame, tracking) = {
+                let frame = {
                     let inner = self.inner.lock();
-                    (inner.preview.latest_full(), inner.tracking)
+                    if inner.uvc_id.is_some() && !inner.uvc_raw.is_empty() {
+                        uvc::apply_exposure(
+                            &inner.uvc_raw,
+                            &inner.settings.photo_params.exposure,
+                            inner.settings.photo_params.mono,
+                        )
+                        .unwrap_or_else(|_| inner.preview.latest_full())
+                    } else {
+                        inner.preview.latest_full()
+                    }
                 };
+                let tracking = self.predicted_still_crop(false);
                 if frame.is_empty() {
                     return Err("Нет кадра потока".into());
                 }

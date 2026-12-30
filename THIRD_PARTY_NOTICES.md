@@ -21,6 +21,12 @@ These clips are included in the application so the interface can be checked with
 - Source: https://commons.wikimedia.org/wiki/File:Moon_Close_Up_(Free_to_Use_Stock_Video_Footage).webm
 - Changes: stabilized, cropped to 3:2, scaled, and given smooth focus ramps with two sharpness peaks.
 
+### Луна - трекинг области
+
+- Author: Mikhail Bubnov
+- Source: the author's own lunar capture
+- Changes: scaled to 960×540 and 15 fps for the Live View debug stream.
+
 ### Jupiter: Jupiter-HubbleSpaceTelescope-Animation-20190823
 
 - Author: NASA, ESA, A. Simon (Goddard Space Flight Center), M.H. Wong (University of California, Berkeley), and L. Hustak (STScI)

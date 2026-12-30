@@ -6,7 +6,7 @@
     <title>Astrocan — астросъёмка на macOS</title>
     <meta
       name="description"
-      content="Astrocan — нативное приложение для астросъёмки: Live View, гид резкости, серии кадров, запись потока и трекинг планет."
+      content="Astrocan — нативное приложение для астросъёмки: Live View, гид резкости, серии кадров, запись потока, трекинг планет и области, камеры SVBONY и встроенная камера Mac."
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="styles.css" />
@@ -23,6 +23,7 @@
         <a href="#about">О программе</a>
         <a href="#features">Функции</a>
         <a href="#screens">Скриншоты</a>
+        <a href="#cameras">Камеры</a>
         <a href="#install">Установка</a>
       </nav>
     </header>
@@ -33,8 +34,9 @@
           <p class="eyebrow">macOS 12+</p>
           <h1>Подключите камеру к телескопу — и снимайте планеты без суеты</h1>
           <p class="lead">
-            Astrocan управляет камерой по USB, показывает живой кадр, помогает поймать резкость
-            и сохраняет материал для обработки. Планета может плыть по полю — трекинг удержит её в центре.
+            Astrocan управляет фотокамерой по USB, а также показывает поток SVBONY и встроенной камеры Mac.
+            Живой кадр, гид резкости и запись остаются на месте. Планета или выбранный участок Луны
+            могут плыть по полю — трекинг удержит цель в центре.
           </p>
           <div class="hero-actions">
             <a class="btn" href="https://github.com/bubnov-mikhail/astrocan/releases/latest">Скачать для macOS</a>
@@ -43,12 +45,12 @@
           <ul class="pills">
             <li>Live View</li>
             <li>Гид резкости</li>
-            <li>RAW и FITS</li>
-            <li>Трекинг</li>
+            <li>SVBONY и Mac</li>
+            <li>Трекинг области</li>
           </ul>
         </div>
         <figure class="hero-shot">
-          <img src="assets/screenshots/saturn-lock.jpg" alt="Astrocan удерживает Сатурн в центре кадра" />
+          <img src="assets/screenshots/jupiter-lock.jpg" alt="Astrocan удерживает Юпитер в центре кадра" />
         </figure>
       </section>
 
@@ -93,7 +95,12 @@
         <article>
           <span class="dot gold"></span>
           <h3>Трекинг объекта</h3>
-          <p>Планеты, звёзды и спутники отмечаются рамкой. Выбранная цель остаётся в центре, рамка не прыгает.</p>
+          <p>Планеты, звёзды и спутники отмечаются рамкой. Для участка Луны или другой поверхности включите «Область» и задайте прямоугольник. Выбранная цель остаётся в центре.</p>
+        </article>
+        <article>
+          <span class="dot cyan"></span>
+          <h3>SVBONY и камера Mac</h3>
+          <p>Кнопка «Источник» находит подключённые камеры. Если камера не задаёт ISO и выдержку по отдельности, вместо них показывается одна «Экспозиция».</p>
         </article>
         <article>
           <span class="dot cyan"></span>
@@ -103,7 +110,7 @@
         <article>
           <span class="dot amber"></span>
           <h3>Режим отладки</h3>
-          <p>Без камеры можно открыть ролики Луны, Юпитера, Сатурна и Марса. Они уже входят в приложение, отдельно скачивать их не нужно.</p>
+          <p>Без камеры нажмите кнопку «Источник» справа внизу и откройте ролик Луны, «Луна - трекинг области», Юпитера, Сатурна или Марса. Ролики уже входят в приложение, отдельно скачивать их не нужно.</p>
         </article>
       </section>
 
@@ -111,13 +118,17 @@
         <div class="section-head">
           <p class="eyebrow">Как это выглядит</p>
           <h2>Скриншоты из живого интерфейса</h2>
-          <p>Кадры ниже сняты в режиме отладки: вместо камеры крутятся ролики Луны, Юпитера, Сатурна и Марса.</p>
+          <p>Кадры ниже сняты в режиме отладки: вместо камеры крутятся ролики Луны, «Луна - трекинг области», Юпитера, Сатурна и Марса.</p>
         </div>
 
         <div class="gallery">
           <figure class="wide">
             <img src="assets/screenshots/jupiter-lock.jpg" alt="Юпитер в стабилизированном кадре трекинга" />
             <figcaption>Трекинг Юпитера: объект выбран, кадр стабилизирован.</figcaption>
+          </figure>
+          <figure class="wide">
+            <img src="assets/screenshots/moon-region.jpg" alt="Луна с прямоугольником области, готовым к выбору" />
+            <figcaption>Трекинг области: рамку можно подвинуть и закрепить кликом внутри прямоугольника.</figcaption>
           </figure>
           <figure>
             <img src="assets/screenshots/saturn.jpg" alt="Сатурн с серой рамкой кандидата трекинга" />
@@ -146,6 +157,675 @@
         </div>
       </section>
 
+      <section id="cameras" class="cameras">
+        <div class="section-head">
+          <p class="eyebrow">Совместимость</p>
+          <h2>Какие камеры поддерживаются</h2>
+          <p>
+            Astrocan работает с фотокамерой через gphoto2, а также с камерами SVBONY SV105 и SV205
+            и со встроенной камерой Mac. Их выбирают кнопкой «Источник». Если камера не задаёт ISO
+            и выдержку по отдельности, в параметрах остаётся одна «Экспозиция».
+            В списках ниже — 465 моделей из
+            <a href="http://www.gphoto.org/proj/libgphoto2/support.php">документации gphoto2</a>,
+            у которых указаны съёмка кадра и Live View. Экспериментальные и бета-модели не включены.
+            Для части камер нужен режим из названия, например PC Control у Sony.
+            Список соответствует gphoto2 2.5.32 и libgphoto2 2.5.34.
+          </p>
+        </div>
+        <div class="camera-brands">
+        <details class="camera-brand">
+          <summary>AEG <span>1 модель</span></summary>
+          <ul>
+            <li>AEG Snap 300</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Agfa <span>5 моделей</span></summary>
+          <ul>
+            <li>Agfa ePhoto 1280</li>
+            <li>Agfa ePhoto 1680</li>
+            <li>Agfa ePhoto 307</li>
+            <li>Agfa ePhoto 780</li>
+            <li>Agfa ePhoto 780C</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Aiptek <span>2 модели</span></summary>
+          <ul>
+            <li>Aiptek PalmCam Trio</li>
+            <li>Aiptek PenCam Trio</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Apple <span>1 модель</span></summary>
+          <ul>
+            <li>Apple QuickTake 200 (Sierra Mode)</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Argus <span>1 модель</span></summary>
+          <ul>
+            <li>Argus DC-1500</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Canon <span>204 модели</span></summary>
+          <ul>
+            <li>Canon Digital IXUS 180</li>
+            <li>Canon Digital IXUS 30 (normal mode)</li>
+            <li>Canon Digital IXUS 300</li>
+            <li>Canon Digital IXUS 330</li>
+            <li>Canon Digital IXUS 400 (PTP mode)</li>
+            <li>Canon Digital IXUS 430 (PTP mode)</li>
+            <li>Canon Digital IXUS 500 (PTP mode)</li>
+            <li>Canon Digital IXUS i (normal mode)</li>
+            <li>Canon Digital IXUS i5 (normal mode)</li>
+            <li>Canon Digital IXUS II (PTP mode)</li>
+            <li>Canon Digital IXUS IIs (PTP mode)</li>
+            <li>Canon Digital IXUS v</li>
+            <li>Canon Digital IXUS v2</li>
+            <li>Canon Digital IXUS v3 (normal mode)</li>
+            <li>Canon Digital IXUS v3 (PTP mode)</li>
+            <li>Canon Digital PowerShot SX730HS</li>
+            <li>Canon Digital Rebel XT (normal mode)</li>
+            <li>Canon Digital unknown 3</li>
+            <li>Canon Elura 50 (normal mode)</li>
+            <li>Canon EOS 1000D</li>
+            <li>Canon EOS 100D</li>
+            <li>Canon EOS 10D</li>
+            <li>Canon EOS 1100D</li>
+            <li>Canon EOS 1200D</li>
+            <li>Canon EOS 1300D</li>
+            <li>Canon EOS 1500D</li>
+            <li>Canon EOS 1D C</li>
+            <li>Canon EOS 1D Mark IV</li>
+            <li>Canon EOS 1D X</li>
+            <li>Canon EOS 1D X MarkII</li>
+            <li>Canon EOS 1D X MarkIII</li>
+            <li>Canon EOS 2000D</li>
+            <li>Canon EOS 200D</li>
+            <li>Canon EOS 20D (normal mode)</li>
+            <li>Canon EOS 250D</li>
+            <li>Canon EOS 300D (normal mode)</li>
+            <li>Canon EOS 350D (normal mode)</li>
+            <li>Canon EOS 4000D</li>
+            <li>Canon EOS 40D (PTP mode)</li>
+            <li>Canon EOS 450D (PTP mode)</li>
+            <li>Canon EOS 500D</li>
+            <li>Canon EOS 50D</li>
+            <li>Canon EOS 550D</li>
+            <li>Canon EOS 5D (normal mode)</li>
+            <li>Canon EOS 5D Mark II</li>
+            <li>Canon EOS 5D Mark III</li>
+            <li>Canon EOS 5D Mark IV</li>
+            <li>Canon EOS 5DS</li>
+            <li>Canon EOS 5DS R</li>
+            <li>Canon EOS 5Rm2</li>
+            <li>Canon EOS 600D</li>
+            <li>Canon EOS 60D</li>
+            <li>Canon EOS 650D</li>
+            <li>Canon EOS 6D</li>
+            <li>Canon EOS 6d Mark II</li>
+            <li>Canon EOS 700D</li>
+            <li>Canon EOS 70D</li>
+            <li>Canon EOS 750D</li>
+            <li>Canon EOS 760D</li>
+            <li>Canon EOS 77D</li>
+            <li>Canon EOS 7D</li>
+            <li>Canon EOS 7D MarkII</li>
+            <li>Canon EOS 800D</li>
+            <li>Canon EOS 80D</li>
+            <li>Canon EOS 850D</li>
+            <li>Canon EOS 90D</li>
+            <li>Canon EOS D30</li>
+            <li>Canon EOS D60</li>
+            <li>Canon EOS Digital Rebel (normal mode)</li>
+            <li>Canon EOS Kiss Digital (normal mode)</li>
+            <li>Canon EOS Kiss Digital N (normal mode)</li>
+            <li>Canon EOS Kiss X2 (PTP mode)</li>
+            <li>Canon EOS Kiss X3</li>
+            <li>Canon EOS M10</li>
+            <li>Canon EOS M100</li>
+            <li>Canon EOS M2</li>
+            <li>Canon EOS M200</li>
+            <li>Canon EOS M3</li>
+            <li>Canon EOS M5</li>
+            <li>Canon EOS M50</li>
+            <li>Canon EOS M50m2</li>
+            <li>Canon EOS M6</li>
+            <li>Canon EOS M6 Mark II</li>
+            <li>Canon EOS R</li>
+            <li>Canon EOS R1</li>
+            <li>Canon EOS R10</li>
+            <li>Canon EOS R100</li>
+            <li>Canon EOS R3</li>
+            <li>Canon EOS R5</li>
+            <li>Canon EOS R5 C</li>
+            <li>Canon EOS R50</li>
+            <li>Canon EOS R50 V</li>
+            <li>Canon EOS R6</li>
+            <li>Canon EOS R6 Mark III</li>
+            <li>Canon EOS R6m2</li>
+            <li>Canon EOS R7</li>
+            <li>Canon EOS R8</li>
+            <li>Canon EOS Rebel T1i</li>
+            <li>Canon EOS Rebel T6</li>
+            <li>Canon EOS Rebel T7i</li>
+            <li>Canon EOS Rebel T8i</li>
+            <li>Canon EOS Rebel XSi (PTP mode)</li>
+            <li>Canon EOS RP</li>
+            <li>Canon FV M1 (normal mode)</li>
+            <li>Canon IXY DIGITAL 300</li>
+            <li>Canon IXY Digital 40 (normal mode)</li>
+            <li>Canon IXY Digital L2 (normal mode)</li>
+            <li>Canon IXY DV M</li>
+            <li>Canon IXY DV M2 (normal mode)</li>
+            <li>Canon MV630i (normal mode)</li>
+            <li>Canon MV650i (normal mode)</li>
+            <li>Canon MVX 10i (normal mode)</li>
+            <li>Canon MVX 3i (normal mode)</li>
+            <li>Canon MVX100i</li>
+            <li>Canon MVX150i (normal mode)</li>
+            <li>Canon MVX25i (normal mode)</li>
+            <li>Canon MVX2i</li>
+            <li>Canon Optura 10</li>
+            <li>Canon Optura 20</li>
+            <li>Canon Optura 20 (normal mode)</li>
+            <li>Canon Optura 200 MC</li>
+            <li>Canon Optura 300 (normal mode)</li>
+            <li>Canon Optura 40 (normal mode)</li>
+            <li>Canon Optura Xi (normal mode)</li>
+            <li>Canon PowerShot A10</li>
+            <li>Canon PowerShot A100</li>
+            <li>Canon PowerShot A20</li>
+            <li>Canon PowerShot A200</li>
+            <li>Canon PowerShot A30</li>
+            <li>Canon PowerShot A300 (PTP mode)</li>
+            <li>Canon PowerShot A310 (PTP mode)</li>
+            <li>Canon PowerShot A40</li>
+            <li>Canon PowerShot A400 (PTP mode)</li>
+            <li>Canon PowerShot A460 (PTP mode)</li>
+            <li>Canon PowerShot A510 (PTP mode)</li>
+            <li>Canon PowerShot A520 (PTP mode)</li>
+            <li>Canon PowerShot A60 (PTP)</li>
+            <li>Canon PowerShot A620 (PTP mode)</li>
+            <li>Canon PowerShot A640 (PTP mode)</li>
+            <li>Canon PowerShot A650IS (PTP mode)</li>
+            <li>Canon PowerShot A70 (PTP)</li>
+            <li>Canon PowerShot A75 (PTP mode)</li>
+            <li>Canon PowerShot A80 (PTP)</li>
+            <li>Canon PowerShot A85 (PTP mode)</li>
+            <li>Canon PowerShot A95 (PTP mode)</li>
+            <li>Canon PowerShot G1</li>
+            <li>Canon PowerShot G10</li>
+            <li>Canon PowerShot G2</li>
+            <li>Canon PowerShot G3 (normal mode)</li>
+            <li>Canon PowerShot G3 (PTP mode)</li>
+            <li>Canon PowerShot G3 X</li>
+            <li>Canon PowerShot G5 (PTP mode)</li>
+            <li>Canon PowerShot G5X</li>
+            <li>Canon Powershot G6 (PTP mode)</li>
+            <li>Canon PowerShot G7 (PTP mode)</li>
+            <li>Canon PowerShot G7 X</li>
+            <li>Canon PowerShot G7 X Mark II</li>
+            <li>Canon PowerShot G7 X Mark III</li>
+            <li>Canon PowerShot G9 (PTP mode)</li>
+            <li>Canon PowerShot G9 X Mark II</li>
+            <li>Canon PowerShot IXY Digital L (normal mode)</li>
+            <li>Canon PowerShot Pro90 IS</li>
+            <li>Canon PowerShot S1 IS (PTP mode)</li>
+            <li>Canon PowerShot S110 (2001)</li>
+            <li>Canon PowerShot S2 IS (PTP mode)</li>
+            <li>Canon PowerShot S200</li>
+            <li>Canon PowerShot S230 (normal mode)</li>
+            <li>Canon PowerShot S230 (PTP mode)</li>
+            <li>Canon PowerShot S3 IS (PTP mode)</li>
+            <li>Canon PowerShot S30</li>
+            <li>Canon PowerShot S300</li>
+            <li>Canon PowerShot S330</li>
+            <li>Canon PowerShot S40</li>
+            <li>Canon PowerShot S400 (PTP mode)</li>
+            <li>Canon PowerShot S410 (PTP mode)</li>
+            <li>Canon PowerShot S45 (normal mode)</li>
+            <li>Canon PowerShot S5 IS (PTP mode)</li>
+            <li>Canon PowerShot S50 (PTP mode)</li>
+            <li>Canon PowerShot S500 (PTP mode)</li>
+            <li>Canon Powershot S60 (PTP mode)</li>
+            <li>Canon Powershot S70 (PTP mode)</li>
+            <li>Canon PowerShot S80 (PTP mode)</li>
+            <li>Canon PowerShot SD10 Digital ELPH (normal mode)</li>
+            <li>Canon PowerShot SD100 (PTP mode)</li>
+            <li>Canon PowerShot SD110 (PTP mode)</li>
+            <li>Canon PowerShot SD20 (normal mode)</li>
+            <li>Canon PowerShot SD200 (normal mode)</li>
+            <li>Canon PowerShot SD500 (PTP mode)</li>
+            <li>Canon Powershot SX100 IS (PTP mode)</li>
+            <li>Canon PowerShot SX110 IS</li>
+            <li>Canon PowerShot SX530 HS</li>
+            <li>Canon PowerShot SX540 HS</li>
+            <li>Canon PowerShot SX600 HS</li>
+            <li>Canon PowerShot SX70 HS</li>
+            <li>Canon PowerShot SX740 HS</li>
+            <li>Canon PowerShot unknown 1</li>
+            <li>Canon PowerShot unknown 2</li>
+            <li>Canon Rebel T2i</li>
+            <li>Canon Rebel T3</li>
+            <li>Canon Rebel T3i</li>
+            <li>Canon Rebel T4i</li>
+            <li>Canon SX 620HS</li>
+            <li>Canon SX 720HS</li>
+            <li>Canon ZR70MC (normal mode)</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Che-ez! <span>2 модели</span></summary>
+          <ul>
+            <li>Che-ez! Babe</li>
+            <li>Che-ez! SPYZ</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Chinon <span>1 модель</span></summary>
+          <ul>
+            <li>Chinon ES-1000</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Creative <span>1 модель</span></summary>
+          <ul>
+            <li>Creative Go Mini</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>DigitalDream <span>5 моделей</span></summary>
+          <ul>
+            <li>DigitalDream l&#x27;elegante</li>
+            <li>DigitalDream l&#x27;espion</li>
+            <li>DigitalDream l&#x27;espion XS</li>
+            <li>DigitalDream l&#x27;esprit</li>
+            <li>DigitalDream la ronde</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Epson <span>8 моделей</span></summary>
+          <ul>
+            <li>Epson PhotoPC 3000z</li>
+            <li>Epson PhotoPC 500</li>
+            <li>Epson PhotoPC 550</li>
+            <li>Epson PhotoPC 600</li>
+            <li>Epson PhotoPC 650</li>
+            <li>Epson PhotoPC 700</li>
+            <li>Epson PhotoPC 800</li>
+            <li>Epson PhotoPC 850z</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Fuji <span>18 моделей</span></summary>
+          <ul>
+            <li>Fuji Fujifilm GFX 100S</li>
+            <li>Fuji Fujifilm GFX 100S (2nd)</li>
+            <li>Fuji Fujifilm GFX100</li>
+            <li>Fuji Fujifilm GFX100 II</li>
+            <li>Fuji Fujifilm X-E3</li>
+            <li>Fuji Fujifilm X-H1</li>
+            <li>Fuji Fujifilm X-H2</li>
+            <li>Fuji Fujifilm X-M5</li>
+            <li>Fuji Fujifilm X-Pro2</li>
+            <li>Fuji Fujifilm X-Pro3</li>
+            <li>Fuji Fujifilm X-T1</li>
+            <li>Fuji Fujifilm X-T2</li>
+            <li>Fuji Fujifilm X-T3</li>
+            <li>Fuji Fujifilm X-T4</li>
+            <li>Fuji Fujifilm X-T5</li>
+            <li>Fuji GFX 50 R</li>
+            <li>Fuji GFX 50 S</li>
+            <li>Fuji IX-1</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Hawking <span>1 модель</span></summary>
+          <ul>
+            <li>Hawking DC120 Pocketcam</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>HP <span>4 модели</span></summary>
+          <ul>
+            <li>HP PhotoSmart</li>
+            <li>HP PhotoSmart C20</li>
+            <li>HP PhotoSmart C200</li>
+            <li>HP PhotoSmart C30</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>IOMagic <span>1 модель</span></summary>
+          <ul>
+            <li>IOMagic MagicImage 400</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Konica <span>5 моделей</span></summary>
+          <ul>
+            <li>Konica e-mini</li>
+            <li>Konica Q-EZ</li>
+            <li>Konica Q-M100</li>
+            <li>Konica Q-M100V</li>
+            <li>Konica Q-M200</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Leica <span>3 модели</span></summary>
+          <ul>
+            <li>Leica Q3</li>
+            <li>Leica SL (Typ 601)</li>
+            <li>Leica SL3</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Micromaxx <span>1 модель</span></summary>
+          <ul>
+            <li>Micromaxx Digital Camera</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Minolta <span>1 модель</span></summary>
+          <ul>
+            <li>Minolta Dimage V</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Nikon <span>68 моделей</span></summary>
+          <ul>
+            <li>Nikon CoolPix 100</li>
+            <li>Nikon CoolPix 2100 (Sierra Mode)</li>
+            <li>Nikon CoolPix 2500 (Sierra Mode)</li>
+            <li>Nikon CoolPix 300</li>
+            <li>Nikon CoolPix 3500 (Sierra Mode)</li>
+            <li>Nikon CoolPix 4100 (Sierra Mode)</li>
+            <li>Nikon CoolPix 4300 (Sierra Mode)</li>
+            <li>Nikon CoolPix 700</li>
+            <li>Nikon CoolPix 800</li>
+            <li>Nikon CoolPix 880</li>
+            <li>Nikon CoolPix 900</li>
+            <li>Nikon CoolPix 900S</li>
+            <li>Nikon CoolPix 910</li>
+            <li>Nikon CoolPix 950</li>
+            <li>Nikon CoolPix 950S</li>
+            <li>Nikon CoolPix 990</li>
+            <li>Nikon CoolPix 995</li>
+            <li>Nikon Coolpix B700 (PTP mode)</li>
+            <li>Nikon Coolpix S9700</li>
+            <li>Nikon D100 (Sierra Mode)</li>
+            <li>Nikon DSC D300s (PTP mode)</li>
+            <li>Nikon DSC D3200</li>
+            <li>Nikon DSC D3300</li>
+            <li>Nikon DSC D3400</li>
+            <li>Nikon DSC D3500</li>
+            <li>Nikon DSC D3s (PTP mode)</li>
+            <li>Nikon DSC D3x (PTP mode)</li>
+            <li>Nikon DSC D4</li>
+            <li>Nikon DSC D4s</li>
+            <li>Nikon DSC D5</li>
+            <li>Nikon DSC D500</li>
+            <li>Nikon DSC D5000 (PTP mode)</li>
+            <li>Nikon DSC D5100 (PTP mode)</li>
+            <li>Nikon DSC D5200</li>
+            <li>Nikon DSC D5300</li>
+            <li>Nikon DSC D5500</li>
+            <li>Nikon DSC D5600</li>
+            <li>Nikon DSC D6</li>
+            <li>Nikon DSC D600</li>
+            <li>Nikon DSC D610</li>
+            <li>Nikon DSC D700 (PTP mode)</li>
+            <li>Nikon DSC D7000 (PTP mode)</li>
+            <li>Nikon DSC D7100</li>
+            <li>Nikon DSC D7200</li>
+            <li>Nikon DSC D750</li>
+            <li>Nikon DSC D7500</li>
+            <li>Nikon DSC D780</li>
+            <li>Nikon DSC D800</li>
+            <li>Nikon DSC D800E</li>
+            <li>Nikon DSC D810</li>
+            <li>Nikon DSC D810A</li>
+            <li>Nikon DSC D850</li>
+            <li>Nikon DSC D90 (PTP mode)</li>
+            <li>Nikon DSC Df</li>
+            <li>Nikon P950</li>
+            <li>Nikon Z30</li>
+            <li>Nikon Z5</li>
+            <li>Nikon Z50</li>
+            <li>Nikon Z50_2</li>
+            <li>Nikon Z6</li>
+            <li>Nikon Z6 III</li>
+            <li>Nikon Z6_2</li>
+            <li>Nikon Z7</li>
+            <li>Nikon Z7_2</li>
+            <li>Nikon Z8</li>
+            <li>Nikon Z9</li>
+            <li>Nikon Zf</li>
+            <li>Nikon Zfc</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Olympus <span>60 моделей</span></summary>
+          <ul>
+            <li>Olympus C-1000L</li>
+            <li>Olympus C-1400L</li>
+            <li>Olympus C-1400XL</li>
+            <li>Olympus C-2000Z</li>
+            <li>Olympus C-2020Z</li>
+            <li>Olympus C-2040Z</li>
+            <li>Olympus C-2100UZ</li>
+            <li>Olympus C-2500L</li>
+            <li>Olympus C-3000Z</li>
+            <li>Olympus C-3020Z</li>
+            <li>Olympus C-3030Z</li>
+            <li>Olympus C-3040Z</li>
+            <li>Olympus C-370Z</li>
+            <li>Olympus C-400</li>
+            <li>Olympus C-400L</li>
+            <li>Olympus C-4040Z</li>
+            <li>Olympus C-410</li>
+            <li>Olympus C-410L</li>
+            <li>Olympus C-420</li>
+            <li>Olympus C-420L</li>
+            <li>Olympus C-5050Z</li>
+            <li>Olympus C-700UZ</li>
+            <li>Olympus C-750UZ</li>
+            <li>Olympus C-770UZ</li>
+            <li>Olympus C-800</li>
+            <li>Olympus C-800L</li>
+            <li>Olympus C-820</li>
+            <li>Olympus C-820L</li>
+            <li>Olympus C-830L</li>
+            <li>Olympus C-840L</li>
+            <li>Olympus C-860L</li>
+            <li>Olympus C-900 Zoom</li>
+            <li>Olympus C-900L Zoom</li>
+            <li>Olympus C-990 Zoom</li>
+            <li>Olympus D-100Z</li>
+            <li>Olympus D-200L</li>
+            <li>Olympus D-220L</li>
+            <li>Olympus D-300L</li>
+            <li>Olympus D-320L</li>
+            <li>Olympus D-330R</li>
+            <li>Olympus D-340L</li>
+            <li>Olympus D-340R</li>
+            <li>Olympus D-360L</li>
+            <li>Olympus D-400L Zoom</li>
+            <li>Olympus D-450Z</li>
+            <li>Olympus D-460Z</li>
+            <li>Olympus D-500L</li>
+            <li>Olympus D-535Z</li>
+            <li>Olympus D-600L</li>
+            <li>Olympus D-600XL</li>
+            <li>Olympus D-620L</li>
+            <li>Olympus E-M1</li>
+            <li>Olympus E-M1 Mark II</li>
+            <li>Olympus E-M1 MII</li>
+            <li>Olympus E-M5 Mark II</li>
+            <li>Olympus fe-200</li>
+            <li>Olympus OM-1</li>
+            <li>Olympus OM-1MarkII</li>
+            <li>Olympus SP-500UZ</li>
+            <li>Olympus X-450</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Panasonic <span>3 модели</span></summary>
+          <ul>
+            <li>Panasonic Coolshot NV-DCF5E</li>
+            <li>Panasonic DC-GH5</li>
+            <li>Panasonic DMC-GX8</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Pencam <span>1 модель</span></summary>
+          <ul>
+            <li>Pencam TEVION MD 9456</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Pentax <span>2 модели</span></summary>
+          <ul>
+            <li>Pentax Optio 33WR</li>
+            <li>Pentax Optio 450</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Phoebe <span>1 модель</span></summary>
+          <ul>
+            <li>Phoebe Smartcam</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Polaroid <span>2 модели</span></summary>
+          <ul>
+            <li>Polaroid PDC 2300Z</li>
+            <li>Polaroid PDC 640</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>QuickPix <span>1 модель</span></summary>
+          <ul>
+            <li>QuickPix QP1</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Sanyo <span>6 моделей</span></summary>
+          <ul>
+            <li>Sanyo DSC-X300</li>
+            <li>Sanyo DSC-X350</li>
+            <li>Sanyo VPC-G200</li>
+            <li>Sanyo VPC-G200EX</li>
+            <li>Sanyo VPC-G210</li>
+            <li>Sanyo VPC-G250</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Sierra <span>1 модель</span></summary>
+          <ul>
+            <li>Sierra Imaging SD640</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Sigma <span>2 модели</span></summary>
+          <ul>
+            <li>Sigma fp</li>
+            <li>Sigma fp L</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Sony <span>41 модель</span></summary>
+          <ul>
+            <li>Sony A6700 (PC Control)</li>
+            <li>Sony Alpha-A5100 (Control)</li>
+            <li>Sony Alpha-A6100 (PC Control)</li>
+            <li>Sony Alpha-A6300 (Control)</li>
+            <li>Sony Alpha-A6500 (Control)</li>
+            <li>Sony Alpha-A6600 (PC Control)</li>
+            <li>Sony Alpha-A68 (Control)</li>
+            <li>Sony Alpha-A7 III (PC Control)</li>
+            <li>Sony Alpha-A7 IV (PC Control)</li>
+            <li>Sony Alpha-A77 M2 (Control)</li>
+            <li>Sony Alpha-A7III (Control)</li>
+            <li>Sony Alpha-A7r II (Control)</li>
+            <li>Sony Alpha-A7r III (PC Control)</li>
+            <li>Sony Alpha-A7S (Control)</li>
+            <li>Sony Alpha-A7S II (Control)</li>
+            <li>Sony Alpha-A9 (Control)</li>
+            <li>Sony Alpha-A99 M2 (Control)</li>
+            <li>Sony Alpha-RX10M4 (Control)</li>
+            <li>Sony Alpha-RX1R II (Control)</li>
+            <li>Sony DSC RX0 II (PC Control)</li>
+            <li>Sony DSC-A7r IV (Control)</li>
+            <li>Sony DSC-A7S III (Control)</li>
+            <li>Sony DSC-RX0 (PC Control)</li>
+            <li>Sony DSC-RX100M4</li>
+            <li>Sony DSC-RX100M5A (PC Control)</li>
+            <li>Sony DSC-RX100M6 (PC Control)</li>
+            <li>Sony DSC-RX100M7 (PC Control)</li>
+            <li>Sony DSC-RX10M3 (Control)</li>
+            <li>Sony ILCE-1 (Control)</li>
+            <li>Sony ILCE-1M2 (PC Control)</li>
+            <li>Sony ILCE-6400 (PC Control)</li>
+            <li>Sony ILCE-7C (Control)</li>
+            <li>Sony ILCE-7M2 (Control)</li>
+            <li>Sony ILCE-7RM3A (PC Control)</li>
+            <li>Sony ILCE-7RM4A (PC Control)</li>
+            <li>Sony ILCE-7RM5 (PC Control)</li>
+            <li>Sony ILCE-9M3 (Control)</li>
+            <li>Sony ILME-FX3 (PC Control)</li>
+            <li>Sony ILX-LR1 (PC Control)</li>
+            <li>Sony ZV-1 (PC Control)</li>
+            <li>Sony ZV-E10 (Control)</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>SpyPen <span>5 моделей</span></summary>
+          <ul>
+            <li>SpyPen Axys</li>
+            <li>SpyPen Cleo</li>
+            <li>SpyPen Luxo</li>
+            <li>SpyPen Memo</li>
+            <li>SpyPen Xion</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>STM <span>1 модель</span></summary>
+          <ul>
+            <li>STM USB Dual-mode camera</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>STV0680 <span>1 модель</span></summary>
+          <ul>
+            <li>STV0680</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Timlex <span>1 модель</span></summary>
+          <ul>
+            <li>Timlex CP075</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>Toshiba <span>3 модели</span></summary>
+          <ul>
+            <li>Toshiba PDR-M60</li>
+            <li>Toshiba PDR-M61</li>
+            <li>Toshiba PDR-M65</li>
+          </ul>
+        </details>
+        <details class="camera-brand">
+          <summary>UMAX <span>1 модель</span></summary>
+          <ul>
+            <li>UMAX AstraPen</li>
+          </ul>
+        </details>
+        </div>
+      </section>
+
       <section id="install" class="panel install">
         <div>
           <p class="eyebrow">Установка</p>
@@ -159,10 +839,10 @@
           <li>
             Скачайте <a href="https://github.com/bubnov-mikhail/astrocan/releases/latest">Astrocan</a> и перетащите приложение в «Программы».
           </li>
-          <li>Подключите камеру по USB и откройте Astrocan. Если macOS спросит, выберите «Открыть». Без камеры нажмите статус USB и выберите отладочный ролик.</li>
+          <li>Подключите камеру по USB и откройте Astrocan. Если macOS спросит, выберите «Открыть». Для SVBONY или встроенной камеры нажмите «Источник». Без камеры там же можно выбрать ролик.</li>
         </ol>
         <p class="note">
-          gphoto2 нужен для камеры, ffmpeg — для записи Live View, LibRaw — для FITS и TIFF 16 бит.
+          gphoto2 нужен для фотокамер, ffmpeg — для записи Live View и потока SVBONY или встроенной камеры, LibRaw — для FITS и TIFF 16 бит.
           Исходный код и описание для разработки лежат в
           <a href="https://github.com/bubnov-mikhail/astrocan">репозитории</a>.
         </p>

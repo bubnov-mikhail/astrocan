@@ -1,4 +1,4 @@
-export type TrackTarget = "planet" | "star" | "satellite";
+export type TrackTarget = "planet" | "star" | "satellite" | "region";
 
 export type Detection = {
   id: number;
@@ -397,6 +397,49 @@ export class TrackStabilizer {
     this.missed = 0;
     return true;
   }
+}
+
+export function clampCrop(crop: CropRect): CropRect {
+  const w = Math.min(crop.w, crop.frameW);
+  const h = Math.min(crop.h, crop.frameH);
+  return {
+    ...crop,
+    w,
+    h,
+    x: clamp(crop.x, 0, Math.max(0, crop.frameW - w)),
+    y: clamp(crop.y, 0, Math.max(0, crop.frameH - h)),
+  };
+}
+
+/** Locked region, expanded only as much as needed to keep the frame aspect. */
+export function regionViewCrop(
+  cx: number,
+  cy: number,
+  regionW: number,
+  regionH: number,
+  frameW: number,
+  frameH: number,
+): CropRect {
+  const aspect = frameW / Math.max(1, frameH);
+  let w = Math.max(8, regionW);
+  let h = Math.max(8, regionH);
+  if (w / h > aspect) h = w / aspect;
+  else w = h * aspect;
+  if (w > frameW || h > frameH) {
+    const fit = Math.min(frameW / w, frameH / h);
+    w *= fit;
+    h *= fit;
+  }
+  w = Math.min(frameW, even(w));
+  h = Math.min(frameH, even(h));
+  return clampCrop({
+    x: cx - w / 2,
+    y: cy - h / 2,
+    w,
+    h,
+    frameW,
+    frameH,
+  });
 }
 
 export function trackingCrop(

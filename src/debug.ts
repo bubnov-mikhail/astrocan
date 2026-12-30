@@ -1,4 +1,4 @@
-export type DebugClipId = "moon-focus" | "jupiter" | "saturn-drift" | "mars";
+export type DebugClipId = "moon-focus" | "moon-region" | "jupiter" | "saturn-drift" | "mars";
 
 export type DebugClip = {
   id: DebugClipId;
@@ -13,6 +13,12 @@ export const DEBUG_CLIPS: DebugClip[] = [
     label: "Луна · наведение резкости",
     hint: "Реальная съёмка Луны: два коротких пика резкости, остальное время плавное наведение",
     src: "/debug-media/moon-focus.mp4",
+  },
+  {
+    id: "moon-region",
+    label: "Луна - трекинг области",
+    hint: "Собственная съёмка Луны: участок поверхности смещается по кадру",
+    src: "/debug-media/moon-region.mp4",
   },
   {
     id: "jupiter",

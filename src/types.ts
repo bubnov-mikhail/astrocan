@@ -5,6 +5,7 @@ export type CameraParams = {
   shutter: string;
   whiteBalance: string;
   mono: boolean;
+  exposure?: string;
 };
 
 export type Settings = {
@@ -23,8 +24,10 @@ export type Settings = {
   theme: Theme;
   keepInTray: boolean;
   trackingEnabled: boolean;
-  trackingTarget: "planet" | "star" | "satellite";
+  trackingTarget: "planet" | "star" | "satellite" | "region";
   trackingMargin: number;
+  mirrorHorizontal: boolean;
+  mirrorVertical: boolean;
 };
 
 export type TrackingCrop = {
@@ -35,6 +38,8 @@ export type TrackingCrop = {
   h: number;
   frameW: number;
   frameH: number;
+  vx?: number;
+  vy?: number;
 };
 
 export type CameraStatus = {
@@ -54,6 +59,14 @@ export type CameraStatus = {
   saveDir: string;
   fps: number;
   gphotoAvailable: boolean;
+  controlMode?: "separate" | "exposure";
+  videoSource?: string;
+};
+
+export type VideoSource = {
+  id: string;
+  name: string;
+  kind: "builtin" | "camera" | string;
 };
 
 export type CameraChoices = {
@@ -61,6 +74,8 @@ export type CameraChoices = {
   shutter: string[];
   whiteBalance: string[];
   imageFormats: string[];
+  exposure?: string[];
+  controlMode?: "separate" | "exposure";
 };
 
 export type CodecOption = {

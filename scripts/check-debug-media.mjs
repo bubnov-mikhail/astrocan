@@ -3,7 +3,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const clips = ["moon-focus.mp4", "jupiter.mp4", "saturn-drift.mp4", "mars.mp4"];
+const clips = ["moon-focus.mp4", "moon-region.mp4", "jupiter.mp4", "saturn-drift.mp4", "mars.mp4"];
 
 for (const clip of clips) {
   const path = join(root, "public", "debug-media", clip);

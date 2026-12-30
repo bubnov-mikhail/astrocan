@@ -1,5 +1,6 @@
 use crate::video::Recorder;
 use image::{DynamicImage, RgbImage};
+use std::io::Cursor;
 use std::time::{Duration, Instant};
 
 const RAW_MAGIC: &[u8] = b"ACF1";
@@ -125,6 +126,51 @@ pub fn is_jpeg(bytes: &[u8]) -> bool {
     bytes.len() >= 3 && bytes[0] == 0xff && bytes[1] == 0xd8 && bytes[2] == 0xff
 }
 
+pub fn mirror_image(image: DynamicImage, horizontal: bool, vertical: bool) -> DynamicImage {
+    let image = if horizontal { image.fliph() } else { image };
+    if vertical {
+        image.flipv()
+    } else {
+        image
+    }
+}
+
+pub fn orient_frame(frame: Vec<u8>, horizontal: bool, vertical: bool) -> Vec<u8> {
+    if !horizontal && !vertical {
+        return frame;
+    }
+    let Ok(image) = decode_frame(&frame) else {
+        return frame;
+    };
+    let oriented = mirror_image(image, horizontal, vertical);
+    if frame.starts_with(RAW_MAGIC) {
+        encode_raw_frame(&oriented.to_rgb8())
+    } else {
+        encode_jpeg(&oriented).unwrap_or(frame)
+    }
+}
+
+fn encode_raw_frame(image: &RgbImage) -> Vec<u8> {
+    let (width, height) = image.dimensions();
+    let mut out = Vec::with_capacity(12 + (width as usize) * (height as usize) * 4);
+    out.extend_from_slice(RAW_MAGIC);
+    out.extend_from_slice(&width.to_le_bytes());
+    out.extend_from_slice(&height.to_le_bytes());
+    for pixel in image.pixels() {
+        out.extend_from_slice(&[pixel[0], pixel[1], pixel[2], 255]);
+    }
+    out
+}
+
+fn encode_jpeg(image: &DynamicImage) -> Result<Vec<u8>, String> {
+    let mut bytes = Cursor::new(Vec::new());
+    let encoder = image::codecs::jpeg::JpegEncoder::new_with_quality(&mut bytes, 92);
+    image
+        .write_with_encoder(encoder)
+        .map_err(|e| e.to_string())?;
+    Ok(bytes.into_inner())
+}
+
 pub struct FrameStats {
     pub fps: f64,
     pub bandwidth_kbps: f64,
@@ -144,5 +190,17 @@ mod tests {
         assert_eq!(img.dimensions(), (2, 1));
         assert_eq!(img.get_pixel(0, 0).0, [10, 20, 30]);
         assert_eq!(img.get_pixel(1, 0).0, [40, 50, 60]);
+    }
+
+    #[test]
+    fn horizontal_mirror_swaps_raw_pixels() {
+        let mut packet = Vec::from(*b"ACF1");
+        packet.extend_from_slice(&2u32.to_le_bytes());
+        packet.extend_from_slice(&1u32.to_le_bytes());
+        packet.extend_from_slice(&[10, 20, 30, 255, 40, 50, 60, 255]);
+        let mirrored = orient_frame(packet, true, false);
+        let img = decode_frame(&mirrored).unwrap().to_rgb8();
+        assert_eq!(img.get_pixel(0, 0).0, [40, 50, 60]);
+        assert_eq!(img.get_pixel(1, 0).0, [10, 20, 30]);
     }
 }

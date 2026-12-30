@@ -10,6 +10,8 @@ pub struct CameraParams {
     pub shutter: String,
     pub white_balance: String,
     pub mono: bool,
+    #[serde(default = "default_exposure")]
+    pub exposure: String,
 }
 
 impl Default for CameraParams {
@@ -19,8 +21,13 @@ impl Default for CameraParams {
             shutter: "1/125".into(),
             white_balance: "Auto".into(),
             mono: false,
+            exposure: default_exposure(),
         }
     }
+}
+
+fn default_exposure() -> String {
+    "Auto".into()
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -46,6 +53,10 @@ pub struct Settings {
     pub tracking_target: String,
     #[serde(default = "default_tracking_margin")]
     pub tracking_margin: f32,
+    #[serde(default)]
+    pub mirror_horizontal: bool,
+    #[serde(default)]
+    pub mirror_vertical: bool,
 }
 
 impl Default for Settings {
@@ -61,6 +72,7 @@ impl Default for Settings {
                 shutter: "2".into(),
                 white_balance: "Auto".into(),
                 mono: false,
+                exposure: default_exposure(),
             },
             mirror_delay_sec: 3,
             burst_count: 10,
@@ -73,6 +85,8 @@ impl Default for Settings {
             tracking_enabled: false,
             tracking_target: default_tracking_target(),
             tracking_margin: default_tracking_margin(),
+            mirror_horizontal: false,
+            mirror_vertical: false,
         }
     }
 }

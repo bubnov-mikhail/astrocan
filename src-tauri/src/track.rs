@@ -11,12 +11,51 @@ pub struct TrackingCrop {
     pub h: f32,
     pub frame_w: f32,
     pub frame_h: f32,
+    #[serde(default)]
+    pub vx: f32,
+    #[serde(default)]
+    pub vy: f32,
 }
 
 impl TrackingCrop {
     pub fn is_active(self) -> bool {
         self.active && self.w >= 2.0 && self.h >= 2.0 && self.frame_w >= 2.0 && self.frame_h >= 2.0
     }
+
+    /// Shift the crop along the measured velocity. `dt` is seconds after the last live sample.
+    pub fn predict(self, dt: f32) -> Self {
+        if !self.is_active() || dt <= 0.0 {
+            return self;
+        }
+        let dt = dt.min(6.0);
+        let max_x = (self.frame_w - self.w).max(0.0);
+        let max_y = (self.frame_h - self.h).max(0.0);
+        let mut x = self.x + self.vx * dt;
+        let mut y = self.y + self.vy * dt;
+        if self.x >= 0.0 && self.x <= max_x {
+            x = x.clamp(0.0, max_x);
+        }
+        if self.y >= 0.0 && self.y <= max_y {
+            y = y.clamp(0.0, max_y);
+        }
+        Self { x, y, ..self }
+    }
+}
+
+pub fn shutter_seconds(value: &str) -> f32 {
+    let text = value.trim().trim_end_matches(['s', 'S', '"', ' ']);
+    if text.is_empty() || text.eq_ignore_ascii_case("bulb") {
+        return 0.0;
+    }
+    if let Some((num, den)) = text.split_once('/') {
+        let num = num.trim().parse::<f32>().unwrap_or(0.0);
+        let den = den.trim().parse::<f32>().unwrap_or(0.0);
+        if den.abs() > f32::EPSILON {
+            return (num / den).max(0.0);
+        }
+        return 0.0;
+    }
+    text.parse::<f32>().unwrap_or(0.0).max(0.0)
 }
 
 pub fn crop_image(img: &DynamicImage, crop: TrackingCrop) -> Result<DynamicImage, String> {
@@ -79,15 +118,6 @@ fn crop_rgb16(img: &DynamicImage, crop: TrackingCrop) -> Result<DynamicImage, St
     Ok(DynamicImage::ImageRgb16(out))
 }
 
-pub fn crop_image_file(path: &std::path::Path, crop: TrackingCrop) -> Result<(), String> {
-    if !crop.is_active() {
-        return Ok(());
-    }
-    let img = image::open(path).map_err(|e| e.to_string())?;
-    let cropped = crop_image(&img, crop)?;
-    cropped.save(path).map_err(|e| e.to_string())
-}
-
 fn even(value: u32) -> u32 {
     (value.max(2) + 1) & !1
 }
@@ -113,11 +143,41 @@ mod tests {
             h: 20.0,
             frame_w: 100.0,
             frame_h: 50.0,
+            vx: 0.0,
+            vy: 0.0,
         };
         let cropped = crop_image(&DynamicImage::ImageRgb8(img), crop).unwrap();
         assert_eq!(cropped.width(), 80);
         assert_eq!(cropped.height(), 80);
         assert_eq!(cropped.to_rgb8().get_pixel(0, 0).0, [255, 0, 0]);
         assert_eq!(cropped.to_rgb8().get_pixel(79, 39).0, [255, 0, 0]);
+    }
+
+    #[test]
+    fn predict_follows_uniform_motion_and_stays_in_frame() {
+        let crop = TrackingCrop {
+            active: true,
+            x: 10.0,
+            y: 8.0,
+            w: 20.0,
+            h: 16.0,
+            frame_w: 100.0,
+            frame_h: 50.0,
+            vx: 12.0,
+            vy: -4.0,
+        };
+        let moved = crop.predict(1.5);
+        assert!((moved.x - 28.0).abs() < 0.01);
+        assert!((moved.y - 2.0).abs() < 0.01);
+        let edge = crop.predict(20.0);
+        assert!((edge.x - 80.0).abs() < 0.01);
+        assert!((edge.y - 0.0).abs() < 0.01);
+    }
+
+    #[test]
+    fn shutter_seconds_reads_fractions_and_whole_seconds() {
+        assert!((shutter_seconds("1/125") - 0.008).abs() < 0.0001);
+        assert!((shutter_seconds("2") - 2.0).abs() < 0.0001);
+        assert_eq!(shutter_seconds("Bulb"), 0.0);
     }
 }

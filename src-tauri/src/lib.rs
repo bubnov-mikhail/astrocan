@@ -6,6 +6,7 @@ mod settings;
 mod stream;
 mod tools;
 mod track;
+mod uvc;
 mod video;
 
 use camera::{CameraChoices, CameraHub, CameraStatus};
@@ -130,6 +131,19 @@ fn default_save_root() -> String {
     settings::default_save_root().to_string_lossy().to_string()
 }
 
+#[tauri::command]
+fn list_video_sources(state: tauri::State<AppState>) -> Vec<uvc::VideoSource> {
+    state.hub.list_video_sources()
+}
+
+#[tauri::command]
+fn select_video_source(
+    state: tauri::State<AppState>,
+    id: Option<String>,
+) -> Result<String, String> {
+    state.hub.select_video_source(id)
+}
+
 fn show_main(app: &AppHandle) {
     if let Some(window) = app.get_webview_window("main") {
         let _ = window.unminimize();
@@ -162,7 +176,9 @@ pub fn run() {
             set_preview_source,
             push_preview_frame,
             set_tracking_crop,
-            default_save_root
+            default_save_root,
+            list_video_sources,
+            select_video_source
         ])
         .setup(move |app| {
             hub_setup.start_background(app.handle().clone());

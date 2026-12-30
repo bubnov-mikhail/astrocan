@@ -10,6 +10,7 @@ import type {
   Settings,
   Theme,
   TrackingCrop,
+  VideoSource,
 } from "./types";
 
 const isTauri = () =>
@@ -25,12 +26,14 @@ const mockSettings: Settings = {
     shutter: "1/125",
     whiteBalance: "Auto",
     mono: false,
+    exposure: "Auto",
   },
   photoParams: {
     iso: "800",
     shutter: "2",
     whiteBalance: "Auto",
     mono: false,
+    exposure: "Auto",
   },
   mirrorDelaySec: 3,
   burstCount: 10,
@@ -43,6 +46,8 @@ const mockSettings: Settings = {
   trackingEnabled: false,
   trackingTarget: "planet",
   trackingMargin: 0.35,
+  mirrorHorizontal: false,
+  mirrorVertical: false,
 };
 
 let mockTrackingCrop: TrackingCrop = {
@@ -53,6 +58,8 @@ let mockTrackingCrop: TrackingCrop = {
   h: 0,
   frameW: 0,
   frameH: 0,
+  vx: 0,
+  vy: 0,
 };
 
 const mockStatus: CameraStatus = {
@@ -72,14 +79,31 @@ const mockStatus: CameraStatus = {
   saveDir: "/Users/myububnov/Pictures/Astrocan/25.12.2026",
   fps: 0,
   gphotoAvailable: true,
+  controlMode: "separate",
+  videoSource: "",
 };
 
-const mockChoices: CameraChoices = {
+const mockPtpChoices: CameraChoices = {
   iso: ["100", "200", "400", "800", "1600"],
   shutter: ["30", "8", "2", "1", "1/30", "1/60", "1/125", "1/250"],
   whiteBalance: ["Auto", "Daylight", "Cloudy", "Tungsten", "Shade"],
   imageFormats: ["RAW", "Large Fine JPEG"],
+  exposure: [],
+  controlMode: "separate",
 };
+
+const mockExposureChoices: CameraChoices = {
+  iso: [],
+  shutter: [],
+  whiteBalance: ["Auto"],
+  imageFormats: ["JPEG", "TIFF", "FITS"],
+  exposure: ["Auto", "1/125", "1/60", "1/30", "1/15", "1/8", "1/4", "1/2", "1"],
+  controlMode: "exposure",
+};
+
+let mockChoices: CameraChoices = mockPtpChoices;
+
+let mockVideoSources: VideoSource[] = [];
 
 const mockCodecs: CodecOption[] = [
   { id: "h264_videotoolbox", label: "H.264 (Apple VideoToolbox)", container: "mp4" },
@@ -120,7 +144,11 @@ export async function getCodecs(): Promise<CodecOption[]> {
 }
 
 export async function applyParams(target: string, params: CameraParams): Promise<string> {
-  if (!isTauri()) return "Параметры камеры применены";
+  if (!isTauri()) {
+    if (target === "live") mockSettings.liveParams = { ...params };
+    else mockSettings.photoParams = { ...params };
+    return mockStatus.controlMode === "exposure" ? "Экспозиция применена" : "Параметры камеры применены";
+  }
   return invoke<string>("apply_params", { target, params });
 }
 
@@ -128,8 +156,12 @@ export async function setLiveView(enabled: boolean): Promise<string> {
   if (!isTauri()) {
     mockStatus.liveView = enabled;
     mockStatus.message = enabled
-      ? "Live View · зеркало поднято"
-      : "Live View выключен, зеркало опущено";
+      ? mockStatus.videoSource
+        ? `Live View · ${mockStatus.cameraName}`
+        : "Live View · зеркало поднято"
+      : mockStatus.videoSource
+        ? "Live View выключен"
+        : "Live View выключен, зеркало опущено";
     return mockStatus.message;
   }
   return invoke<string>("set_live_view", { enabled });
@@ -288,4 +320,85 @@ export async function onLiveFrame(handler: () => void): Promise<UnlistenFn> {
 export async function onTheme(handler: (theme: Theme) => void): Promise<UnlistenFn> {
   if (!isTauri()) return () => undefined;
   return listen<Theme>("theme", (event) => handler(event.payload));
+}
+
+function looksLikeCamera(name: string) {
+  const lower = name.toLowerCase();
+  if (!name.trim()) return true;
+  return ![
+    "capture screen",
+    "screen capture",
+    "захват экрана",
+    "display capture",
+    "obs virtual",
+    "virtual camera",
+  ].some((needle) => lower.includes(needle));
+}
+
+function cameraKind(name: string) {
+  const lower = name.toLowerCase();
+  if (
+    lower.includes("macbook") ||
+    lower.includes("facetime") ||
+    lower.includes("built-in") ||
+    (name.startsWith("Камера") && !/^Камера \d+$/.test(name)) ||
+    name.includes("Обзора стола")
+  ) {
+    return "builtin";
+  }
+  return "camera";
+}
+
+async function detectBrowserCameras(): Promise<VideoSource[]> {
+  if (!navigator.mediaDevices?.enumerateDevices) return [];
+  const devices = await navigator.mediaDevices.enumerateDevices();
+  return devices
+    .filter((device) => device.kind === "videoinput" && looksLikeCamera(device.label))
+    .map((device, index) => {
+      const name = device.label.trim() || `Камера ${index + 1}`;
+      return {
+        id: device.deviceId || `browser-${index}`,
+        name,
+        kind: cameraKind(name),
+      };
+    });
+}
+
+export async function listVideoSources(): Promise<VideoSource[]> {
+  if (!isTauri()) {
+    mockVideoSources = await detectBrowserCameras();
+    return mockVideoSources;
+  }
+  return invoke<VideoSource[]>("list_video_sources");
+}
+
+export async function selectVideoSource(id: string | null): Promise<string> {
+  if (!isTauri()) {
+    mockStatus.liveView = false;
+    if (!id) {
+      mockChoices = mockPtpChoices;
+      mockStatus.connected = true;
+      mockStatus.cameraName = "USB camera";
+      mockStatus.port = "usb:001,001";
+      mockStatus.battery = "78%";
+      mockStatus.usbSpeed = "480 Мбит/с";
+      mockStatus.controlMode = "separate";
+      mockStatus.videoSource = "";
+      mockStatus.message = "Выбрана камера USB";
+      return mockStatus.message;
+    }
+    const source = mockVideoSources.find((item) => item.id === id);
+    if (!source) throw new Error("Камера больше не доступна");
+    mockChoices = mockExposureChoices;
+    mockStatus.connected = true;
+    mockStatus.cameraName = source.name;
+    mockStatus.port = `video:${source.id}`;
+    mockStatus.battery = "";
+    mockStatus.usbSpeed = "USB";
+    mockStatus.controlMode = "exposure";
+    mockStatus.videoSource = source.id;
+    mockStatus.message = `Выбрана ${source.name}`;
+    return mockStatus.message;
+  }
+  return invoke<string>("select_video_source", { id });
 }

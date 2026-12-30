@@ -7,12 +7,14 @@ import {
   getSettings,
   getStatus,
   latestLiveFrame,
+  listVideoSources,
   onLiveFrame,
   onStatus,
   onTheme,
   pickDirectory,
   pushPreviewFrame,
   saveSettings,
+  selectVideoSource,
   setLiveView,
   setPreviewSource,
   setTrackingCrop,
@@ -21,14 +23,17 @@ import {
   stopLiveCapture,
 } from "./backend";
 import { DEBUG_CLIPS, debugClipById, type DebugClipId } from "./debug";
+import { RegionOverlay } from "./RegionOverlay";
 import { Select } from "./Select";
 
 function optionsFrom(values: string[]) {
   return values.map((value) => ({ value, label: value }));
 }
 import {
+  clampCrop,
   detectSources,
   drawCrop,
+  regionViewCrop,
   SourceTracker,
   trackingCrop,
   TrackStabilizer,
@@ -43,7 +48,16 @@ import {
   measureSharpness,
   SharpnessSmoother,
 } from "./focus";
+import { MotionTracker } from "./motion";
 import { makePreviewFrame } from "./preview";
+import {
+  clampRegion,
+  defaultRegion,
+  regionScale,
+  RegionTracker,
+  scaledRegion,
+  type RegionRect,
+} from "./region";
 import { drawSource, frameMime, packRawFrame, sourceReady, sourceSize } from "./stream";
 import type {
   CameraChoices,
@@ -52,6 +66,7 @@ import type {
   CodecOption,
   Settings,
   Theme,
+  VideoSource,
 } from "./types";
 
 const emptyStatus: CameraStatus = {
@@ -71,6 +86,8 @@ const emptyStatus: CameraStatus = {
   saveDir: "",
   fps: 0,
   gphotoAvailable: true,
+  controlMode: "separate",
+  videoSource: "",
 };
 
 const fallbackChoices: CameraChoices = {
@@ -78,7 +95,22 @@ const fallbackChoices: CameraChoices = {
   shutter: ["30", "8", "2", "1", "1/30", "1/60", "1/125", "1/250"],
   whiteBalance: ["Auto", "Daylight", "Cloudy", "Tungsten", "Shade"],
   imageFormats: [],
+  exposure: ["Auto", "1/125", "1/60", "1/30", "1/15", "1/8", "1/4", "1/2", "1"],
+  controlMode: "separate",
 };
+
+function exposureGain(exposure?: string) {
+  if (!exposure || exposure === "Auto") return 1;
+  const [num, den] = exposure.split("/");
+  const seconds = den ? Number(num) / Number(den) : Number(exposure);
+  if (!Number.isFinite(seconds) || seconds <= 0) return 1;
+  return Math.min(4, Math.max(0.25, seconds / (1 / 30)));
+}
+
+function sourceHint(source: VideoSource) {
+  if (source.kind === "builtin") return "Встроенная камера";
+  return "Видеокамера";
+}
 
 const LENS_SIZE = 0.3;
 const isTauri = () => typeof window !== "undefined" && "__TAURI_INTERNALS__" in window;
@@ -104,30 +136,44 @@ function ParamEditor({
     <section className="panel">
       <h2>{title}</h2>
       <div className="grid-2">
-        <label className="field">
-          ISO
-          <Select
-            value={params.iso}
-            disabled={disabled}
-            options={optionsFrom(choices.iso)}
-            onChange={(iso) => onChange({ ...params, iso })}
-          />
-        </label>
-        <label className="field">
-          Выдержка
-          <Select
-            value={params.shutter}
-            disabled={disabled}
-            options={optionsFrom(choices.shutter)}
-            onChange={(shutter) => onChange({ ...params, shutter })}
-          />
-        </label>
+        {choices.controlMode === "exposure" ? (
+          <label className="field">
+            Экспозиция
+            <Select
+              value={params.exposure || "Auto"}
+              disabled={disabled}
+              options={optionsFrom(choices.exposure?.length ? choices.exposure : ["Auto"])}
+              onChange={(exposure) => onChange({ ...params, exposure })}
+            />
+          </label>
+        ) : (
+          <>
+            <label className="field">
+              ISO
+              <Select
+                value={params.iso}
+                disabled={disabled}
+                options={optionsFrom(choices.iso)}
+                onChange={(iso) => onChange({ ...params, iso })}
+              />
+            </label>
+            <label className="field">
+              Выдержка
+              <Select
+                value={params.shutter}
+                disabled={disabled}
+                options={optionsFrom(choices.shutter)}
+                onChange={(shutter) => onChange({ ...params, shutter })}
+              />
+            </label>
+          </>
+        )}
         <label className="field">
           Баланс белого
           <Select
             value={params.whiteBalance}
-            disabled={disabled}
-            options={optionsFrom(choices.whiteBalance)}
+            disabled={disabled || choices.controlMode === "exposure"}
+            options={optionsFrom(choices.whiteBalance.length ? choices.whiteBalance : ["Auto"])}
             onChange={(whiteBalance) => onChange({ ...params, whiteBalance })}
           />
         </label>
@@ -161,10 +207,13 @@ export default function App() {
   const [error, setError] = useState("");
   const [bursting, setBursting] = useState(false);
   const [debugClipId, setDebugClipId] = useState<DebugClipId | null>(null);
+  const [videoSources, setVideoSources] = useState<VideoSource[]>([]);
+  const [videoSourceId, setVideoSourceId] = useState<string | null>(null);
   const [debugMenuOpen, setDebugMenuOpen] = useState(false);
   const [detections, setDetections] = useState<Detection[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
   const [trackCrop, setTrackCrop] = useState<CropRect | null>(null);
+  const [regionRect, setRegionRect] = useState<RegionRect | null>(null);
   const [frameSize, setFrameSize] = useState({ w: 0, h: 0 });
   const fullCanvasRef = useRef<HTMLCanvasElement | null>(null);
   const viewCanvasRef = useRef<HTMLCanvasElement | null>(null);
@@ -180,7 +229,10 @@ export default function App() {
   const sharpnessSmoother = useRef(new SharpnessSmoother());
   const detectBusyRef = useRef(false);
   const trackerRef = useRef(new SourceTracker());
+  const regionTrackerRef = useRef(new RegionTracker());
+  const regionBaseRef = useRef({ w: 0, h: 0 });
   const stabilizerRef = useRef(new TrackStabilizer());
+  const motionRef = useRef(new MotionTracker());
   const selectedIdRef = useRef<number | null>(null);
   const trackingRef = useRef({ enabled: false, target: "planet" as TrackTarget, margin: 0.35 });
   const overlaySmoothRef = useRef(new Map<number, Detection>());
@@ -238,10 +290,23 @@ export default function App() {
     viewCtx.strokeRect(boxX + 0.5, boxY + 0.5, boxW - 1, boxH - 1);
   };
 
-  const showFullFrame = (source: CanvasImageSource, width: number, height: number) => {
+  const showFullFrame = (
+    source: CanvasImageSource,
+    width: number,
+    height: number,
+    orientLocal = false,
+  ) => {
     const full = fullCanvasRef.current;
     if (!full || !width || !height) return;
-    drawSource(full, source, width, height);
+    const mirror = settingsRef.current;
+    drawSource(
+      full,
+      source,
+      width,
+      height,
+      orientLocal && Boolean(mirror?.mirrorHorizontal),
+      orientLocal && Boolean(mirror?.mirrorVertical),
+    );
     const locked = trackingRef.current.enabled && selectedIdRef.current !== null;
     if (!locked) {
       const view = viewCanvasRef.current;
@@ -289,8 +354,13 @@ export default function App() {
         settingsRef.current = s;
         setSettings(s);
         setStatus(st);
-        if (ch.iso.length) setChoices(ch);
+        if (ch.iso.length || ch.exposure?.length || ch.controlMode) setChoices(ch);
         setCodecs(cd);
+        listVideoSources()
+          .then((sources) => {
+            if (alive) setVideoSources(sources);
+          })
+          .catch(() => undefined);
       } catch (e) {
         setError(String(e));
       }
@@ -299,7 +369,7 @@ export default function App() {
     const unStatus = onStatus((next) => {
       setStatus(next);
       getChoices().then((ch) => {
-        if (ch.iso.length) setChoices(ch);
+        if (ch.iso.length || ch.exposure?.length || ch.controlMode) setChoices(ch);
       });
     });
     const unFrame = onLiveFrame(async () => {
@@ -347,11 +417,11 @@ export default function App() {
     let tick = 0;
     const timer = window.setInterval(() => {
       tick += 1;
-      const next = makePreviewFrame(tick);
-      showFullFrame(next, next.width, next.height);
+      const next = makePreviewFrame(tick, exposureGain(settingsRef.current?.liveParams.exposure));
+      showFullFrame(next, next.width, next.height, true);
     }, 120);
-    const first = makePreviewFrame(0);
-    showFullFrame(first, first.width, first.height);
+    const first = makePreviewFrame(0, exposureGain(settingsRef.current?.liveParams.exposure));
+    showFullFrame(first, first.width, first.height, true);
     return () => window.clearInterval(timer);
   }, [status.liveView, debugClipId]);
 
@@ -380,7 +450,7 @@ export default function App() {
       if (!alive || !video) return;
       const size = sourceSize(video);
       if (!size.w || !size.h) return;
-      showFullFrame(video, size.w, size.h);
+      showFullFrame(video, size.w, size.h, true);
       const packed = packRawFrame(video, size.w, size.h);
       if (!packed.length || pushBusyRef.current) return;
       pushBusyRef.current = true;
@@ -463,6 +533,13 @@ export default function App() {
   }, [selectedId]);
 
   useEffect(() => {
+    if (!trackingOn || settings?.trackingTarget !== "region" || !frameSize.w || !frameSize.h) return;
+    setRegionRect((prev) =>
+      prev ? clampRegion(prev, frameSize.w, frameSize.h) : defaultRegion(frameSize.w, frameSize.h),
+    );
+  }, [trackingOn, settings?.trackingTarget, frameSize.w, frameSize.h]);
+
+  useEffect(() => {
     const nextMargin = settings?.trackingMargin ?? 0.35;
     if (trackingRef.current.margin !== nextMargin) {
       stabilizerRef.current.releaseCropSize();
@@ -472,13 +549,45 @@ export default function App() {
       target: settings?.trackingTarget ?? "planet",
       margin: nextMargin,
     };
+    if (!settings?.trackingEnabled || settings.trackingTarget !== "region") {
+      regionTrackerRef.current.reset();
+      regionBaseRef.current = { w: 0, h: 0 };
+    }
+    if (
+      settings?.trackingEnabled &&
+      settings.trackingTarget === "region" &&
+      selectedIdRef.current !== null &&
+      regionBaseRef.current.w > 0
+    ) {
+      const image = fullCanvasRef.current;
+      const frameW = frameSize.w;
+      const frameH = frameSize.h;
+      if (image && sourceReady(image) && frameW && frameH) {
+        const scale = regionScale(nextMargin);
+        const center = regionTrackerRef.current.center();
+        const next = scaledRegion(
+          regionBaseRef.current.w,
+          regionBaseRef.current.h,
+          center.cx,
+          center.cy,
+          scale,
+          frameW,
+          frameH,
+        );
+        regionTrackerRef.current.recapture(image, next.w, next.h, frameW, frameH);
+        stabilizerRef.current.ow = next.w;
+        stabilizerRef.current.oh = next.h;
+      }
+    }
     if (!settings?.trackingEnabled) {
       trackerRef.current.reset();
       stabilizerRef.current.reset();
+      motionRef.current.reset();
       overlaySmoothRef.current.clear();
       setDetections([]);
       setSelectedId(null);
       setTrackCrop(null);
+      setRegionRect(null);
       void setTrackingCrop({
         active: false,
         x: 0,
@@ -487,6 +596,8 @@ export default function App() {
         h: 0,
         frameW: 0,
         frameH: 0,
+        vx: 0,
+        vy: 0,
       });
     }
   }, [settings?.trackingEnabled, settings?.trackingTarget, settings?.trackingMargin]);
@@ -502,6 +613,79 @@ export default function App() {
       if (!frameW || !frameH) return;
       detectBusyRef.current = true;
       setFrameSize({ w: frameW, h: frameH });
+      if (trackingRef.current.target === "region") {
+        setDetections([]);
+        const currentId = selectedIdRef.current;
+        const matched =
+          currentId === null ? null : regionTrackerRef.current.locate(image, frameW, frameH);
+        if (currentId !== null && !matched && stabilizerRef.current.ready) {
+          regionTrackerRef.current.coast(frameW, frameH);
+          stabilizerRef.current.update(null, frameW);
+        } else if (matched) {
+          stabilizerRef.current.update(matched, frameW);
+        }
+        if (currentId !== null && stabilizerRef.current.ready) {
+          const center = regionTrackerRef.current.center();
+          const rawCrop = regionViewCrop(
+            center.cx,
+            center.cy,
+            regionTrackerRef.current.lockedW || stabilizerRef.current.ow,
+            regionTrackerRef.current.lockedH || stabilizerRef.current.oh,
+            frameW,
+            frameH,
+          );
+          const held = stabilizerRef.current.holdCropSize(rawCrop.w, rawCrop.h);
+          const crop = clampCrop({
+            ...rawCrop,
+            w: held.w,
+            h: held.h,
+            x: center.cx - held.w / 2,
+            y: center.cy - held.h / 2,
+          });
+          setTrackCrop(crop);
+          const view = viewCanvasRef.current;
+          if (view) {
+            drawCrop(view, image, crop);
+            paintLens();
+            if (crop.w > 0 && crop.h > 0) setSensorRatio(crop.w / crop.h);
+          }
+          motionRef.current.push(performance.now(), crop.x + crop.w / 2, crop.y + crop.h / 2, frameW);
+          const motion = motionRef.current.velocity();
+          void setTrackingCrop({
+            active: true,
+            x: crop.x,
+            y: crop.y,
+            w: crop.w,
+            h: crop.h,
+            frameW,
+            frameH,
+            vx: motion.vx,
+            vy: motion.vy,
+          });
+        } else {
+          motionRef.current.reset();
+          setTrackCrop(null);
+          const view = viewCanvasRef.current;
+          if (view) {
+            drawSource(view, image, frameW, frameH);
+            paintLens();
+            setSensorRatio(frameW / frameH);
+          }
+          void setTrackingCrop({
+            active: false,
+            x: 0,
+            y: 0,
+            w: 0,
+            h: 0,
+            frameW,
+            frameH,
+            vx: 0,
+            vy: 0,
+          });
+        }
+        detectBusyRef.current = false;
+        return;
+      }
       const found = trackerRef.current.update(
         detectSources(image, frameW, frameH, trackingRef.current.target),
         frameW,
@@ -587,6 +771,8 @@ export default function App() {
           paintLens();
           if (crop.w > 0 && crop.h > 0) setSensorRatio(crop.w / crop.h);
         }
+        motionRef.current.push(performance.now(), crop.x + crop.w / 2, crop.y + crop.h / 2, frameW);
+        const motion = motionRef.current.velocity();
         void setTrackingCrop({
           active: true,
           x: crop.x,
@@ -595,8 +781,11 @@ export default function App() {
           h: crop.h,
           frameW,
           frameH,
+          vx: motion.vx,
+          vy: motion.vy,
         });
       } else {
+        motionRef.current.reset();
         setTrackCrop(null);
         const view = viewCanvasRef.current;
         if (view) {
@@ -612,6 +801,8 @@ export default function App() {
           h: 0,
           frameW,
           frameH,
+          vx: 0,
+          vy: 0,
         });
       }
       detectBusyRef.current = false;
@@ -677,8 +868,14 @@ export default function App() {
         ? `отладка · ${debugClip.label}`
         : status.liveView
           ? `Live View ${status.fps.toFixed(1)} кадр/с`
-          : "зеркало опущено",
-      status.ptpInterfering ? "ptpcamerad перехватывает USB" : "ptpcamerad под контролем",
+          : status.videoSource
+            ? "камера выбрана"
+            : "зеркало опущено",
+      status.videoSource
+        ? null
+        : status.ptpInterfering
+          ? "ptpcamerad перехватывает USB"
+          : "ptpcamerad под контролем",
     ].filter(Boolean);
     return parts.join("  ·  ");
   }, [status, debugClip]);
@@ -702,7 +899,7 @@ export default function App() {
           <img src="/icon.png" alt="Astrocan" />
           <div>
             <h1>Astrocan</h1>
-            <p>Астросъёмка через gphoto2</p>
+            <p>Астросъёмка с камеры, SVBONY и встроенной камеры</p>
           </div>
         </div>
         <div className="top-actions">
@@ -783,15 +980,17 @@ export default function App() {
                 Объект
                 <Select
                   value={settings.trackingTarget}
-                  disabled={!settings.trackingEnabled}
                   options={[
                     { value: "planet", label: "Планеты" },
                     { value: "star", label: "Звёзды" },
                     { value: "satellite", label: "Спутники" },
+                    { value: "region", label: "Область" },
                   ]}
                   onChange={(trackingTarget) => {
                     setSelectedId(null);
                     stabilizerRef.current.reset();
+                    regionTrackerRef.current.reset();
+                    setRegionRect(null);
                     persist({
                       ...settings,
                       trackingTarget: trackingTarget as TrackTarget,
@@ -817,8 +1016,12 @@ export default function App() {
             <p className="hint" style={{ marginTop: 8 }}>
               {settings.trackingEnabled
                 ? selectedId
-                  ? "Объект выбран, кадр стабилизирован"
-                  : "Нажмите серую рамку, чтобы выбрать объект"
+                  ? settings.trackingTarget === "region"
+                    ? "Область закреплена, кадр стабилизирован"
+                    : "Объект выбран, кадр стабилизирован"
+                  : settings.trackingTarget === "region"
+                    ? "Задайте область и нажмите внутри рамки, чтобы закрепить"
+                    : "Нажмите серую рамку, чтобы выбрать объект"
                 : "Включите слежение, чтобы найти объекты в кадре"}
             </p>
           </section>
@@ -938,12 +1141,20 @@ export default function App() {
                 Формат фото
                 <Select
                   value={settings.photoFormat}
-                  options={[
-                    { value: "jpeg", label: "JPEG" },
-                    { value: "raw", label: "RAW" },
-                    { value: "fits", label: "FITS для Siril" },
-                    { value: "tiff", label: "TIFF 16 бит" },
-                  ]}
+                  options={
+                    choices.controlMode === "exposure"
+                      ? [
+                          { value: "jpeg", label: "JPEG" },
+                          { value: "fits", label: "FITS для Siril" },
+                          { value: "tiff", label: "TIFF 16 бит" },
+                        ]
+                      : [
+                          { value: "jpeg", label: "JPEG" },
+                          { value: "raw", label: "RAW" },
+                          { value: "fits", label: "FITS для Siril" },
+                          { value: "tiff", label: "TIFF 16 бит" },
+                        ]
+                  }
                   onChange={(photoFormat) => persist({ ...settings, photoFormat })}
                 />
               </label>
@@ -968,6 +1179,38 @@ export default function App() {
                     persist({ ...settings, burstIntervalSec: Number(e.target.value) })
                   }
                 />
+              </label>
+            </div>
+          </section>
+
+          <section className="panel">
+            <h2>Отразить</h2>
+            <div className="grid-2">
+              <label className="field">
+                Горизонталь
+                <button
+                  className={`switch ${settings.mirrorHorizontal ? "on" : ""}`}
+                  onClick={() => {
+                    setSelectedId(null);
+                    stabilizerRef.current.reset();
+                    persist({ ...settings, mirrorHorizontal: !settings.mirrorHorizontal });
+                  }}
+                >
+                  {settings.mirrorHorizontal ? "Вкл" : "Выкл"}
+                </button>
+              </label>
+              <label className="field">
+                Вертикаль
+                <button
+                  className={`switch ${settings.mirrorVertical ? "on" : ""}`}
+                  onClick={() => {
+                    setSelectedId(null);
+                    stabilizerRef.current.reset();
+                    persist({ ...settings, mirrorVertical: !settings.mirrorVertical });
+                  }}
+                >
+                  {settings.mirrorVertical ? "Вкл" : "Выкл"}
+                </button>
               </label>
             </div>
           </section>
@@ -1040,10 +1283,40 @@ export default function App() {
                 <div className="placeholder">
                   {status.connected
                     ? "Включите Live View, чтобы увидеть изображение с камеры"
-                    : "Подключите камеру по USB или выберите ролик отладки справа внизу"}
+                    : "Подключите камеру по USB или выберите SVBONY либо встроенную камеру в «Источник». Вместо камеры можно открыть видеоролик"}
                 </div>
               )}
-              {trackingOn && !trackingLocked && frameSize.w > 0 && (
+              {trackingOn &&
+                settings.trackingTarget === "region" &&
+                !trackingLocked &&
+                regionRect &&
+                frameSize.w > 0 && (
+                  <RegionOverlay
+                    rect={regionRect}
+                    frameW={frameSize.w}
+                    frameH={frameSize.h}
+                    onChange={setRegionRect}
+                    onActivate={() => {
+                      const image = fullCanvasRef.current;
+                      if (!image || !sourceReady(image) || !regionRect) return;
+                      const locked = regionTrackerRef.current.lock(
+                        image,
+                        regionRect,
+                        frameSize.w,
+                        frameSize.h,
+                      );
+                      if (!locked) return;
+                      regionBaseRef.current = { w: regionRect.w, h: regionRect.h };
+                      stabilizerRef.current.reset();
+                      setSelectedId(1);
+                      void persist({ ...settings, trackingMargin: 0.5 });
+                    }}
+                  />
+                )}
+              {trackingOn &&
+                settings.trackingTarget !== "region" &&
+                !trackingLocked &&
+                frameSize.w > 0 && (
                 <div className="track-overlay">
                   {detections.map((det) => {
                     const crop = trackingCrop(
@@ -1096,32 +1369,80 @@ export default function App() {
         </div>
         <div className="debug-anchor" ref={debugMenuRef}>
           <button
-            className={`debug-usb ${debugClip ? "active" : ""}`}
-            onClick={() => setDebugMenuOpen((open) => !open)}
+            className={`debug-usb ${debugClip || videoSourceId ? "active" : ""}`}
+            aria-label="Источник"
+            onClick={() => {
+              setDebugMenuOpen((open) => !open);
+              void listVideoSources()
+                .then(setVideoSources)
+                .catch((e) => setError(String(e)));
+            }}
           >
-            {debugClip ? `DEBUG · ${debugClip.label}` : status.port || "USB"}
+            {debugClip
+              ? `Источник · ${debugClip.label}`
+              : videoSourceId
+                ? `Источник · ${videoSources.find((item) => item.id === videoSourceId)?.name || "камера"}`
+                : "Источник"}
           </button>
           {debugMenuOpen && (
             <div className="debug-menu">
               <button
-                className={!debugClip ? "active" : ""}
+                className={!debugClip && !videoSourceId ? "active" : ""}
                 onClick={() => {
                   setDebugClipId(null);
+                  setVideoSourceId(null);
                   setDebugMenuOpen(false);
                   setLensOn(false);
                   clearPreview();
                   setSelectedId(null);
+                  void run(async () => {
+                    await selectVideoSource(null);
+                    setChoices(await getChoices());
+                  });
                 }}
               >
                 <strong>Камера</strong>
                 <span>Живой поток с USB</span>
               </button>
+              {videoSources.map((source) => (
+                <button
+                  key={source.id}
+                  className={!debugClip && videoSourceId === source.id ? "active" : ""}
+                  onClick={() => {
+                    setDebugClipId(null);
+                    setVideoSourceId(source.id);
+                    setDebugMenuOpen(false);
+                    setLensOn(false);
+                    clearPreview();
+                    setSelectedId(null);
+                    trackerRef.current.reset();
+                    stabilizerRef.current.reset();
+                    overlaySmoothRef.current.clear();
+                    referenceSharpness.current = null;
+                    sharpnessSmoother.current.reset();
+                    void run(async () => {
+                      if (status.liveView) await setLiveView(false);
+                      await selectVideoSource(source.id);
+                      const nextChoices = await getChoices();
+                      setChoices(nextChoices);
+                      const current = settingsRef.current;
+                      if (current && nextChoices.controlMode === "exposure" && current.photoFormat === "raw") {
+                        await persist({ ...current, photoFormat: "jpeg" });
+                      }
+                    });
+                  }}
+                >
+                  <strong>{source.name}</strong>
+                  <span>{sourceHint(source)}</span>
+                </button>
+              ))}
               {DEBUG_CLIPS.map((clip) => (
                 <button
                   key={clip.id}
                   className={debugClipId === clip.id ? "active" : ""}
                   onClick={() => {
                     setDebugClipId(clip.id);
+                    setVideoSourceId(null);
                     setDebugMenuOpen(false);
                     clearPreview();
                     setSelectedId(null);
@@ -1131,6 +1452,7 @@ export default function App() {
                     setLensOn(false);
                     referenceSharpness.current = null;
                     sharpnessSmoother.current.reset();
+                    void selectVideoSource(null).catch((e) => setError(String(e)));
                   }}
                 >
                   <strong>{clip.label}</strong>

@@ -19,12 +19,23 @@ export function drawSource(
   source: CanvasImageSource,
   width: number,
   height: number,
+  mirrorHorizontal = false,
+  mirrorVertical = false,
 ) {
   if (target.width !== width) target.width = width;
   if (target.height !== height) target.height = height;
   const ctx = target.getContext("2d");
   if (!ctx) return;
+  ctx.setTransform(
+    mirrorHorizontal ? -1 : 1,
+    0,
+    0,
+    mirrorVertical ? -1 : 1,
+    mirrorHorizontal ? width : 0,
+    mirrorVertical ? height : 0,
+  );
   ctx.drawImage(source, 0, 0, width, height);
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
 }
 
 export function packRawFrame(source: CanvasImageSource, width: number, height: number): Uint8Array {

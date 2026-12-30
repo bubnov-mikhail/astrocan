@@ -327,6 +327,9 @@ def main() -> None:
     saturn = OUT / "saturn-drift.mp4"
     if not saturn.exists() or saturn.stat().st_size < 1000:
         raise SystemExit("Saturn debug clip is missing: public/debug-media/saturn-drift.mp4")
+    moon_region = OUT / "moon-region.mp4"
+    if not moon_region.exists() or moon_region.stat().st_size < 1000:
+        raise SystemExit("Moon region debug clip is missing: public/debug-media/moon-region.mp4")
     old_mars = OUT / "mars-stars.mp4"
     if old_mars.exists():
         old_mars.unlink()
