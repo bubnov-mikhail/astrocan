@@ -84,7 +84,7 @@ impl ShellSession {
             prompt_re: Regex::new(r"gphoto2:\s*\{.*\}\s*/>\s*$").unwrap(),
         };
         session.read_until_prompt(Duration::from_secs(8))?;
-        let lcd = format!("lcd {}", session.workdir.display());
+        let lcd = format!("lcd \"{}\"", session.workdir.display());
         let _ = session.command(&lcd, Duration::from_secs(3));
         clear_preview_files(&session.workdir);
         Ok(session)
@@ -241,6 +241,13 @@ pub fn clear_preview_files(dir: &Path) {
 }
 
 pub fn usb_link_info(model: &str) -> (Option<String>, Option<String>) {
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = model;
+        return (None, None);
+    }
+    #[cfg(target_os = "macos")]
+    {
     let output = std::process::Command::new("system_profiler")
         .args(["SPUSBDataType"])
         .output();
@@ -271,6 +278,7 @@ pub fn usb_link_info(model: &str) -> (Option<String>, Option<String>) {
         }
     }
     (speed, manufacturer)
+    }
 }
 
 fn is_overwrite_prompt(text: &str) -> bool {

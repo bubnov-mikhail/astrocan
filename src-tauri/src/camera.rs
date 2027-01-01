@@ -93,7 +93,7 @@ impl Default for CameraStatus {
             recording: false,
             busy: false,
             bursting: false,
-            ptp_guard: true,
+            ptp_guard: cfg!(target_os = "macos"),
             ptp_interfering: false,
             message: "Камера не подключена".into(),
             save_dir: String::new(),
@@ -191,7 +191,7 @@ impl CameraHub {
     pub fn status(&self) -> CameraStatus {
         let mut inner = self.inner.lock();
         inner.status.ptp_interfering = self.ptp.interfering();
-        inner.status.ptp_guard = true;
+        inner.status.ptp_guard = cfg!(target_os = "macos");
         inner.status.save_dir = dated_dir(&inner.settings.save_root)
             .to_string_lossy()
             .to_string();
@@ -398,7 +398,7 @@ impl CameraHub {
                     inner.status.message = if inner.status.gphoto_available {
                         "Камера не подключена".into()
                     } else {
-                        "gphoto2 не найден. Установите: brew install gphoto2".into()
+                        format!("gphoto2 не найден. {}", crate::tools::install_hint("gphoto2"))
                     };
                 }
             }

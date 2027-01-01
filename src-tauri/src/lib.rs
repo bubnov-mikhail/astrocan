@@ -177,11 +177,7 @@ fn open_external_url(url: String) -> Result<(), String> {
     if !ALLOWED.iter().any(|prefix| url.starts_with(prefix)) {
         return Err("Ссылка не из разрешённого каталога".into());
     }
-    std::process::Command::new("open")
-        .arg(&url)
-        .status()
-        .map_err(|e| format!("Не удалось открыть страницу: {e}"))?;
-    Ok(())
+    crate::tools::open_url(&url)
 }
 
 #[tauri::command]
@@ -239,7 +235,7 @@ fn apply_theme(app: &AppHandle, theme: &str) {
 }
 
 fn open_boosty() {
-    let _ = std::process::Command::new("open").arg(BOOSTY_URL).spawn();
+    let _ = crate::tools::open_url(BOOSTY_URL);
 }
 
 fn build_app_menu(app: &AppHandle, theme: &str) -> tauri::Result<(Menu<tauri::Wry>, ThemeChecks)> {
@@ -277,6 +273,33 @@ fn build_app_menu(app: &AppHandle, theme: &str) -> tauri::Result<(Menu<tauri::Wr
         None::<&str>,
     )?;
 
+    let about = PredefinedMenuItem::about(app, None, Some(about_metadata))?;
+    let quit = PredefinedMenuItem::quit(app, None)?;
+    let app_sep_about = PredefinedMenuItem::separator(app)?;
+    #[cfg(target_os = "macos")]
+    let services = PredefinedMenuItem::services(app, None)?;
+    #[cfg(target_os = "macos")]
+    let app_sep_services = PredefinedMenuItem::separator(app)?;
+    #[cfg(target_os = "macos")]
+    let hide = PredefinedMenuItem::hide(app, None)?;
+    #[cfg(target_os = "macos")]
+    let hide_others = PredefinedMenuItem::hide_others(app, None)?;
+    #[cfg(target_os = "macos")]
+    let app_sep_hide = PredefinedMenuItem::separator(app)?;
+    #[cfg(target_os = "macos")]
+    let app_items: [&dyn tauri::menu::IsMenuItem<tauri::Wry>; 8] = [
+        &about,
+        &app_sep_about,
+        &services,
+        &app_sep_services,
+        &hide,
+        &hide_others,
+        &app_sep_hide,
+        &quit,
+    ];
+    #[cfg(not(target_os = "macos"))]
+    let app_items: [&dyn tauri::menu::IsMenuItem<tauri::Wry>; 3] = [&about, &app_sep_about, &quit];
+
     let window_menu = Submenu::with_id_and_items(
         app,
         WINDOW_SUBMENU_ID,
@@ -293,21 +316,7 @@ fn build_app_menu(app: &AppHandle, theme: &str) -> tauri::Result<(Menu<tauri::Wr
     let menu = Menu::with_items(
         app,
         &[
-            &Submenu::with_items(
-                app,
-                pkg_info.name.clone(),
-                true,
-                &[
-                    &PredefinedMenuItem::about(app, None, Some(about_metadata))?,
-                    &PredefinedMenuItem::separator(app)?,
-                    &PredefinedMenuItem::services(app, None)?,
-                    &PredefinedMenuItem::separator(app)?,
-                    &PredefinedMenuItem::hide(app, None)?,
-                    &PredefinedMenuItem::hide_others(app, None)?,
-                    &PredefinedMenuItem::separator(app)?,
-                    &PredefinedMenuItem::quit(app, None)?,
-                ],
-            )?,
+            &Submenu::with_items(app, pkg_info.name.clone(), true, &app_items)?,
             &Submenu::with_items(
                 app,
                 "File",
@@ -383,6 +392,9 @@ pub fn run() {
             current_location
         ])
         .setup(move |app| {
+            if let Ok(dir) = app.path().resource_dir() {
+                lunar::set_resource_dir(dir);
+            }
             hub_setup.start_background(app.handle().clone());
 
             let (app_menu, theme_checks) =

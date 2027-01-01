@@ -1309,9 +1309,11 @@ export default function App() {
             : "зеркало опущено",
       status.videoSource
         ? null
-        : status.ptpInterfering
-          ? "ptpcamerad перехватывает USB"
-          : "ptpcamerad под контролем",
+        : status.ptpGuard
+          ? status.ptpInterfering
+            ? "ptpcamerad перехватывает USB"
+            : "ptpcamerad под контролем"
+          : null,
     ].filter(Boolean);
     return parts.join("  ·  ");
   }, [status, debugClip]);

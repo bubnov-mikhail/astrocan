@@ -2,7 +2,21 @@ use serde_json::Value;
 use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Child, ChildStdin, ChildStdout, Command, Stdio};
-use std::sync::Mutex;
+use std::sync::{Mutex, OnceLock};
+
+static RESOURCE_DIR: OnceLock<PathBuf> = OnceLock::new();
+
+pub fn set_resource_dir(path: PathBuf) {
+    let _ = RESOURCE_DIR.set(path);
+}
+
+fn solver_binary_name() -> &'static str {
+    if cfg!(windows) {
+        "lunar_solver.exe"
+    } else {
+        "lunar_solver"
+    }
+}
 
 pub struct LunarHost {
     inner: Mutex<Option<SolverProcess>>,
@@ -87,7 +101,7 @@ fn spawn_solver() -> Result<SolverProcess, String> {
 }
 
 fn bundled_command(resources: &Path) -> Result<Command, String> {
-    let binary = resources.join("lunar-runtime").join("lunar_solver");
+    let binary = resources.join("lunar-runtime").join(solver_binary_name());
     let data = resources.join("data");
     if !binary.is_file() {
         return Err("В приложении нет решателя Луны.".into());
@@ -133,17 +147,37 @@ fn solver_workdir() -> PathBuf {
     dir
 }
 
+fn resource_has_solver(dir: &Path) -> bool {
+    dir.join("lunar-runtime")
+        .join(solver_binary_name())
+        .is_file()
+        && dir.join("data").join("de421.bsp").is_file()
+}
+
 fn bundle_resources() -> Option<PathBuf> {
+    if let Some(dir) = RESOURCE_DIR.get() {
+        if resource_has_solver(dir) {
+            return Some(dir.clone());
+        }
+    }
     let exe = std::env::current_exe().ok()?;
-    let macos = exe.parent()?;
-    if macos.file_name()?.to_str()? != "MacOS" {
-        return None;
+    let dir = exe.parent()?;
+    let mut candidates = vec![
+        dir.to_path_buf(),
+        dir.join("resources"),
+        dir.join("Resources"),
+    ];
+    if let Some(parent) = dir.parent() {
+        candidates.push(parent.join("Resources"));
+        candidates.push(parent.join("lib").join("Astrocan"));
+        candidates.push(parent.join("lib").join("astrocan"));
     }
-    let contents = macos.parent()?;
-    if contents.file_name()?.to_str()? != "Contents" {
-        return None;
+    if dir.file_name()?.to_str()? == "MacOS" {
+        if let Some(contents) = dir.parent() {
+            candidates.insert(0, contents.join("Resources"));
+        }
     }
-    Some(contents.join("Resources"))
+    candidates.into_iter().find(|candidate| resource_has_solver(candidate))
 }
 
 fn find_python(root: &Path) -> Option<PathBuf> {
@@ -153,7 +187,11 @@ fn find_python(root: &Path) -> Option<PathBuf> {
             return Some(path);
         }
     }
-    let venv = root.join(".venv/bin/python");
+    let venv = if cfg!(windows) {
+        root.join(".venv/Scripts/python.exe")
+    } else {
+        root.join(".venv/bin/python")
+    };
     if venv.exists() {
         return Some(venv);
     }

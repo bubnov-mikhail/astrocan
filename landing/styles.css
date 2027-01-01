@@ -344,13 +344,48 @@ footer {
   margin: 0 0 6px;
 }
 
-.install ol {
+.install-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+
+.install-tab {
+  appearance: none;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.install-tab[aria-selected="true"] {
+  background: rgba(60, 224, 255, 0.16);
+  border-color: rgba(60, 224, 255, 0.55);
+  color: var(--cyan);
+}
+
+.install-panel p {
+  margin: 0 0 12px;
+  color: var(--muted);
+}
+
+.install ol,
+.install-deps {
   margin: 0 0 16px;
   padding-left: 20px;
 }
 
-.install li + li {
+.install li + li,
+.install-deps li + li {
   margin-top: 10px;
+}
+
+.install-deps {
+  color: var(--muted);
 }
 
 code {

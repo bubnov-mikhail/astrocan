@@ -3,10 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Astrocan — астросъёмка на macOS</title>
+    <title>Astrocan — астросъёмка на macOS, Windows и Linux</title>
     <meta
       name="description"
-      content="Astrocan — нативное приложение для астросъёмки: Live View, гид резкости, серии кадров, запись потока, трекинг планет и области, дополненная реальность для Луны и звёздного неба, камеры SVBONY и встроенная камера Mac."
+      content="Astrocan — приложение для астросъёмки на macOS, Windows и Linux: Live View, гид резкости, серии кадров, запись потока, трекинг планет и области, дополненная реальность для Луны и звёздного неба."
     />
     <link rel="icon" href="assets/icon.png" />
     <link rel="stylesheet" href="styles.css" />
@@ -33,21 +33,21 @@
     <main id="top">
       <section class="hero">
         <div class="hero-copy">
-          <p class="eyebrow">macOS 12+</p>
+          <p class="eyebrow">macOS, Windows и Linux</p>
           <h1>Подключите камеру к телескопу — и снимайте планеты без суеты</h1>
           <p class="lead">
-            Astrocan управляет фотокамерой по USB, а также показывает поток SVBONY и встроенной камеры Mac.
+            Astrocan управляет фотокамерой по USB, а также показывает поток SVBONY и встроенной камеры.
             Живой кадр, гид резкости и запись остаются на месте. Планета или выбранный участок Луны
             могут плыть по полю — трекинг удержит цель в центре.
           </p>
           <div class="hero-actions">
-            <a class="btn" href="https://github.com/bubnov-mikhail/astrocan/releases/latest">Скачать для macOS</a>
+            <a class="btn" href="https://github.com/bubnov-mikhail/astrocan/releases/latest">Скачать</a>
             <a class="btn ghost" href="https://github.com/bubnov-mikhail/astrocan/releases">Все версии</a>
           </div>
           <ul class="pills">
             <li>Live View</li>
             <li>Гид резкости</li>
-            <li>SVBONY и Mac</li>
+            <li>SVBONY и встроенная камера</li>
             <li>Трекинг области</li>
             <li>Дополненная реальность</li>
           </ul>
@@ -102,7 +102,7 @@
         </article>
         <article>
           <span class="dot cyan"></span>
-          <h3>SVBONY и камера Mac</h3>
+          <h3>SVBONY и встроенная камера</h3>
           <p>Кнопка «Источник» находит подключённые камеры. Если камера не задаёт ISO и выдержку по отдельности, вместо них показывается одна «Экспозиция».</p>
         </article>
         <article>
@@ -154,8 +154,8 @@
 
         <div class="gallery">
           <figure class="wide">
-            <img src="assets/screenshots/moon-ar.jpg" alt="Дополненная реальность на полном диске Луны с карточкой кратера J Herschel" />
-            <figcaption>Дополненная реальность на Луне: моря, кратеры и карточка кратера J Herschel.</figcaption>
+            <img src="assets/screenshots/moon-ar.jpg" alt="Дополненная реальность на полном диске Луны с карточкой кратера Schickard" />
+            <figcaption>Дополненная реальность на Луне: моря, кратеры и карточка кратера Schickard.</figcaption>
           </figure>
           <figure class="wide">
             <img src="assets/screenshots/sky-ar.jpg" alt="Дополненная реальность на звёздном небе с карточкой туманности M27" />
@@ -206,7 +206,7 @@
           <h2>Какие камеры поддерживаются</h2>
           <p>
             Astrocan работает с фотокамерой через gphoto2, а также с камерами SVBONY SV105 и SV205
-            и со встроенной камерой Mac. Их выбирают кнопкой «Источник». Если камера не задаёт ISO
+            и со встроенной камерой компьютера. Их выбирают кнопкой «Источник». Если камера не задаёт ISO
             и выдержку по отдельности, в параметрах остаётся одна «Экспозиция».
             В списках ниже — 465 моделей из
             <a href="http://www.gphoto.org/proj/libgphoto2/support.php">документации gphoto2</a>,
@@ -874,18 +874,72 @@
           <p class="eyebrow">Установка</p>
           <h2>Три шага до первого кадра</h2>
         </div>
-        <ol>
-          <li>
-            Поставьте обязательные программы через Homebrew:
-            <code>brew install gphoto2 ffmpeg libraw</code>
-          </li>
-          <li>
-            Скачайте <a href="https://github.com/bubnov-mikhail/astrocan/releases/latest">Astrocan</a> и перетащите приложение в «Программы».
-          </li>
-          <li>Подключите камеру по USB и откройте Astrocan. Если macOS спросит, выберите «Открыть». Для SVBONY или встроенной камеры нажмите «Источник». Без камеры там же можно выбрать ролик.</li>
-        </ol>
+        <div class="install-tabs" role="tablist" aria-label="Платформа">
+          <button class="install-tab" type="button" role="tab" id="tab-macos" aria-controls="panel-macos" aria-selected="true">macOS</button>
+          <button class="install-tab" type="button" role="tab" id="tab-windows" aria-controls="panel-windows" aria-selected="false" tabindex="-1">Windows</button>
+          <button class="install-tab" type="button" role="tab" id="tab-linux" aria-controls="panel-linux" aria-selected="false" tabindex="-1">Linux</button>
+        </div>
+        <div class="install-panel" role="tabpanel" id="panel-macos" aria-labelledby="tab-macos">
+          <p>Нужны macOS 12 или новее и <a href="https://brew.sh">Homebrew</a>.</p>
+          <ol>
+            <li>
+              Поставьте обязательные программы:
+              <code>brew install gphoto2 ffmpeg libraw</code>
+            </li>
+            <li>
+              Скачайте DMG со страницы <a href="https://github.com/bubnov-mikhail/astrocan/releases/latest">релизов</a> и перетащите Astrocan в «Программы».
+            </li>
+            <li>Подключите камеру по USB и откройте Astrocan. Если macOS спросит, выберите «Открыть». Для SVBONY или встроенной камеры нажмите «Источник». Без камеры там же можно выбрать ролик.</li>
+          </ol>
+          <ul class="install-deps">
+            <li><strong>gphoto2</strong> — управление фотокамерой по USB.</li>
+            <li><strong>ffmpeg</strong> — запись Live View и поток SVBONY или встроенной камеры.</li>
+            <li><strong>LibRaw</strong> (<code>dcraw_emu</code>) — сохранение FITS и TIFF 16 бит.</li>
+          </ul>
+        </div>
+        <div class="install-panel" role="tabpanel" id="panel-windows" aria-labelledby="tab-windows" hidden>
+          <p>Нужна 64-битная Windows 10 или новее. Дополнительные программы ставятся через <a href="https://www.msys2.org/">MSYS2</a>.</p>
+          <ol>
+            <li>
+              Установите MSYS2, откройте терминал <strong>UCRT64</strong> и выполните:
+              <code>pacman -S mingw-w64-ucrt-x86_64-gphoto2 mingw-w64-ucrt-x86_64-ffmpeg mingw-w64-ucrt-x86_64-libraw</code>
+            </li>
+            <li>
+              Добавьте <code>C:\msys64\ucrt64\bin</code> в PATH, чтобы Astrocan нашёл эти программы, и перезапустите сеанс.
+            </li>
+            <li>
+              Скачайте установщик со страницы <a href="https://github.com/bubnov-mikhail/astrocan/releases/latest">релизов</a>, установите Astrocan и откройте его. Для SVBONY или встроенной камеры нажмите «Источник».
+            </li>
+          </ol>
+          <ul class="install-deps">
+            <li><strong>gphoto2</strong> — управление фотокамерой. Отдельного установщика у gphoto2 для Windows нет, поэтому его ставят из MSYS2.</li>
+            <li><strong>ffmpeg</strong> — запись Live View и поток SVBONY или встроенной камеры.</li>
+            <li><strong>LibRaw</strong> — в пакете есть <code>dcraw_emu.exe</code> для FITS и TIFF 16 бит.</li>
+          </ul>
+        </div>
+        <div class="install-panel" role="tabpanel" id="panel-linux" aria-labelledby="tab-linux" hidden>
+          <p>Сборка рассчитана на Ubuntu 22.04 и новее, Debian 12 и другие системы с WebKitGTK 4.1.</p>
+          <ol>
+            <li>
+              Поставьте обязательные программы. В Ubuntu и Debian:
+              <code>sudo apt update &amp;&amp; sudo apt install gphoto2 ffmpeg libraw-bin libwebkit2gtk-4.1-0</code>
+            </li>
+            <li>
+              Скачайте AppImage или DEB со страницы <a href="https://github.com/bubnov-mikhail/astrocan/releases/latest">релизов</a>.
+              AppImage сделайте исполняемым: <code>chmod +x Astrocan_*.AppImage</code> и запустите файл.
+              DEB установите командой <code>sudo apt install ./Astrocan_*_amd64.deb</code>.
+            </li>
+            <li>Подключите камеру по USB и откройте Astrocan. Если файловый менеджер уже открыл камеру, извлеките её. Для SVBONY или встроенной камеры нажмите «Источник».</li>
+          </ol>
+          <ul class="install-deps">
+            <li><strong>gphoto2</strong> — управление фотокамерой по USB.</li>
+            <li><strong>ffmpeg</strong> — запись Live View и поток SVBONY или встроенной камеры.</li>
+            <li><strong>libraw-bin</strong> — программа <code>dcraw_emu</code> для FITS и TIFF 16 бит.</li>
+            <li><strong>libwebkit2gtk-4.1-0</strong> — системный движок окна. AppImage его не кладёт внутрь себя.</li>
+          </ul>
+        </div>
         <p class="note">
-          gphoto2 нужен для фотокамер, ffmpeg — для записи Live View и потока SVBONY или встроенной камеры, LibRaw — для FITS и TIFF 16 бит.
+          Без этих программ Astrocan откроется, но не сможет управлять фотокамерой, писать Live View или сохранять FITS и TIFF.
           Исходный код и описание для разработки лежат в
           <a href="https://github.com/bubnov-mikhail/astrocan">репозитории</a>.
         </p>
@@ -910,5 +964,6 @@
         <a href="https://github.com/bubnov-mikhail/astrocan/blob/main/LICENSE">Текст лицензии</a>
       </p>
     </footer>
+    <script src="install.js"></script>
   </body>
 </html>

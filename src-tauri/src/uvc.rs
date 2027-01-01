@@ -3,6 +3,10 @@ use parking_lot::Mutex;
 use serde::Serialize;
 use std::io::Read;
 use std::process::{Child, Command, Stdio};
+#[cfg(target_os = "linux")]
+use std::fs;
+#[cfg(target_os = "linux")]
+use std::path::Path;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
 use std::thread::{self, JoinHandle};
@@ -68,6 +72,22 @@ pub fn camera_available(id: &str) -> bool {
 }
 
 fn list_video_sources_uncached() -> Vec<VideoSource> {
+    #[cfg(target_os = "macos")]
+    {
+        list_macos_sources()
+    }
+    #[cfg(target_os = "linux")]
+    {
+        list_linux_sources()
+    }
+    #[cfg(windows)]
+    {
+        list_windows_sources()
+    }
+}
+
+#[cfg(target_os = "macos")]
+fn list_macos_sources() -> Vec<VideoSource> {
     let Ok(ffmpeg) = ffmpeg_bin() else {
         return Vec::new();
     };
@@ -127,6 +147,115 @@ fn list_video_sources_uncached() -> Vec<VideoSource> {
         });
     }
     sources
+}
+
+#[cfg(target_os = "linux")]
+fn list_linux_sources() -> Vec<VideoSource> {
+    let mut sources = Vec::new();
+    let Ok(entries) = fs::read_dir("/sys/class/video4linux") else {
+        return sources;
+    };
+    for entry in entries.flatten() {
+        let node = entry.file_name().to_string_lossy().to_string();
+        if !node.starts_with("video") {
+            continue;
+        }
+        if let Ok(index) = fs::read_to_string(entry.path().join("index")) {
+            if index.trim() != "0" {
+                continue;
+            }
+        }
+        let label = fs::read_to_string(entry.path().join("name"))
+            .unwrap_or_else(|_| node.clone())
+            .trim()
+            .to_string();
+        if !looks_like_camera(&label) {
+            continue;
+        }
+        let device = format!("/dev/{node}");
+        if !Path::new(&device).exists() {
+            continue;
+        }
+        sources.push(VideoSource {
+            id: device,
+            name: label.clone(),
+            kind: camera_kind(&label),
+        });
+    }
+    sources.sort_by(|a, b| a.id.cmp(&b.id));
+    sources
+}
+
+#[cfg(windows)]
+fn list_windows_sources() -> Vec<VideoSource> {
+    let Ok(ffmpeg) = ffmpeg_bin() else {
+        return Vec::new();
+    };
+    let output = Command::new(ffmpeg)
+        .args(["-hide_banner", "-list_devices", "true", "-f", "dshow", "-i", "dummy"])
+        .output();
+    let Ok(output) = output else {
+        return Vec::new();
+    };
+    let text = String::from_utf8_lossy(&output.stderr);
+    let mut sources = Vec::new();
+    let mut in_video = false;
+    let mut pending_name: Option<String> = None;
+    for line in text.lines() {
+        if line.contains("DirectShow video devices") {
+            in_video = true;
+            continue;
+        }
+        if line.contains("DirectShow audio devices") {
+            break;
+        }
+        if !in_video {
+            continue;
+        }
+        if let Some(name) = quoted_device_name(line) {
+            pending_name = Some(name);
+            continue;
+        }
+        let Some(name) = pending_name.take() else {
+            continue;
+        };
+        if !looks_like_camera(&name) {
+            continue;
+        }
+        let id = line
+            .split("Alternative name")
+            .nth(1)
+            .and_then(|part| quoted_device_name(part))
+            .unwrap_or_else(|| name.clone());
+        sources.push(VideoSource {
+            id,
+            name: name.clone(),
+            kind: camera_kind(&name),
+        });
+    }
+    if let Some(name) = pending_name {
+        if looks_like_camera(&name) {
+            sources.push(VideoSource {
+                id: name.clone(),
+                name: name.clone(),
+                kind: camera_kind(&name),
+            });
+        }
+    }
+    sources
+}
+
+#[cfg(windows)]
+fn quoted_device_name(line: &str) -> Option<String> {
+    let start = line.find('"')?;
+    let rest = &line[start + 1..];
+    let end = rest.find('"')?;
+    let name = rest[..end].trim();
+    if name.is_empty() {
+        None
+    } else {
+        Some(name.to_string())
+    }
 }
 
 fn looks_like_camera(name: &str) -> bool {
@@ -232,23 +361,44 @@ where
 
 fn spawn_ffmpeg(ffmpeg: &std::path::Path, device_id: &str, size: &str, fps: &str) -> Result<Child, String> {
     let mut command = Command::new(ffmpeg);
-    command.args([
-        "-hide_banner",
-        "-loglevel",
-        "error",
-        "-f",
-        "avfoundation",
-        "-framerate",
-        fps,
-        "-video_size",
-        size,
-    ]);
-    // AVFoundation indices swap between enumerations. Open the camera by stable UID.
-    if let Some(name) = device_id.strip_prefix("name:") {
-        command.args(["-i", name]);
-    } else {
-        let selector = format!("uid:{device_id}");
-        command.args(["-video_device_id", &selector, "-i", ""]);
+    command.args(["-hide_banner", "-loglevel", "error"]);
+    #[cfg(target_os = "macos")]
+    {
+        command.args(["-f", "avfoundation", "-framerate", fps, "-video_size", size]);
+        // AVFoundation indices swap between enumerations. Open the camera by stable UID.
+        if let Some(name) = device_id.strip_prefix("name:") {
+            command.args(["-i", name]);
+        } else {
+            let selector = format!("uid:{device_id}");
+            command.args(["-video_device_id", &selector, "-i", ""]);
+        }
+    }
+    #[cfg(target_os = "linux")]
+    {
+        command.args([
+            "-f",
+            "v4l2",
+            "-framerate",
+            fps,
+            "-video_size",
+            size,
+            "-i",
+            device_id,
+        ]);
+    }
+    #[cfg(windows)]
+    {
+        let input = format!("video={device_id}");
+        command.args([
+            "-f",
+            "dshow",
+            "-framerate",
+            fps,
+            "-video_size",
+            size,
+            "-i",
+            &input,
+        ]);
     }
     command
         .args(["-an", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"])

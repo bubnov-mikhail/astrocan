@@ -140,7 +140,7 @@ impl Default for Settings {
             save_root: default_save_root().to_string_lossy().to_string(),
             photo_format: "raw".into(),
             video_compressed: true,
-            video_codec: "h264_videotoolbox".into(),
+            video_codec: default_video_codec().into(),
             live_params: CameraParams::default(),
             photo_params: CameraParams {
                 iso: "800".into(),
@@ -195,6 +195,14 @@ impl Default for Settings {
 
 fn default_tracking_target() -> String {
     "planet".into()
+}
+
+fn default_video_codec() -> &'static str {
+    if cfg!(target_os = "macos") {
+        "h264_videotoolbox"
+    } else {
+        "libx264"
+    }
 }
 
 fn default_tracking_margin() -> f32 {
@@ -279,6 +287,9 @@ pub fn load_settings() -> Settings {
     }
     settings.lunar_star_limit = settings.lunar_star_limit.clamp(1, 200);
     settings.boosty_series_until_prompt = settings.boosty_series_until_prompt.min(100);
+    if !cfg!(target_os = "macos") && settings.video_codec.contains("videotoolbox") {
+        settings.video_codec = default_video_codec().into();
+    }
     settings
 }
 

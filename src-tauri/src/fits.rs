@@ -32,7 +32,7 @@ pub fn convert_raw_to_tiff16(raw_path: &Path, tiff_path: &Path) -> Result<(), St
 
 fn decode_raw_to_tiff(raw_path: &Path) -> Result<PathBuf, String> {
     let bin = dcraw_bin().ok_or_else(|| {
-        "Для FITS/TIFF нужен LibRaw. Установите: brew install libraw".to_string()
+        crate::tools::libraw_missing_message()
     })?;
     let status = Command::new(&bin)
         .args(["-T", "-4", "-t", "0"])

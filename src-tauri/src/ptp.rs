@@ -18,6 +18,9 @@ struct PtpGuardInner {
 
 impl PtpGuard {
     pub fn start(&self) {
+        if !cfg!(target_os = "macos") {
+            return;
+        }
         if self.inner.running.swap(true, Ordering::SeqCst) {
             return;
         }
@@ -45,7 +48,8 @@ impl PtpGuard {
     }
 
     pub fn interfering(&self) -> bool {
-        process_running("ptpcamerad") || process_running("PTPCamera")
+        cfg!(target_os = "macos")
+            && (process_running("ptpcamerad") || process_running("PTPCamera"))
     }
 
     pub fn last_action(&self) -> String {
