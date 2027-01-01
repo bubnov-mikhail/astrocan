@@ -1,5 +1,27 @@
 export type Theme = "day" | "night";
 
+export type CollapsedPanels = {
+  tracking: boolean;
+  liveParams: boolean;
+  photoParams: boolean;
+  liveRecord: boolean;
+  photoCapture: boolean;
+  mirror: boolean;
+  lunar: boolean;
+  saveFolder: boolean;
+};
+
+export const defaultCollapsedPanels: CollapsedPanels = {
+  tracking: false,
+  liveParams: false,
+  photoParams: false,
+  liveRecord: false,
+  photoCapture: false,
+  mirror: false,
+  lunar: false,
+  saveFolder: false,
+};
+
 export type CameraParams = {
   iso: string;
   shutter: string;
@@ -29,6 +51,66 @@ export type Settings = {
   trackingEdgeAlert: boolean;
   mirrorHorizontal: boolean;
   mirrorVertical: boolean;
+  lunarEnabled: boolean;
+  lunarFocalMm: number;
+  lunarApertureMm: number;
+  lunarBarlow: number;
+  lunarPixelUm: number;
+  lunarPhotoWidth: number;
+  lunarPhotoHeight: number;
+  lunarCameraCustom: boolean;
+  lunarLatDeg: number;
+  lunarLonDeg: number;
+  lunarUtc: string;
+  lunarUtcAuto: boolean;
+  lunarDrawMaria: boolean;
+  lunarDrawCraters: boolean;
+  lunarDrawMountains: boolean;
+  lunarLabelColor: "black" | "gray" | "white" | "red";
+  lunarLabelType: "moon" | "sky";
+  lunarDrawStars: boolean;
+  lunarStarLimit: number;
+  lunarDrawGalaxies: boolean;
+  lunarDrawPlanets: boolean;
+  lunarDrawComets: boolean;
+  lunarDrawNebulae: boolean;
+  collapsedPanels: CollapsedPanels;
+  boostyPromptHidden: boolean;
+  boostySeriesUntilPrompt: number;
+};
+
+export type LunarLabel = {
+  name: string;
+  type: string;
+  x: number;
+  y: number;
+  lat_deg: number;
+  lon_deg: number;
+  diameter_km: number;
+  illuminated?: boolean;
+  usgs_id?: string;
+  origin?: string;
+};
+
+export type SkyGuide = {
+  name: string;
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+  outside: boolean;
+};
+
+export type LunarSolveResult = {
+  ok: boolean;
+  message?: string;
+  mode?: string;
+  features: LunarLabel[];
+  ra_deg?: number;
+  dec_deg?: number;
+  roll_deg?: number;
+  fov_deg?: number;
+  guide?: SkyGuide | null;
 };
 
 export type TrackingCrop = {

@@ -163,6 +163,10 @@ footer {
   color: var(--muted);
 }
 
+.about p + p {
+  margin-top: 12px;
+}
+
 .hero-actions,
 .pills {
   display: flex;

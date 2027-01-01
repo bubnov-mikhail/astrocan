@@ -59,6 +59,79 @@ pub struct Settings {
     pub mirror_horizontal: bool,
     #[serde(default)]
     pub mirror_vertical: bool,
+    #[serde(default)]
+    pub lunar_enabled: bool,
+    #[serde(default = "default_lunar_focal_mm")]
+    pub lunar_focal_mm: f32,
+    #[serde(default = "default_lunar_aperture_mm")]
+    pub lunar_aperture_mm: f32,
+    #[serde(default = "default_lunar_barlow")]
+    pub lunar_barlow: f32,
+    #[serde(default = "default_lunar_pixel_um")]
+    pub lunar_pixel_um: f32,
+    #[serde(default = "default_lunar_photo_width")]
+    pub lunar_photo_width: u32,
+    #[serde(default = "default_lunar_photo_height")]
+    pub lunar_photo_height: u32,
+    #[serde(default)]
+    pub lunar_camera_custom: bool,
+    #[serde(default)]
+    pub lunar_lat_deg: f32,
+    #[serde(default)]
+    pub lunar_lon_deg: f32,
+    #[serde(default)]
+    pub lunar_utc: String,
+    #[serde(default = "default_true")]
+    pub lunar_utc_auto: bool,
+    #[serde(default)]
+    pub lunar_draw_maria: bool,
+    #[serde(default)]
+    pub lunar_draw_craters: bool,
+    #[serde(default)]
+    pub lunar_draw_mountains: bool,
+    #[serde(default = "default_lunar_label_color")]
+    pub lunar_label_color: String,
+    #[serde(default = "default_lunar_label_type")]
+    pub lunar_label_type: String,
+    #[serde(default)]
+    pub lunar_draw_stars: bool,
+    #[serde(default = "default_lunar_star_limit")]
+    pub lunar_star_limit: u32,
+    #[serde(default)]
+    pub lunar_draw_galaxies: bool,
+    #[serde(default)]
+    pub lunar_draw_planets: bool,
+    #[serde(default)]
+    pub lunar_draw_comets: bool,
+    #[serde(default)]
+    pub lunar_draw_nebulae: bool,
+    #[serde(default)]
+    pub collapsed_panels: CollapsedPanels,
+    #[serde(default)]
+    pub boosty_prompt_hidden: bool,
+    #[serde(default)]
+    pub boosty_series_until_prompt: u32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize, Default)]
+#[serde(rename_all = "camelCase")]
+pub struct CollapsedPanels {
+    #[serde(default)]
+    pub tracking: bool,
+    #[serde(default)]
+    pub live_params: bool,
+    #[serde(default)]
+    pub photo_params: bool,
+    #[serde(default)]
+    pub live_record: bool,
+    #[serde(default)]
+    pub photo_capture: bool,
+    #[serde(default)]
+    pub mirror: bool,
+    #[serde(default)]
+    pub lunar: bool,
+    #[serde(default)]
+    pub save_folder: bool,
 }
 
 impl Default for Settings {
@@ -90,6 +163,32 @@ impl Default for Settings {
             tracking_edge_alert: default_tracking_edge_alert(),
             mirror_horizontal: false,
             mirror_vertical: false,
+            lunar_enabled: false,
+            lunar_focal_mm: default_lunar_focal_mm(),
+            lunar_aperture_mm: default_lunar_aperture_mm(),
+            lunar_barlow: default_lunar_barlow(),
+            lunar_pixel_um: default_lunar_pixel_um(),
+            lunar_photo_width: default_lunar_photo_width(),
+            lunar_photo_height: default_lunar_photo_height(),
+            lunar_camera_custom: false,
+            lunar_lat_deg: 0.0,
+            lunar_lon_deg: 0.0,
+            lunar_utc: String::new(),
+            lunar_utc_auto: true,
+            lunar_draw_maria: false,
+            lunar_draw_craters: false,
+            lunar_draw_mountains: false,
+            lunar_label_color: default_lunar_label_color(),
+            lunar_label_type: default_lunar_label_type(),
+            lunar_draw_stars: false,
+            lunar_star_limit: default_lunar_star_limit(),
+            lunar_draw_galaxies: false,
+            lunar_draw_planets: false,
+            lunar_draw_comets: false,
+            lunar_draw_nebulae: false,
+            collapsed_panels: CollapsedPanels::default(),
+            boosty_prompt_hidden: false,
+            boosty_series_until_prompt: 0,
         }
     }
 }
@@ -104,6 +203,46 @@ fn default_tracking_margin() -> f32 {
 
 fn default_tracking_edge_alert() -> bool {
     true
+}
+
+fn default_true() -> bool {
+    true
+}
+
+fn default_lunar_focal_mm() -> f32 {
+    1000.0
+}
+
+fn default_lunar_aperture_mm() -> f32 {
+    100.0
+}
+
+fn default_lunar_barlow() -> f32 {
+    1.0
+}
+
+fn default_lunar_pixel_um() -> f32 {
+    5.19
+}
+
+fn default_lunar_photo_width() -> u32 {
+    4272
+}
+
+fn default_lunar_photo_height() -> u32 {
+    2848
+}
+
+fn default_lunar_label_color() -> String {
+    "white".into()
+}
+
+fn default_lunar_label_type() -> String {
+    "moon".into()
+}
+
+fn default_lunar_star_limit() -> u32 {
+    20
 }
 
 pub fn pictures_dir() -> PathBuf {
@@ -135,6 +274,11 @@ pub fn load_settings() -> Settings {
         .unwrap_or_default();
     // Tracking is a session switch: every launch starts with it off.
     settings.tracking_enabled = false;
+    if settings.lunar_label_type != "sky" {
+        settings.lunar_label_type = default_lunar_label_type();
+    }
+    settings.lunar_star_limit = settings.lunar_star_limit.clamp(1, 200);
+    settings.boosty_series_until_prompt = settings.boosty_series_until_prompt.min(100);
     settings
 }
 

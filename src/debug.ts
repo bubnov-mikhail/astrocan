@@ -1,10 +1,23 @@
-export type DebugClipId = "moon-focus" | "moon-region" | "jupiter" | "saturn-drift" | "mars";
+export type DebugClipId =
+  | "moon-focus"
+  | "moon-region"
+  | "moon-full"
+  | "moon-close"
+  | "jupiter"
+  | "saturn-drift"
+  | "mars"
+  | "star-live";
 
 export type DebugClip = {
   id: DebugClipId;
   label: string;
   hint: string;
   src: string;
+  lunarCapture?: {
+    utc: string;
+    latDeg: number;
+    lonDeg: number;
+  };
 };
 
 export const DEBUG_CLIPS: DebugClip[] = [
@@ -19,6 +32,23 @@ export const DEBUG_CLIPS: DebugClip[] = [
     label: "Луна - трекинг области",
     hint: "Собственная съёмка Луны: участок поверхности смещается по кадру",
     src: "/debug-media/moon-region.mp4",
+  },
+  {
+    id: "moon-full",
+    label: "Луна · общий план",
+    hint: "Полный диск почти неподвижен, без облаков на переднем плане",
+    src: "/debug-media/moon-full.mp4",
+  },
+  {
+    id: "moon-close",
+    label: "Луна · крупный план",
+    hint: "Кратеры и лимб крупным планом, кадр почти неподвижен",
+    src: "/debug-media/moon-close.mp4",
+    lunarCapture: {
+      utc: "2012-07-26T20:00:15Z",
+      latDeg: 47.6409,
+      lonDeg: 6.8652,
+    },
   },
   {
     id: "jupiter",
@@ -37,6 +67,12 @@ export const DEBUG_CLIPS: DebugClip[] = [
     label: "Марс",
     hint: "Реальная съёмка Марса: диск проходит кадр слева направо",
     src: "/debug-media/mars.mp4",
+  },
+  {
+    id: "star-live",
+    label: "Звездное небо",
+    hint: "Live View телескопа: шумное поле со звёздами, без длинной экспозиции",
+    src: "/debug-media/star-live.mp4",
   },
 ];
 

@@ -1,12 +1,15 @@
-import { useEffect, useMemo, useRef, useState, type MouseEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type MouseEvent, type ReactNode } from "react";
 import {
   applyParams,
   captureStill,
+  currentLocation,
   getChoices,
   getCodecs,
   getSettings,
   getStatus,
   latestLiveFrame,
+  lunarSolve,
+  openExternalUrl,
   listVideoSources,
   onLiveFrame,
   onStatus,
@@ -23,6 +26,7 @@ import {
   stopLiveCapture,
 } from "./backend";
 import { DEBUG_CLIPS, debugClipById, type DebugClipId } from "./debug";
+import { defaultCollapsedPanels, type CollapsedPanels } from "./types";
 import {
   EdgeSiren,
   emptyEdgeAlert,
@@ -33,7 +37,30 @@ import {
   type EdgeMemory,
 } from "./edgeAlert";
 import { RegionOverlay } from "./RegionOverlay";
+import {
+  cameraOptics,
+  lookupLunarWikipedia,
+  lunarFeatureTypeLabel,
+  lunarLabelAt,
+  opticsDiffer,
+  paintLunarLabels,
+  usgsFeatureUrl,
+  utcNowIso,
+  type LunarWikiPage,
+} from "./lunar";
+import { BOOSTY_SERIES_COOLDOWN, BOOSTY_URL, nextBoostyPrompt } from "./boosty";
 import { Select } from "./Select";
+import {
+  formatSkyDec,
+  formatSkyPointing,
+  formatSkyRa,
+  isSkyCardLabel,
+  lookupSkyWikipedia,
+  matchSkyPlanets,
+  paintSkyGuide,
+  type SkyPlanetId,
+} from "./sky";
+import type { SkyGuide } from "./types";
 
 function optionsFrom(values: string[]) {
   return values.map((value) => ({ value, label: value }));
@@ -96,6 +123,7 @@ import type {
   CameraParams,
   CameraStatus,
   CodecOption,
+  LunarLabel,
   Settings,
   Theme,
   VideoSource,
@@ -151,22 +179,57 @@ function clamp(value: number, min: number, max: number) {
   return Math.min(max, Math.max(min, value));
 }
 
+function Panel({
+  title,
+  collapsed,
+  onToggle,
+  aside,
+  children,
+}: {
+  title: string;
+  collapsed: boolean;
+  onToggle: () => void;
+  aside?: ReactNode;
+  children: ReactNode;
+}) {
+  return (
+    <section className={`panel${collapsed ? " collapsed" : ""}`}>
+      <div className="panel-head">
+        <button
+          type="button"
+          className="panel-toggle"
+          aria-expanded={!collapsed}
+          onClick={onToggle}
+        >
+          <span className="panel-chevron" aria-hidden="true" />
+          <h2>{title}</h2>
+        </button>
+        {collapsed ? aside : null}
+      </div>
+      {collapsed ? null : children}
+    </section>
+  );
+}
+
 function ParamEditor({
   title,
   params,
   choices,
   disabled,
+  collapsed,
+  onToggle,
   onChange,
 }: {
   title: string;
   params: CameraParams;
   choices: CameraChoices;
   disabled: boolean;
+  collapsed: boolean;
+  onToggle: () => void;
   onChange: (next: CameraParams) => void;
 }) {
   return (
-    <section className="panel">
-      <h2>{title}</h2>
+    <Panel title={title} collapsed={collapsed} onToggle={onToggle}>
       <div className="grid-2">
         {choices.controlMode === "exposure" ? (
           <label className="field">
@@ -222,7 +285,7 @@ function ParamEditor({
           />
         </label>
       </div>
-    </section>
+    </Panel>
   );
 }
 
@@ -238,6 +301,8 @@ export default function App() {
   const [frameReady, setFrameReady] = useState(0);
   const [error, setError] = useState("");
   const [bursting, setBursting] = useState(false);
+  const [boostyPromptOpen, setBoostyPromptOpen] = useState(false);
+  const [boostyHideChecked, setBoostyHideChecked] = useState(false);
   const [debugClipId, setDebugClipId] = useState<DebugClipId | null>(null);
   const [videoSources, setVideoSources] = useState<VideoSource[]>([]);
   const [videoSourceId, setVideoSourceId] = useState<string | null>(null);
@@ -275,6 +340,22 @@ export default function App() {
   const overlaySmoothRef = useRef(new Map<number, Detection>());
   const settingsRef = useRef<Settings | null>(null);
   const paramWriteRef = useRef(Promise.resolve());
+  const lunarLabelsRef = useRef<LunarLabel[]>([]);
+  const skyGuideRef = useRef<SkyGuide | null>(null);
+  const lunarBusyRef = useRef(false);
+  const [lunarHint, setLunarHint] = useState("");
+  const [skyPointing, setSkyPointing] = useState("");
+  const [planetQuery, setPlanetQuery] = useState("");
+  const [planetChoice, setPlanetChoice] = useState<SkyPlanetId | null>(null);
+  const planetChoiceRef = useRef<SkyPlanetId | null>(null);
+  planetChoiceRef.current = planetChoice;
+  const [lunarCard, setLunarCard] = useState<{ label: LunarLabel; photo: string } | null>(null);
+  const [lunarWiki, setLunarWiki] = useState<LunarWikiPage | null>(null);
+  const [lunarWikiStatus, setLunarWikiStatus] = useState<"idle" | "loading" | "ready" | "missing" | "error">(
+    "idle",
+  );
+  const [lunarCursor, setLunarCursor] = useState(false);
+  const [utcNow, setUtcNow] = useState(utcNowIso);
 
   const theme: Theme = settings?.theme ?? "night";
   const busy = status.busy;
@@ -296,6 +377,14 @@ export default function App() {
   trackingLockedRef.current = trackingLocked;
 
   const paintLens = () => {
+    const labeled = viewCanvasRef.current;
+    const lunar = settingsRef.current;
+    if (labeled && lunar?.lunarEnabled && (lunar.lunarLabelType === "moon" || lunar.lunarLabelType === "sky")) {
+      paintLunarLabels(labeled, lunarLabelsRef.current, lunar.lunarLabelColor);
+      if (lunar.lunarLabelType === "sky") {
+        paintSkyGuide(labeled, skyGuideRef.current, lunar.lunarLabelColor);
+      }
+    }
     if (!lensOnRef.current) return;
     const view = viewCanvasRef.current;
     if (!sourceReady(view)) return;
@@ -387,7 +476,13 @@ export default function App() {
           getCodecs(),
         ]);
         if (!alive) return;
-        const s = { ...loaded, trackingEnabled: false };
+        const s = {
+          ...loaded,
+          trackingEnabled: false,
+          collapsedPanels: { ...defaultCollapsedPanels, ...loaded.collapsedPanels },
+          boostyPromptHidden: Boolean(loaded.boostyPromptHidden),
+          boostySeriesUntilPrompt: Math.max(0, Number(loaded.boostySeriesUntilPrompt) || 0),
+        };
         settingsRef.current = s;
         setSettings(s);
         setStatus(st);
@@ -514,6 +609,194 @@ export default function App() {
   }, []);
 
   const edgeAlertOn = settings?.trackingEdgeAlert !== false;
+  const lunarOptics = cameraOptics(status.cameraName, status.videoSource ?? "");
+  const lunarDefaults = lunarOptics ?? {
+    pixelUm: 5.19,
+    photoWidth: 4272,
+    photoHeight: 2848,
+  };
+  const lunarCameraDirty = Boolean(settings && opticsDiffer(settings, lunarDefaults));
+
+  useEffect(() => {
+    if (!settings?.lunarUtcAuto) return;
+    const tick = () => setUtcNow(utcNowIso());
+    tick();
+    const timer = window.setInterval(tick, 1000);
+    return () => window.clearInterval(timer);
+  }, [settings?.lunarUtcAuto]);
+
+  useEffect(() => {
+    if (!settings || settings.lunarCameraCustom || !lunarOptics) return;
+    if (!opticsDiffer(settings, lunarOptics)) return;
+    void persist({
+      ...settings,
+      lunarPixelUm: lunarOptics.pixelUm,
+      lunarPhotoWidth: lunarOptics.photoWidth,
+      lunarPhotoHeight: lunarOptics.photoHeight,
+      lunarCameraCustom: false,
+    });
+  }, [status.cameraName, status.videoSource, settings?.lunarCameraCustom]);
+
+  useEffect(() => {
+    if (!lunarCard) {
+      setLunarWiki(null);
+      setLunarWikiStatus("idle");
+      return;
+    }
+    let alive = true;
+    setLunarWikiStatus("loading");
+    const lookup = isSkyCardLabel(lunarCard.label)
+      ? lookupSkyWikipedia(lunarCard.label)
+      : lookupLunarWikipedia(lunarCard.label.name);
+    void lookup
+      .then((page) => {
+        if (!alive) return;
+        setLunarWiki(page);
+        setLunarWikiStatus(page ? "ready" : "missing");
+      })
+      .catch(() => {
+        if (!alive) return;
+        setLunarWiki(null);
+        setLunarWikiStatus("error");
+      });
+    return () => {
+      alive = false;
+    };
+  }, [lunarCard]);
+
+  useEffect(() => {
+    if (!lunarCard) return;
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setLunarCard(null);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [lunarCard]);
+
+  useEffect(() => {
+    if (!settings?.lunarEnabled || (settings.lunarLabelType !== "moon" && settings.lunarLabelType !== "sky")) {
+      lunarLabelsRef.current = [];
+      skyGuideRef.current = null;
+      setLunarHint("");
+      setSkyPointing("");
+      setLunarCard(null);
+      return;
+    }
+    let alive = true;
+    const solve = async () => {
+      if (!alive || lunarBusyRef.current) return;
+      const view = viewCanvasRef.current;
+      const full = fullCanvasRef.current;
+      const current = settingsRef.current;
+      if (!view || !full || !view.width || !view.height || !full.width || !current?.lunarEnabled) return;
+      const sky = current.lunarLabelType === "sky";
+      lunarBusyRef.current = true;
+      try {
+        const source = document.createElement("canvas");
+        source.width = view.width;
+        source.height = view.height;
+        const sourceCtx = source.getContext("2d");
+        if (!sourceCtx) return;
+        const crop = trackingLockedRef.current ? trackCropRef.current : null;
+        if (crop) drawCrop(source, full, crop);
+        else drawSource(source, full, full.width, full.height);
+        const maxSide = 720;
+        const scale = Math.min(1, maxSide / Math.max(source.width, source.height));
+        const sample = document.createElement("canvas");
+        sample.width = Math.max(1, Math.round(source.width * scale));
+        sample.height = Math.max(1, Math.round(source.height * scale));
+        const ctx = sample.getContext("2d");
+        if (!ctx) return;
+        ctx.drawImage(source, 0, 0, sample.width, sample.height);
+        const blob = await new Promise<Blob | null>((resolve) =>
+          sample.toBlob(resolve, "image/jpeg", 0.84),
+        );
+        if (!blob || !alive) return;
+        const bytes = new Uint8Array(await blob.arrayBuffer());
+        let binary = "";
+        for (let i = 0; i < bytes.length; i += 1) binary += String.fromCharCode(bytes[i]);
+        const capture = debugClipById(debugClipIdRef.current)?.lunarCapture;
+        const useCapture = Boolean(capture && current.lunarUtcAuto);
+        const result = await lunarSolve(
+          sky
+            ? {
+                target: "sky",
+                frame_jpeg_b64: btoa(binary),
+                frame_scale: scale,
+                lat_deg: useCapture && capture ? capture.latDeg : current.lunarLatDeg,
+                lon_deg: useCapture && capture ? capture.lonDeg : current.lunarLonDeg,
+                utc: useCapture && capture ? capture.utc : current.lunarUtcAuto ? null : current.lunarUtc,
+                utc_auto: useCapture ? false : current.lunarUtcAuto,
+                draw_stars: current.lunarDrawStars,
+                star_limit: current.lunarStarLimit,
+                draw_galaxies: current.lunarDrawGalaxies,
+                draw_planets: current.lunarDrawPlanets,
+                draw_comets: current.lunarDrawComets,
+                draw_nebulae: current.lunarDrawNebulae,
+                search_planet: planetChoiceRef.current,
+              }
+            : {
+                frame_jpeg_b64: btoa(binary),
+                frame_scale: scale,
+                frame_width: full?.width || view.width,
+                photo_width: current.lunarPhotoWidth,
+                pixel_um: current.lunarPixelUm,
+                focal_mm: current.lunarFocalMm,
+                barlow: current.lunarBarlow,
+                lat_deg: useCapture && capture ? capture.latDeg : current.lunarLatDeg,
+                lon_deg: useCapture && capture ? capture.lonDeg : current.lunarLonDeg,
+                utc: useCapture && capture ? capture.utc : current.lunarUtcAuto ? null : current.lunarUtc,
+                utc_auto: useCapture ? false : current.lunarUtcAuto,
+                flip_x: current.mirrorHorizontal,
+                flip_y: current.mirrorVertical,
+                crop_active: trackingLockedRef.current,
+                draw_maria: current.lunarDrawMaria,
+                draw_craters: current.lunarDrawCraters,
+                draw_mountains: current.lunarDrawMountains,
+              },
+        );
+        if (!alive) return;
+        lunarLabelsRef.current = result.ok ? result.features : [];
+        skyGuideRef.current = sky && result.ok ? result.guide ?? null : null;
+        if (sky && result.ok && result.ra_deg != null && result.dec_deg != null && result.fov_deg != null) {
+          setSkyPointing(formatSkyPointing(result.ra_deg, result.dec_deg, result.fov_deg));
+        } else if (sky) {
+          setSkyPointing(result.message || "Не удалось определить направление окуляра");
+        }
+        setLunarHint(result.ok || sky ? "" : result.message || "Не удалось привязать кадр к Луне");
+        const labeled = viewCanvasRef.current;
+        if (labeled && sourceReady(labeled)) {
+          const crop = trackingLockedRef.current ? trackCropRef.current : null;
+          const fullCanvas = fullCanvasRef.current;
+          if (crop && fullCanvas && sourceReady(fullCanvas)) drawCrop(labeled, fullCanvas, crop);
+          else if (fullCanvas && sourceReady(fullCanvas)) {
+            drawSource(labeled, fullCanvas, fullCanvas.width, fullCanvas.height);
+          }
+          paintLens();
+        }
+      } catch (e) {
+        if (alive) {
+          lunarLabelsRef.current = [];
+          if (sky) {
+            setSkyPointing(String(e));
+            setLunarHint("");
+          } else {
+            setLunarHint(String(e));
+          }
+        }
+      } finally {
+        lunarBusyRef.current = false;
+      }
+    };
+    void solve();
+    const timer = window.setInterval(() => {
+      void solve();
+    }, 900);
+    return () => {
+      alive = false;
+      window.clearInterval(timer);
+    };
+  }, [settings?.lunarEnabled, settings?.lunarLabelType]);
 
   useEffect(() => {
     const siren = sirenRef.current ?? new EdgeSiren();
@@ -929,6 +1212,16 @@ export default function App() {
     };
   }, [trackingOn, previewReady, frameReady, selectedId, settings?.trackingTarget, settings?.trackingMargin]);
 
+  const togglePanel = (key: keyof CollapsedPanels) => {
+    const current = settingsRef.current;
+    if (!current) return;
+    const collapsedPanels = { ...defaultCollapsedPanels, ...current.collapsedPanels };
+    void persist({
+      ...current,
+      collapsedPanels: { ...collapsedPanels, [key]: !collapsedPanels[key] },
+    });
+  };
+
   const persist = async (next: Settings) => {
     settingsRef.current = next;
     setSettings(next);
@@ -936,6 +1229,35 @@ export default function App() {
     if (settingsRef.current === next) {
       settingsRef.current = saved;
       setSettings(saved);
+    }
+  };
+
+  const noteSeriesForBoosty = async () => {
+    const current = settingsRef.current;
+    if (!current) return;
+    const decision = nextBoostyPrompt(current);
+    if (decision.nextUntil !== current.boostySeriesUntilPrompt) {
+      await persist({ ...current, boostySeriesUntilPrompt: decision.nextUntil });
+    }
+    if (decision.show) {
+      setBoostyHideChecked(false);
+      setBoostyPromptOpen(true);
+    }
+  };
+
+  const closeBoostyPrompt = async (openBoosty: boolean) => {
+    const current = settingsRef.current;
+    setBoostyPromptOpen(false);
+    if (openBoosty) {
+      void openExternalUrl(BOOSTY_URL).catch((e) => setError(String(e)));
+    }
+    if (!current) return;
+    if (boostyHideChecked) {
+      await persist({ ...current, boostyPromptHidden: true });
+      return;
+    }
+    if (!current.boostyPromptHidden) {
+      await persist({ ...current, boostySeriesUntilPrompt: BOOSTY_SERIES_COOLDOWN });
     }
   };
 
@@ -974,7 +1296,6 @@ export default function App() {
 
   const statusLine = useMemo(() => {
     const parts = [
-      `Astrocan ${__APP_VERSION__}`,
       status.connected ? status.cameraName : "Камера не подключена",
       status.usbSpeed || null,
       status.bandwidthKbps > 0 ? `${status.bandwidthKbps.toFixed(0)} кбит/с` : null,
@@ -995,7 +1316,56 @@ export default function App() {
     return parts.join("  ·  ");
   }, [status, debugClip]);
 
+  const captureLunarPhoto = (label: LunarLabel) => {
+    const view = viewCanvasRef.current;
+    const full = fullCanvasRef.current;
+    if (!view || !full || !view.width || !view.height || !sourceReady(full)) return "";
+    const clean = document.createElement("canvas");
+    clean.width = view.width;
+    clean.height = view.height;
+    const crop = trackingLockedRef.current ? trackCropRef.current : null;
+    if (crop) drawCrop(clean, full, crop);
+    else drawSource(clean, full, full.width, full.height);
+    const side = Math.max(96, Math.round(Math.min(clean.width, clean.height) * 0.28));
+    const sx = Math.max(0, Math.min(clean.width - side, Math.round(label.x - side / 2)));
+    const sy = Math.max(0, Math.min(clean.height - side, Math.round(label.y - side / 2)));
+    const out = document.createElement("canvas");
+    out.width = side;
+    out.height = side;
+    const ctx = out.getContext("2d");
+    if (!ctx) return "";
+    ctx.drawImage(clean, sx, sy, side, side, 0, 0, side, side);
+    return out.toDataURL("image/jpeg", 0.86);
+  };
+
+  const openLunarCard = (label: LunarLabel) => {
+    setLunarCard({ label, photo: captureLunarPhoto(label) });
+    setLunarWiki(null);
+    setLunarWikiStatus("loading");
+  };
+
+  const lunarLabelFromEvent = (event: MouseEvent<HTMLDivElement>) => {
+    const canvas = viewCanvasRef.current;
+    const lunar = settingsRef.current;
+    if (!canvas || !lunar?.lunarEnabled) return null;
+    if (lunar.lunarLabelType === "moon") {
+      return lunarLabelAt(canvas, lunarLabelsRef.current, event.clientX, event.clientY);
+    }
+    if (lunar.lunarLabelType !== "sky") return null;
+    return lunarLabelAt(
+      canvas,
+      lunarLabelsRef.current.filter(isSkyCardLabel),
+      event.clientX,
+      event.clientY,
+    );
+  };
+
   const placeLens = (event: MouseEvent<HTMLDivElement>) => {
+    const hit = lunarLabelFromEvent(event);
+    if (hit) {
+      openLunarCard(hit);
+      return;
+    }
     if (!lensOn || !stageRef.current) return;
     const rect = stageRef.current.getBoundingClientRect();
     const x = clamp((event.clientX - rect.left) / rect.width, LENS_SIZE / 2, 1 - LENS_SIZE / 2);
@@ -1052,7 +1422,10 @@ export default function App() {
                 return;
               }
               setBursting(true);
-              void run(async () => captureStill(true)).finally(() => setBursting(false));
+              void run(async () => {
+                await captureStill(true);
+                await noteSeriesForBoosty();
+              }).finally(() => setBursting(false));
             }}
           >
             {seriesActive ? "Завершить серию" : "Снять серию"}
@@ -1077,8 +1450,23 @@ export default function App() {
 
       <div className="workspace">
         <aside className="sidebar">
-          <section className="panel">
-            <h2>Трекинг</h2>
+          <Panel
+            title="Трекинг"
+            collapsed={Boolean(settings.collapsedPanels?.tracking)}
+            onToggle={() => togglePanel("tracking")}
+            aside={
+              <Toggle
+                on={settings.trackingEnabled}
+                label="Слежение"
+                onToggle={() => {
+                  const siren = sirenRef.current ?? new EdgeSiren();
+                  sirenRef.current = siren;
+                  void siren.unlock();
+                  persist({ ...settings, trackingEnabled: !settings.trackingEnabled });
+                }}
+              />
+            }
+          >
             <div className="grid-2">
               <label className="field">
                 Слежение
@@ -1154,13 +1542,15 @@ export default function App() {
                     : "Нажмите серую рамку, чтобы выбрать объект"
                 : "Включите слежение, чтобы найти объекты в кадре"}
             </p>
-          </section>
+          </Panel>
 
           <ParamEditor
             title="Параметры Live View"
             params={settings.liveParams}
             choices={choices}
             disabled={busy || !status.connected}
+            collapsed={Boolean(settings.collapsedPanels?.liveParams)}
+            onToggle={() => togglePanel("liveParams")}
             onChange={(liveParams) => commitCameraParams("live", liveParams)}
           />
 
@@ -1169,11 +1559,16 @@ export default function App() {
             params={settings.photoParams}
             choices={choices}
             disabled={busy || !status.connected}
+            collapsed={Boolean(settings.collapsedPanels?.photoParams)}
+            onToggle={() => togglePanel("photoParams")}
             onChange={(photoParams) => commitCameraParams("photo", photoParams)}
           />
 
-          <section className="panel">
-            <h2>Запись Live View</h2>
+          <Panel
+            title="Запись Live View"
+            collapsed={Boolean(settings.collapsedPanels?.liveRecord)}
+            onToggle={() => togglePanel("liveRecord")}
+          >
             <div className="grid-2">
               <label className="field">
                 Длительность
@@ -1247,10 +1642,13 @@ export default function App() {
                 </label>
               )}
             </div>
-          </section>
+          </Panel>
 
-          <section className="panel">
-            <h2>Съёмка фото</h2>
+          <Panel
+            title="Съёмка фото"
+            collapsed={Boolean(settings.collapsedPanels?.photoCapture)}
+            onToggle={() => togglePanel("photoCapture")}
+          >
             <div className="grid-2">
               <label className="field">
                 Пауза после зеркала
@@ -1311,10 +1709,13 @@ export default function App() {
                 />
               </label>
             </div>
-          </section>
+          </Panel>
 
-          <section className="panel">
-            <h2>Отразить</h2>
+          <Panel
+            title="Отразить"
+            collapsed={Boolean(settings.collapsedPanels?.mirror)}
+            onToggle={() => togglePanel("mirror")}
+          >
             <div className="grid-2">
               <label className="field">
                 Горизонталь
@@ -1341,10 +1742,394 @@ export default function App() {
                 />
               </label>
             </div>
-          </section>
+          </Panel>
 
-          <section className="panel">
-            <h2>Папка сохранения</h2>
+          <Panel
+            title="Дополненная реальность"
+            collapsed={Boolean(settings.collapsedPanels?.lunar)}
+            onToggle={() => togglePanel("lunar")}
+            aside={
+              <Toggle
+                on={settings.lunarEnabled}
+                label="Вкл/выкл"
+                onToggle={() => persist({ ...settings, lunarEnabled: !settings.lunarEnabled })}
+              />
+            }
+          >
+            <label className="field">
+              Вкл/выкл
+              <Toggle
+                on={settings.lunarEnabled}
+                label="Вкл/выкл"
+                onToggle={() => persist({ ...settings, lunarEnabled: !settings.lunarEnabled })}
+              />
+            </label>
+
+            <div className="ar-group">
+              <h3>Оборудование</h3>
+              <div className="grid-2">
+                <label className="field">
+                  Фокусное расстояние, мм
+                  <input
+                    type="number"
+                    min={1}
+                    value={settings.lunarFocalMm}
+                    onChange={(e) => persist({ ...settings, lunarFocalMm: Number(e.target.value) })}
+                  />
+                </label>
+                <label className="field">
+                  Апертура, мм
+                  <input
+                    type="number"
+                    min={1}
+                    value={settings.lunarApertureMm}
+                    onChange={(e) => persist({ ...settings, lunarApertureMm: Number(e.target.value) })}
+                  />
+                </label>
+                <label className="field">
+                  Линза Барлоу, кратность
+                  <input
+                    type="number"
+                    min={1}
+                    step={0.1}
+                    value={settings.lunarBarlow}
+                    onChange={(e) => persist({ ...settings, lunarBarlow: Number(e.target.value) })}
+                  />
+                </label>
+              </div>
+            </div>
+
+            <div className="ar-group">
+              <h3>Камера</h3>
+              <div className="grid-2">
+                <label className="field">
+                  Размер пикселя, мкм
+                  <input
+                    type="number"
+                    min={0.1}
+                    step={0.01}
+                    value={settings.lunarPixelUm}
+                    onChange={(e) =>
+                      persist({
+                        ...settings,
+                        lunarPixelUm: Number(e.target.value),
+                        lunarCameraCustom: true,
+                      })
+                    }
+                  />
+                </label>
+                <label className="field">
+                  Ширина фото, px
+                  <input
+                    type="number"
+                    min={1}
+                    value={settings.lunarPhotoWidth}
+                    onChange={(e) =>
+                      persist({
+                        ...settings,
+                        lunarPhotoWidth: Number(e.target.value),
+                        lunarCameraCustom: true,
+                      })
+                    }
+                  />
+                </label>
+                <label className="field">
+                  Высота фото, px
+                  <input
+                    type="number"
+                    min={1}
+                    value={settings.lunarPhotoHeight}
+                    onChange={(e) =>
+                      persist({
+                        ...settings,
+                        lunarPhotoHeight: Number(e.target.value),
+                        lunarCameraCustom: true,
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              {lunarCameraDirty ? (
+                <div className="ar-actions">
+                  <button
+                    className="btn"
+                    type="button"
+                    onClick={() =>
+                      persist({
+                        ...settings,
+                        lunarPixelUm: lunarDefaults.pixelUm,
+                        lunarPhotoWidth: lunarDefaults.photoWidth,
+                        lunarPhotoHeight: lunarDefaults.photoHeight,
+                        lunarCameraCustom: false,
+                      })
+                    }
+                  >
+                    Сбросить
+                  </button>
+                </div>
+              ) : null}
+              {lunarOptics?.note ? <p className="hint">{lunarOptics.note}</p> : null}
+            </div>
+
+            <div className="ar-group">
+              <h3>Место и время</h3>
+              <div className="ar-place">
+                <label className="field">
+                  Широта
+                  <input
+                    type="number"
+                    step={0.0001}
+                    value={settings.lunarLatDeg}
+                    onChange={(e) => persist({ ...settings, lunarLatDeg: Number(e.target.value) })}
+                  />
+                </label>
+                <label className="field">
+                  Долгота
+                  <input
+                    type="number"
+                    step={0.0001}
+                    value={settings.lunarLonDeg}
+                    onChange={(e) => persist({ ...settings, lunarLonDeg: Number(e.target.value) })}
+                  />
+                </label>
+                <label className="field">
+                  UTC
+                  <input
+                    type="text"
+                    value={settings.lunarUtcAuto ? utcNow : settings.lunarUtc}
+                    onChange={(e) =>
+                      persist({
+                        ...settings,
+                        lunarUtc: e.target.value,
+                        lunarUtcAuto: false,
+                      })
+                    }
+                  />
+                </label>
+              </div>
+              <div className="ar-actions">
+                <button
+                  className="btn"
+                  type="button"
+                  onClick={() => {
+                    setError("");
+                    void currentLocation()
+                      .then((position) =>
+                        persist({
+                          ...settings,
+                          lunarLatDeg: position.latitude,
+                          lunarLonDeg: position.longitude,
+                          lunarUtc: utcNowIso(),
+                          lunarUtcAuto: true,
+                        }),
+                      )
+                      .catch((error) => setError(String(error).replace(/^Error:\s*/, "")));
+                  }}
+                >
+                  Авто
+                </button>
+              </div>
+            </div>
+
+            <div className="ar-group">
+              <h3>Подписи Live View</h3>
+              <label className="field">
+                Цвет текста
+                <div className="swatches">
+                  {(
+                    [
+                      ["black", "#111111"],
+                      ["gray", "#8a8a8a"],
+                      ["white", "#f4f4f4"],
+                      ["red", "#e23b3b"],
+                    ] as const
+                  ).map(([value, color]) => (
+                    <button
+                      key={value}
+                      type="button"
+                      className={`swatch ${settings.lunarLabelColor === value ? "active" : ""}`}
+                      style={{ background: color }}
+                      aria-label={value}
+                      onClick={() => persist({ ...settings, lunarLabelColor: value })}
+                    />
+                  ))}
+                </div>
+              </label>
+            </div>
+
+            <div className="ar-group">
+              <label className="field">
+                Тип
+                <Select
+                  value={settings.lunarLabelType}
+                  options={[
+                    { value: "moon", label: "Луна" },
+                    { value: "sky", label: "Звездное небо" },
+                  ]}
+                  onChange={(lunarLabelType) =>
+                    persist({
+                      ...settings,
+                      lunarLabelType: lunarLabelType === "sky" ? "sky" : "moon",
+                    })
+                  }
+                />
+              </label>
+            </div>
+            {settings.lunarLabelType === "sky" && skyPointing ? (
+              <p className="hint sky-pointing">{skyPointing}</p>
+            ) : null}
+
+            {settings.lunarLabelType === "moon" ? (
+              <div className="ar-group">
+                <h3>Типы объектов</h3>
+                <div className="ar-label-toggles">
+                  <label className="field">
+                    Моря
+                    <Toggle
+                      on={settings.lunarDrawMaria}
+                      label="Моря"
+                      onToggle={() => persist({ ...settings, lunarDrawMaria: !settings.lunarDrawMaria })}
+                    />
+                  </label>
+                  <label className="field">
+                    Кратеры
+                    <Toggle
+                      on={settings.lunarDrawCraters}
+                      label="Кратеры"
+                      onToggle={() =>
+                        persist({ ...settings, lunarDrawCraters: !settings.lunarDrawCraters })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    Горы
+                    <Toggle
+                      on={settings.lunarDrawMountains}
+                      label="Горы"
+                      onToggle={() =>
+                        persist({ ...settings, lunarDrawMountains: !settings.lunarDrawMountains })
+                      }
+                    />
+                  </label>
+                </div>
+              </div>
+            ) : (
+              <div className="ar-group">
+                <h3>Типы объектов</h3>
+                <div className="ar-label-toggles">
+                  <div className="ar-star-limit-row">
+                    <label className="field">
+                      Звезды
+                      <Toggle
+                        on={settings.lunarDrawStars}
+                        label="Звезды"
+                        onToggle={() => persist({ ...settings, lunarDrawStars: !settings.lunarDrawStars })}
+                      />
+                    </label>
+                    <label className="field ar-star-limit">
+                      Лимит
+                      <input
+                        type="number"
+                        min={1}
+                        max={200}
+                        value={settings.lunarStarLimit}
+                        onChange={(event) => {
+                          const next = Number(event.target.value);
+                          if (!Number.isFinite(next)) return;
+                          persist({
+                            ...settings,
+                            lunarStarLimit: Math.max(1, Math.min(200, Math.round(next))),
+                          });
+                        }}
+                      />
+                    </label>
+                  </div>
+                  <label className="field">
+                    Галактики
+                    <Toggle
+                      on={settings.lunarDrawGalaxies}
+                      label="Галактики"
+                      onToggle={() =>
+                        persist({ ...settings, lunarDrawGalaxies: !settings.lunarDrawGalaxies })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    Туманности
+                    <Toggle
+                      on={settings.lunarDrawNebulae}
+                      label="Туманности"
+                      onToggle={() =>
+                        persist({ ...settings, lunarDrawNebulae: !settings.lunarDrawNebulae })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    Планеты
+                    <Toggle
+                      on={settings.lunarDrawPlanets}
+                      label="Планеты"
+                      onToggle={() =>
+                        persist({ ...settings, lunarDrawPlanets: !settings.lunarDrawPlanets })
+                      }
+                    />
+                  </label>
+                  <label className="field">
+                    Кометы
+                    <Toggle
+                      on={settings.lunarDrawComets}
+                      label="Кометы"
+                      onToggle={() => persist({ ...settings, lunarDrawComets: !settings.lunarDrawComets })}
+                    />
+                  </label>
+                  <label className="field ar-planet-search">
+                    Поиск планеты
+                    <input
+                      type="text"
+                      value={planetQuery}
+                      placeholder="Марс или Mars"
+                      autoComplete="off"
+                      onChange={(event) => {
+                        setPlanetQuery(event.target.value);
+                        if (!event.target.value.trim()) setPlanetChoice(null);
+                      }}
+                      onKeyDown={(event) => {
+                        if (event.key !== "Enter") return;
+                        const match = matchSkyPlanets(planetQuery)[0];
+                        if (!match) return;
+                        setPlanetChoice(match.id);
+                        setPlanetQuery(match.ru);
+                      }}
+                    />
+                    {matchSkyPlanets(planetQuery).length > 0 && planetQuery.trim() !== matchSkyPlanets(planetQuery)[0]?.ru ? (
+                      <div className="ar-planet-suggest">
+                        {matchSkyPlanets(planetQuery).map((planet) => (
+                          <button
+                            key={planet.id}
+                            type="button"
+                            onClick={() => {
+                              setPlanetChoice(planet.id);
+                              setPlanetQuery(planet.ru);
+                            }}
+                          >
+                            {planet.ru}
+                            <span>{planet.en}</span>
+                          </button>
+                        ))}
+                      </div>
+                    ) : null}
+                  </label>
+                </div>
+              </div>
+            )}
+            {lunarHint ? <p className="hint" style={{ marginTop: 8 }}>{lunarHint}</p> : null}
+          </Panel>
+
+          <Panel
+            title="Папка сохранения"
+            collapsed={Boolean(settings.collapsedPanels?.saveFolder)}
+            onToggle={() => togglePanel("saveFolder")}
+          >
             <p className="path">{status.saveDir || settings.saveRoot}</p>
             <button
               className="btn wide"
@@ -1360,7 +2145,7 @@ export default function App() {
             >
               Выбрать другую папку
             </button>
-          </section>
+          </Panel>
         </aside>
 
         <main className="stage-wrap">
@@ -1402,11 +2187,105 @@ export default function App() {
             <div
               ref={stageRef}
               className={`stage ${lensOn ? "lens-on" : ""}`}
-              style={{ ["--sensor-ratio" as string]: String(sensorRatio) }}
+              style={{
+                ["--sensor-ratio" as string]: String(sensorRatio),
+                cursor: lunarCursor ? "pointer" : undefined,
+              }}
               onClick={placeLens}
+              onMouseMove={(event) => {
+                setLunarCursor(Boolean(lunarLabelFromEvent(event)));
+              }}
+              onMouseLeave={() => setLunarCursor(false)}
             >
               <canvas ref={fullCanvasRef} className="full-decoder" />
               <canvas ref={viewCanvasRef} className="live" aria-label="Live View" />
+              {lunarCard && (
+                <aside className="lunar-card" onClick={(event) => event.stopPropagation()}>
+                  <div className="lunar-card-head">
+                    <div>
+                      <h2>{lunarCard.label.name}</h2>
+                      <p>{lunarFeatureTypeLabel(lunarCard.label.type)}</p>
+                    </div>
+                    <button type="button" className="btn" onClick={() => setLunarCard(null)}>
+                      Закрыть
+                    </button>
+                  </div>
+                  <div className="lunar-card-photos">
+                    {lunarCard.photo ? (
+                      <figure>
+                        <img src={lunarCard.photo} alt={`Фрагмент кадра: ${lunarCard.label.name}`} />
+                        <figcaption>Сейчас в кадре</figcaption>
+                      </figure>
+                    ) : null}
+                    {lunarWiki?.thumbnail ? (
+                      <figure>
+                        <img src={lunarWiki.thumbnail} alt={lunarWiki.title} />
+                        <figcaption>Википедия</figcaption>
+                      </figure>
+                    ) : null}
+                  </div>
+                  <dl className="lunar-card-facts">
+                    {isSkyCardLabel(lunarCard.label) ? (
+                      <>
+                        <div>
+                          <dt>Прямое восхождение</dt>
+                          <dd>{formatSkyRa(lunarCard.label.lon_deg)}</dd>
+                        </div>
+                        <div>
+                          <dt>Склонение</dt>
+                          <dd>{formatSkyDec(lunarCard.label.lat_deg)}</dd>
+                        </div>
+                      </>
+                    ) : (
+                      <>
+                        <div>
+                          <dt>Широта</dt>
+                          <dd>{lunarCard.label.lat_deg.toFixed(2)}°</dd>
+                        </div>
+                        <div>
+                          <dt>Долгота</dt>
+                          <dd>{lunarCard.label.lon_deg.toFixed(2)}°</dd>
+                        </div>
+                        <div>
+                          <dt>Диаметр</dt>
+                          <dd>{lunarCard.label.diameter_km.toFixed(1)} км</dd>
+                        </div>
+                      </>
+                    )}
+                  </dl>
+                  {lunarCard.label.origin ? <p className="lunar-card-origin">{lunarCard.label.origin}</p> : null}
+                  {lunarWikiStatus === "loading" ? <p className="hint">Ищу статью в Википедии…</p> : null}
+                  {lunarWikiStatus === "ready" && lunarWiki ? (
+                    <p className="lunar-card-extract">{lunarWiki.extract}</p>
+                  ) : null}
+                  {lunarWikiStatus === "missing" ? (
+                    <p className="hint">В Википедии нет отдельной статьи об этом объекте.</p>
+                  ) : null}
+                  {lunarWikiStatus === "error" ? (
+                    <p className="hint">Не удалось загрузить статью Википедии.</p>
+                  ) : null}
+                  <div className="lunar-card-links">
+                    {lunarCard.label.usgs_id ? (
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => void openExternalUrl(usgsFeatureUrl(lunarCard.label.usgs_id || ""))}
+                      >
+                        Каталог USGS
+                      </button>
+                    ) : null}
+                    {lunarWiki ? (
+                      <button
+                        type="button"
+                        className="btn"
+                        onClick={() => void openExternalUrl(lunarWiki.url)}
+                      >
+                        Википедия
+                      </button>
+                    ) : null}
+                  </div>
+                </aside>
+              )}
               {!previewReady && (
                 <div className="placeholder">
                   {status.connected
@@ -1517,9 +2396,19 @@ export default function App() {
       </div>
 
       <footer className="statusbar">
-        <div>
+        <div className="status-main">
           <span className={`dot ${status.connected ? "on" : ""}`} />
-          {statusLine}
+          <span>Astrocan {__APP_VERSION__}</span>
+          <span aria-hidden="true">·</span>
+          <button
+            type="button"
+            className="status-link"
+            onClick={() => void openExternalUrl(BOOSTY_URL).catch((e) => setError(String(e)))}
+          >
+            Отблагодарить на Boosty
+          </button>
+          <span aria-hidden="true">·</span>
+          <span>{statusLine}</span>
         </div>
         <div className="debug-anchor" ref={debugMenuRef}>
           <button
@@ -1617,6 +2506,35 @@ export default function App() {
           )}
         </div>
       </footer>
+      {boostyPromptOpen ? (
+        <div className="boosty-overlay" role="presentation">
+          <div
+            className="boosty-dialog"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="boosty-title"
+          >
+            <h2 id="boosty-title">Если программа пригодилась</h2>
+            <p>Если вам понравилась программа, вы можете отблагодарить автора на Boosty.</p>
+            <label className="boosty-hide">
+              <input
+                type="checkbox"
+                checked={boostyHideChecked}
+                onChange={(event) => setBoostyHideChecked(event.target.checked)}
+              />
+              больше не показывать
+            </label>
+            <div className="boosty-actions">
+              <button type="button" className="btn primary" onClick={() => void closeBoostyPrompt(true)}>
+                Открыть Boosty
+              </button>
+              <button type="button" className="btn" onClick={() => void closeBoostyPrompt(false)}>
+                Закрыть
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

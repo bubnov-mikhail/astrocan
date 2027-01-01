@@ -39,6 +39,14 @@ jobs:
       - name: Setup Rust
         uses: dtolnay/rust-toolchain@stable
 
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install lunar solver dependencies
+        run: python3 -m pip install skyfield numpy opencv-python-headless pillow scipy pyinstaller
+
       - name: Install frontend dependencies
         run: npm ci
 

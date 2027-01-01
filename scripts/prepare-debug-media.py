@@ -18,6 +18,8 @@ SRC = Path("/tmp/astrocan-src")
 
 SOURCES = {
     "moon-close.webm": "https://upload.wikimedia.org/wikipedia/commons/f/fe/Moon_Close_Up_%28Free_to_Use_Stock_Video_Footage%29.webm",
+    "moon-full-src.webm": "https://upload.wikimedia.org/wikipedia/commons/7/77/2022-09-11_LJUBLJANA_doma_Luna_3.webm",
+    "moon-close-src.ogv": "https://upload.wikimedia.org/wikipedia/commons/e/ec/2012-07-26_22-00-15-moon.ogv",
     "jupiter.webm": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Jupiter-HubbleSpaceTelescope-Animation-20190823.webm",
     "mars-2016.webm": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Mars_at_Closest_Approach_2016.webm",
 }
@@ -230,6 +232,152 @@ def process_moon() -> None:
     encode(out, OUT / "moon-focus.mp4", crf=18)
 
 
+def disk_center(img: Image.Image) -> tuple[float, float, float]:
+    gray = img.convert("L")
+    width, height = gray.size
+    pixels = gray.load()
+    sx = sy = count = 0
+    points: list[tuple[int, int]] = []
+    for y in range(0, height, 2):
+        for x in range(0, width, 2):
+            if pixels[x, y] > 28:
+                sx += x
+                sy += y
+                count += 1
+                points.append((x, y))
+    if count < 40:
+        raise SystemExit("Full-disk moon frame has no bright disk")
+    cx, cy = sx / count, sy / count
+    radii = sorted(((x - cx) ** 2 + (y - cy) ** 2) ** 0.5 for x, y in points)
+    radius = radii[min(len(radii) - 1, int(len(radii) * 0.98))]
+    return cx, cy, radius
+
+
+def disk_bbox(img: Image.Image, threshold: int = 40) -> tuple[int, int, int, int]:
+    gray = img.convert("L")
+    width, height = gray.size
+    pixels = gray.load()
+    xs: list[int] = []
+    ys: list[int] = []
+    for y in range(height):
+        for x in range(width):
+            if pixels[x, y] > threshold:
+                xs.append(x)
+                ys.append(y)
+    if len(xs) < 400:
+        raise SystemExit("Full-disk moon frame has no bright disk")
+    return min(xs), min(ys), max(xs), max(ys)
+
+
+def process_moon_full() -> None:
+    # The source handheld clip keeps the whole disk inside the frame only briefly.
+    frames = SRC / "moon-full-frames"
+    extract(SRC / "moon-full-src.webm", frames, start=9.5, duration=2.05, vf="scale=-2:1080")
+    out = SRC / "moon-full"
+    out.mkdir(exist_ok=True)
+    for old in out.glob("*.png"):
+        old.unlink()
+    for i, path in enumerate(sorted(frames.glob("*.png")), 1):
+        img = Image.open(path).convert("RGB")
+        left, top, right, bottom = disk_bbox(img)
+        if left <= 2 or top <= 2 or right >= img.width - 3 or bottom >= img.height - 3:
+            raise SystemExit(f"Full-disk limb touches the frame edge in {path.name}")
+        cx, cy, radius = disk_center(img)
+        side_h = int(round(radius * 2.45))
+        side_w = int(round(side_h * W / H))
+        canvas = Image.new("RGB", (side_w, side_h), (0, 0, 0))
+        canvas.paste(img, (int(round(side_w / 2 - cx)), int(round(side_h / 2 - cy))))
+        canvas.resize((W, H), Image.Resampling.LANCZOS).save(out / f"{i:04d}.png")
+    encode(out, OUT / "moon-full.mp4", crf=18)
+
+
+def require_cv2():
+    try:
+        import cv2
+        import numpy as np
+    except ImportError as exc:
+        raise SystemExit(
+            "OpenCV and NumPy are required to stabilize the close-up Moon clip"
+        ) from exc
+    return cv2, np
+
+
+def process_moon_close() -> None:
+    cv2, np = require_cv2()
+    frames = SRC / "moon-close-frames"
+    extract(SRC / "moon-close-src.ogv", frames, start=22.0, duration=10.0, vf="scale=-2:1080")
+    files = sorted(frames.glob("*.png"))
+    images = [cv2.imread(str(path), cv2.IMREAD_COLOR) for path in files]
+    if any(image is None for image in images):
+        raise SystemExit("Could not read close-up frames")
+    reference = cv2.cvtColor(images[0], cv2.COLOR_BGR2GRAY).astype(np.float32)
+    height, width = reference.shape
+    criteria = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 100, 1e-6)
+    warps = []
+    previous = np.eye(2, 3, dtype=np.float32)
+    for image in images:
+        gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY).astype(np.float32)
+        warp = previous.copy()
+        correlation, warp = cv2.findTransformECC(
+            reference,
+            gray,
+            warp,
+            cv2.MOTION_TRANSLATION,
+            criteria,
+            None,
+            5,
+        )
+        if correlation < 0.9:
+            raise SystemExit("Close-up stabilization lost the lunar surface")
+        warps.append(warp)
+        previous = warp
+    mask = np.full((height, width), 255, np.uint8)
+    valid = np.full((height, width), 255, np.uint8)
+    for warp in warps:
+        warped = cv2.warpAffine(
+            mask,
+            warp,
+            (width, height),
+            flags=cv2.INTER_NEAREST | cv2.WARP_INVERSE_MAP,
+            borderMode=cv2.BORDER_CONSTANT,
+        )
+        valid = cv2.bitwise_and(valid, warped)
+    ys, xs = np.where(valid > 0)
+    if len(xs) < 200 or len(ys) < 160:
+        raise SystemExit("Close-up stabilization left too little overlap")
+    x0, x1 = int(xs.min()) + 3, int(xs.max()) - 2
+    y0, y1 = int(ys.min()) + 3, int(ys.max()) - 2
+    if valid[y0:y1, x0:x1].min() == 0:
+        raise SystemExit("Close-up overlap is not rectangular")
+    avail_w, avail_h = x1 - x0, y1 - y0
+    if avail_w / avail_h > W / H:
+        crop_h = avail_h
+        crop_w = int(crop_h * W / H)
+    else:
+        crop_w = avail_w
+        crop_h = int(crop_w * H / W)
+    crop_x = x0 + (avail_w - crop_w) // 2
+    crop_y = y0 + (avail_h - crop_h) // 2
+    out = SRC / "moon-close-stable"
+    out.mkdir(exist_ok=True)
+    for old in out.glob("*.png"):
+        old.unlink()
+    for i, (image, warp) in enumerate(zip(images, warps), 1):
+        aligned = cv2.warpAffine(
+            image,
+            warp,
+            (width, height),
+            flags=cv2.INTER_LINEAR | cv2.WARP_INVERSE_MAP,
+            borderMode=cv2.BORDER_CONSTANT,
+        )
+        crop = aligned[crop_y : crop_y + crop_h, crop_x : crop_x + crop_w]
+        if crop.shape[1] != crop_w or crop.shape[0] != crop_h:
+            raise SystemExit("Close-up crop reached the stabilized border")
+        framed = cv2.resize(crop, (W, H), interpolation=cv2.INTER_AREA)
+        cv2.imwrite(str(out / f"{i:04d}.png"), framed)
+    encode(out, OUT / "moon-close.mp4", crf=18)
+
+
 def process_jupiter() -> None:
     frames = SRC / "jupiter-frames"
     extract(
@@ -322,6 +470,8 @@ def main() -> None:
     download()
     OUT.mkdir(parents=True, exist_ok=True)
     process_moon()
+    process_moon_full()
+    process_moon_close()
     process_jupiter()
     process_mars()
     saturn = OUT / "saturn-drift.mp4"

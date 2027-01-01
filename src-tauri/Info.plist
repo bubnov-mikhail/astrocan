@@ -4,5 +4,9 @@
 <dict>
   <key>NSCameraUsageDescription</key>
   <string>Astrocan показывает видеопоток со встроенной камеры и камер SVBONY.</string>
+  <key>NSLocationUsageDescription</key>
+  <string>Astrocan использует координаты наблюдателя для привязки объектов Луны.</string>
+  <key>NSLocationWhenInUseUsageDescription</key>
+  <string>Astrocan использует координаты наблюдателя для привязки объектов Луны.</string>
 </dict>
 </plist>

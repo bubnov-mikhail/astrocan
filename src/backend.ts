@@ -2,15 +2,17 @@ import { invoke } from "@tauri-apps/api/core";
 import { listen } from "@tauri-apps/api/event";
 import type { UnlistenFn } from "@tauri-apps/api/event";
 import { open } from "@tauri-apps/plugin-dialog";
-import type {
-  CameraChoices,
-  CameraParams,
-  CameraStatus,
-  CodecOption,
-  Settings,
-  Theme,
-  TrackingCrop,
-  VideoSource,
+import {
+  defaultCollapsedPanels,
+  type CameraChoices,
+  type CameraParams,
+  type CameraStatus,
+  type CodecOption,
+  type LunarSolveResult,
+  type Settings,
+  type Theme,
+  type TrackingCrop,
+  type VideoSource,
 } from "./types";
 
 const isTauri = () =>
@@ -49,6 +51,32 @@ const mockSettings: Settings = {
   trackingEdgeAlert: true,
   mirrorHorizontal: false,
   mirrorVertical: false,
+  lunarEnabled: false,
+  lunarFocalMm: 1000,
+  lunarApertureMm: 100,
+  lunarBarlow: 1,
+  lunarPixelUm: 5.19,
+  lunarPhotoWidth: 4272,
+  lunarPhotoHeight: 2848,
+  lunarCameraCustom: false,
+  lunarLatDeg: 0,
+  lunarLonDeg: 0,
+  lunarUtc: "",
+  lunarUtcAuto: true,
+  lunarDrawMaria: false,
+  lunarDrawCraters: false,
+  lunarDrawMountains: false,
+  lunarLabelColor: "white",
+  lunarLabelType: "moon",
+  lunarDrawStars: false,
+  lunarStarLimit: 20,
+  lunarDrawGalaxies: false,
+  lunarDrawPlanets: false,
+  lunarDrawComets: false,
+  lunarDrawNebulae: false,
+  collapsedPanels: { ...defaultCollapsedPanels },
+  boostyPromptHidden: false,
+  boostySeriesUntilPrompt: 0,
 };
 
 let mockTrackingCrop: TrackingCrop = {
@@ -402,4 +430,39 @@ export async function selectVideoSource(id: string | null): Promise<string> {
     return mockStatus.message;
   }
   return invoke<string>("select_video_source", { id });
+}
+
+export async function currentLocation(): Promise<{ latitude: number; longitude: number }> {
+  if (!isTauri()) {
+    const position = await new Promise<GeolocationPosition>((resolve, reject) => {
+      if (!navigator.geolocation) {
+        reject(new Error("Геолокация недоступна"));
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(resolve, reject, {
+        enableHighAccuracy: true,
+        timeout: 8000,
+      });
+    });
+    return {
+      latitude: position.coords.latitude,
+      longitude: position.coords.longitude,
+    };
+  }
+  return invoke<{ latitude: number; longitude: number }>("current_location");
+}
+
+export async function lunarSolve(request: Record<string, unknown>): Promise<LunarSolveResult> {
+  if (!isTauri()) {
+    return { ok: false, message: "Привязка Луны доступна в приложении", features: [] };
+  }
+  return invoke<LunarSolveResult>("lunar_solve", { request });
+}
+
+export async function openExternalUrl(url: string): Promise<void> {
+  if (!isTauri()) {
+    window.open(url, "_blank", "noopener,noreferrer");
+    return;
+  }
+  await invoke("open_external_url", { url });
 }

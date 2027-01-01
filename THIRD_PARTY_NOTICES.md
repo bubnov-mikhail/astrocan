@@ -27,6 +27,22 @@ These clips are included in the application so the interface can be checked with
 - Source: the author's own lunar capture
 - Changes: scaled to 960×540 and 15 fps for the Live View debug stream.
 
+### Луна · общий план: 2022-09-11 LJUBLJANA doma Luna 3
+
+- Author: NaIzletuSi
+- License: Creative Commons Attribution 3.0 Unported
+- License URL: https://creativecommons.org/licenses/by/3.0/
+- Source: https://commons.wikimedia.org/wiki/File:2022-09-11_LJUBLJANA_doma_Luna_3.webm
+- Changes: a short segment was cut where the full disk stays inside the frame, then stabilized, cropped, and scaled.
+
+### Луна · крупный план: 2012-07-26 22-00-15-moon.ogv
+
+- Author: Thomas Bresson
+- License: Creative Commons Attribution 3.0 Unported
+- License URL: https://creativecommons.org/licenses/by/3.0/
+- Source: https://commons.wikimedia.org/wiki/File:2012-07-26_22-00-15-moon.ogv
+- Changes: a crater close-up segment was cut, the slow surface drift was stabilized, then the frame was cropped and scaled.
+
 ### Jupiter: Jupiter-HubbleSpaceTelescope-Animation-20190823
 
 - Author: NASA, ESA, A. Simon (Goddard Space Flight Center), M.H. Wong (University of California, Berkeley), and L. Hustak (STScI)
@@ -40,6 +56,12 @@ These clips are included in the application so the interface can be checked with
 - License URL: https://creativecommons.org/licenses/by/3.0/
 - Source: https://commons.wikimedia.org/wiki/File:Mars_at_Closest_Approach_2016.webm
 - Changes: cropped, scaled, and animated left to right.
+
+### Звездное небо: Астрономические наблюдения с помощью EAA
+
+- Author: Астротеатр
+- Source: https://vkvideo.ru/video-189670266_456239486
+- Changes: a 30-second segment starting at 21:15 was cut, and the telescope camera Live View panel on the right side of the recording was cropped. Audio was removed.
 
 ## MIT
 
@@ -1832,12 +1854,12 @@ These clips are included in the application so the interface can be checked with
 - Source: https://crates.io/crates/winnow/1.0.5
 - Repository: https://github.com/winnow-rs/winnow
 
-### wry 0.58.2
+### wry 0.58.3
 
 - Declared license: Apache-2.0 OR MIT
 - Used under: MIT
 - Copyright (c) 2020-2023 Ngo Iok Ui & Tauri Programme within The Commons Conservancy
-- Source: https://crates.io/crates/wry/0.58.2
+- Source: https://crates.io/crates/wry/0.58.3
 - Repository: https://github.com/tauri-apps/wry
 
 ### zerocopy 0.8.66
@@ -1901,6 +1923,21 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Sky solver
+
+### tetra3
+
+- License: Apache-2.0
+- Copyright 2019 the European Space Agency
+- Source: https://github.com/esa/tetra3
+- Changes: the vendored copy uses `math.factorial` because NumPy 2 removed `numpy.math`.
+- Database: tetra3 default database from Hipparcos `hip_main` (ESA, CDS catalogue I/239).
+
+### NASA/JPL comet elements
+
+- Source: https://ssd-api.jpl.nasa.gov/sbdb.api
+- Used for bundled two-body elements of 2P, 12P, 45P, 104P, and 255P.
 
 ## Apache-2.0
 

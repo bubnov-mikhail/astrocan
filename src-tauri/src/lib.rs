@@ -1,6 +1,8 @@
 mod camera;
 mod fits;
 mod gphoto;
+mod location;
+mod lunar;
 mod ptp;
 mod settings;
 mod stream;
@@ -10,6 +12,7 @@ mod uvc;
 mod video;
 
 use camera::{CameraChoices, CameraHub, CameraStatus};
+use lunar::LunarHost;
 use settings::{CameraParams, Settings};
 use track::TrackingCrop;
 use std::sync::Arc;
@@ -31,6 +34,7 @@ use video::CodecOption;
 
 struct AppState {
     hub: Arc<CameraHub>,
+    lunar: Arc<LunarHost>,
 }
 
 #[tauri::command]
@@ -159,6 +163,53 @@ fn select_video_source(
     id: Option<String>,
 ) -> Result<String, String> {
     state.hub.select_video_source(id)
+}
+
+#[tauri::command]
+fn open_external_url(url: String) -> Result<(), String> {
+    const ALLOWED: [&str; 5] = [
+        "https://planetarynames.wr.usgs.gov/",
+        "https://en.wikipedia.org/",
+        "https://ru.wikipedia.org/",
+        "https://quickmap.lroc.im-ldi.com/",
+        "https://boosty.to/",
+    ];
+    if !ALLOWED.iter().any(|prefix| url.starts_with(prefix)) {
+        return Err("Ссылка не из разрешённого каталога".into());
+    }
+    std::process::Command::new("open")
+        .arg(&url)
+        .status()
+        .map_err(|e| format!("Не удалось открыть страницу: {e}"))?;
+    Ok(())
+}
+
+#[tauri::command]
+async fn lunar_solve(
+    state: tauri::State<'_, AppState>,
+    request: serde_json::Value,
+) -> Result<serde_json::Value, String> {
+    let lunar = state.lunar.clone();
+    tauri::async_runtime::spawn_blocking(move || lunar.solve(request))
+        .await
+        .map_err(|e| format!("Привязка Луны прервана: {e}"))?
+}
+
+#[tauri::command]
+async fn current_location(app: AppHandle) -> Result<location::LocationFix, String> {
+    let (tx, rx) = std::sync::mpsc::channel();
+    app.run_on_main_thread(move || {
+        if let Err(error) = location::begin(tx.clone()) {
+            let _ = tx.send(Err(error));
+        }
+    })
+    .map_err(|e| e.to_string())?;
+    tauri::async_runtime::spawn_blocking(move || {
+        rx.recv_timeout(std::time::Duration::from_secs(45))
+            .map_err(|_| "Не дождались ответа служб геолокации".to_string())?
+    })
+    .await
+    .map_err(|e| format!("Запрос координат прерван: {e}"))?
 }
 
 fn show_main(app: &AppHandle) {
@@ -300,10 +351,14 @@ fn build_app_menu(app: &AppHandle, theme: &str) -> tauri::Result<(Menu<tauri::Wr
 pub fn run() {
     let hub = Arc::new(CameraHub::new());
     let hub_setup = hub.clone();
+    let lunar = Arc::new(LunarHost::new());
 
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
-        .manage(AppState { hub: hub.clone() })
+        .manage(AppState {
+            hub: hub.clone(),
+            lunar,
+        })
         .invoke_handler(tauri::generate_handler![
             get_settings,
             save_settings,
@@ -322,7 +377,10 @@ pub fn run() {
             set_tracking_crop,
             default_save_root,
             list_video_sources,
-            select_video_source
+            select_video_source,
+            lunar_solve,
+            open_external_url,
+            current_location
         ])
         .setup(move |app| {
             hub_setup.start_background(app.handle().clone());

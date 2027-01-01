@@ -1,0 +1,1914 @@
+name,type,lat_deg,lon_deg,diameter_km,usgs_id,origin
+Sinus Lunicus,Mare,32.36410,-1.85110,119.175,5566,"""Lunik Bay""-landing area of Luna (Lunik) 2."
+Vallis Krishna,Vallis,24.50230,11.26320,2.896,3121,"Indian male name, part of Aratus CA."
+Rima Sung Mei,Rima,24.58780,11.28420,3.876,5084,Chinese female name; part of Aratus CA.
+Rima Siegfried,Rima,-25.82200,103.00670,13.958,5082,German male name.
+Rimae Sosigenes,Rima,8.08030,18.71790,130.000,5142,Named from nearby crater.
+Montanari,Crater,-45.82820,-20.75510,77.054,4001,"Geminiano; Italian astronomer, mathematician (1633-1687)."
+Zeeman,Crater,-75.06820,-135.06130,186.556,6711,Pieter; Dutch physicist; Nobel laureate (1865-1943).
+Burg,Crater,45.07340,28.20810,41.042,948,Johann Tobias; Austrian astronomer (1766-1834).
+Carlos,Crater,24.90750,2.28320,4.669,1019,Spanish male name.
+C  Herschel,Crater,34.48150,-31.29490,13.701,950,Caroline Lucretia; British astronomer (1750-1848).
+Calippus,Crater,38.92490,10.71750,34.033,972,Calippus of Cyzicus; Greek astronomer (c. 370 B.C.).
+Carol,Crater,8.47920,122.36850,6.254,1024,Latin female name.
+Daniell,Crater,35.42010,31.16450,28.204,1400,"John Frederick; British physicist, chemist, meteorologist (1790-1845)."
+De Vico,Crater,-19.71140,-60.31890,22.134,1448,Francesco; Italian astronomer (1805-1848).
+Dorsa Harker,Mons,13.78950,63.65200,213.143,1596,Alfred; British petrologist (1859-1939).
+Dorsa Cato,Mons,0.21310,47.70050,128.636,1592,Marcus Porcius; Roman geological engineer (234-149 B.C.).
+Eudoxus,Crater,44.26560,16.22570,70.157,1863,Greek astronomer (c. 408-355 B.C.).
+Ewen,Crater,7.69030,121.46040,2.603,1891,Gaelic male name.
+Fedorov,Crater,28.22650,-37.04620,6.077,1928,A.P.; Russian rocket scientist (1872-1920).
+Florensky,Crater,25.45170,131.85080,69.030,1984,Kirill Pavlovich; Soviet geologist (1915-1982).
+Franklin,Crater,38.72880,47.63970,55.920,2014,Benjamin; American inventor (1706-1790).
+Freud,Crater,25.79320,-52.39850,2.846,2022,Sigmund; Austrian psychoanalyst (1856-1939).
+Gagarin,Crater,-19.65760,149.35410,261.830,2054,Yury Alekseyevich; Soviet cosmonaut (1934-1968).
+Harding,Crater,43.54010,-71.65620,22.574,2362,Karl Ludwig; German astronomer (1765-1834).
+Hermite,Crater,86.16590,-93.31520,108.638,2471,Charles; French mathematician (1822-1901).
+Harkhebi,Crater,40.87050,98.74490,337.136,2365,Egyptian astronomer (c. 300 B.C.).
+Heron  Hero,Crater,0.65250,119.87710,28.101,2476,Egyptian inventor (unkn-c. 100 B.C.).
+Ivan,Crater,26.85650,-43.25680,3.844,2759,Russian male name.
+Hertzsprung,Crater,1.36510,-128.65610,536.371,2482,Ejnar; Danish astronomer (1873-1967).
+Hind,Crater,-7.91800,7.30580,28.501,2511,John Russell; British astronomer (1823-1895).
+Ina,Crater,18.65900,5.30430,2.981,2680,Latin female name.
+Isis,Crater,18.95310,27.48200,0.610,2739,Egyptian female first name.
+Joliot,Crater,25.78830,93.38960,172.794,2839,Frederic Joliot-Curie; French physicist; Nobel laureate (1900-1958).
+Kearons,Crater,-11.58770,-112.91840,27.993,2974,William Maybrick; American astronomer (1878-1948).
+Karima,Crater,-25.93260,102.98200,3.050,2928,Arabic female name.
+Kira,Crater,-17.70730,132.83160,6.807,3045,Russian female name.
+Kirch,Crater,39.26520,-5.62220,11.707,3046,Gottfried; German astronomer (1639-1710).
+Lacus Spei,Mare,43.46100,65.20350,76.671,3218,"""Lake of Hope."""
+Lacchini,Crater,41.29440,-107.83000,57.945,3197,Giovanni; Italian astronomer (1884-1967).
+Kundt,Crater,-11.56700,-11.56750,10.308,3157,August Adolph Eduard Eberhard; German physicist (1839-1894).
+Mach,Crater,18.12790,-149.23650,174.966,3554,"Ernst; Austrian physicist, philosopher (1838-1916)."
+Lacus Bonitatis,Mare,23.18300,44.31580,122.103,3204,"""Lake of Goodness."""
+Lorentz,Crater,34.58860,-97.18700,378.420,3472,Hendrik Antoon; Dutch physicist; Nobel laureate (1853-1928).
+Lacus Gaudii,Mare,16.33190,12.27450,88.535,3208,"""Lake of Joy."""
+Lacus Hiemalis,Mare,15.00800,13.97440,48.044,3209,"""Wintry Lake."""
+Lacus Lenitatis,Mare,14.31650,12.05490,78.251,3210,"""Lake of Softness."""
+Lacus Luxuriae,Mare,19.40830,175.50420,50.612,3211,"""Lake of Luxury."""
+Le Verrier,Crater,40.32660,-20.60980,20.522,3313,"Urbain-Jean-Joseph; French astronomer, mathematician (1811-1877)."
+Mons Ampere,Mons,19.32390,-3.70950,29.959,3971,André-Marie; French physicist (1775-1836).
+Mons Dilip,Mons,5.58260,120.86660,1.369,3978,Indian male name.
+Nansen,Crater,81.17080,95.38050,116.900,4142,Fridtjof; Norwegian explorer (1861-1930).
+MacMillan,Crater,24.20080,-7.84660,6.880,3559,"William Duncan; American mathematician, astronomer (1871-1948)."
+Lundmark,Crater,-38.86990,152.55790,103.444,3521,Knut Emil; Swedish astronomer (1889-1958).
+Mandel shtam,Crater,5.69770,162.38770,181.892,3625,Leonid Isaakovich; Soviet physicist (1879-1944).
+Mare Australe,Mare,-47.77050,91.98540,996.840,3665,"""Southern Sea."""
+Mare Spumans,Mare,1.30230,65.30330,143.132,3690,"""Foaming Sea."""
+Marth,Crater,-31.15670,-29.35050,6.537,3724,Albert; German astronomer (1828-1897).
+Mons Gruithuisen Delta,Mons,36.06780,-39.58990,27.243,3981,Named from nearby crater.
+Mons Gruithuisen Gamma,Mons,36.55850,-40.72130,19.653,3982,Named from nearby crater.
+Mons Usov,Mons,11.90800,63.26360,13.227,3995,Mikhail Antonovich; Soviet geologist (1883-1939).
+Mons Vinogradov,Mons,22.34970,-32.51900,28.734,3996,Aleksandr Pavlovich; Soviet geochemist and cosmochemist (1895-1975).
+Montes Haemus,Mons,17.10710,12.03080,384.663,4009,Named for range in the Balkans.
+Montes Harbinger,Mons,26.89230,-41.29010,92.696,4010,Harbingers of dawn on crater Aristarchus.
+Montes Pyrenaeus,Mons,-14.04800,41.50970,251.333,4012,Named from terrestrial Pyrenees.
+Poincare,Crater,-56.86230,163.99450,345.988,4775,"Jules Henri; French mathematician, physicist (1854-1912)."
+Palus Somni,Mare,13.68810,44.72470,163.455,4567,"""Marsh of Sleep."""
+Stella,Crater,19.91240,29.75790,0.417,5695,Latin female name.
+Sinus Aestuum,Mare,12.09760,-8.33960,316.499,5558,"""Seething Bay."""
+Schickard,Crater,-44.37930,-55.10520,212.184,5368,"Wilhelm; German astronomer, mathematician (1592-1635)."
+Sinus Roris,Mare,50.26130,-50.85880,195.042,5569,"""Bay of Dew."""
+Sinus Successus,Mare,1.12420,58.51980,126.651,5571,"""Bay of Success."""
+Taizo,Crater,24.70240,2.19610,8.185,5828,Japanese male name.
+Tikhomirov,Crater,24.19880,161.33290,86.428,6000,Nikolaj Ivanovich; Soviet chemical engineer (1860-1930).
+Van de Graaff,Crater,-27.04130,172.00800,240.467,6305,Robert Jemison; American physicist (1901-1967).
+Vertregt,Crater,-19.29990,171.12030,172.759,6362,Marinus; Dutch chemist (1897-1973).
+Plaskett,Crater,81.63320,176.71470,114.342,4756,John Stanley; Canadian astronomer (1865-1941).
+Rozhdestvenskiy,Crater,84.99430,-157.89240,181.151,5207,Dmitriy Sergeevich; Soviet physicist (1876-1940).
+Von Karman,Crater,-44.45050,176.24510,186.348,6440,Theodore; Hungarian-American aeronautical scientist (1881-1963).
+W  Bond,Crater,65.40520,3.51950,170.532,6466,William Cranch; American astronomer (1789-1859).
+Dorsum Oppel,Mons,19.31390,52.08690,297.618,1619,Albert; German paleontologist (1831-1865).
+Rima Archytas,Rima,53.62860,2.99850,90.182,5039,Named from nearby crater.
+Dorsum Owen,Mons,25.13940,11.09430,33.469,1620,George; British Earth scientist (1552-1613).
+Dorsa Stille,Mons,26.90790,-18.85450,66.320,1602,Hans; German Earth scientist (1876-1966).
+Dorsum Scilla,Mons,32.34420,-59.99580,107.520,1621,Agostino; Italian geologist (1639-1700).
+Rima Reaumur,Rima,-2.83830,2.46620,30.664,5078,Named from nearby crater.
+Rima Agatharchides,Rima,-20.37840,-28.56430,54.251,5037,Named from nearby crater.
+Dorsa Smirnov,Mons,26.40820,25.52940,221.784,1600,Sergei Sergeevich; Soviet Earth scientist (1895-1947).
+Dorsum Thera,Mons,24.40290,-31.42250,7.245,1623,Greek female name.
+Montes Jura,Mons,47.49350,-36.11100,420.796,4011,Named from terrestrial Jura Mountains.
+Montes Secchi,Mons,2.71720,43.17280,52.466,4016,Named from nearby crater.
+Vallis Rheita,Vallis,-42.51260,51.65400,509.071,6298,Named from nearby crater.
+Dorsa Sorby,Mons,18.64750,13.69930,76.026,1601,Henry Clifton; British Earth scientist (1826-1908).
+Vallis Schrodinger,Vallis,-66.51850,104.88080,301.715,6299,Named from nearby crater.
+Dorsum Buckland,Mons,19.43290,14.29950,369.125,1608,William; British Earth scientist (1784-1856).
+Dorsum Cushman,Mons,1.41710,49.19350,85.651,1611,Joseph Augustine; American micropaleontologist (1881-1949).
+Dorsum Gast,Mons,24.37530,8.70680,64.870,1612,"Paul Werner; American geochemist, geologist (1930-1973)."
+Dorsa Tetyaev,Mons,20.02500,64.06400,187.526,1603,Mikhail Mikhailovich; Soviet geologist (1882-1956).
+Dorsum Cayeux,Mons,0.76280,51.22040,95.135,1609,Lucien; French sedimentary petrographer (1864-1944).
+Dorsum Cloos,Mons,1.14950,90.41000,103.087,1610,Hans; German Earth scientist (1885-1951).
+Dorsum Heim,Mons,32.19610,-29.83350,146.786,1615,Albert; Swiss Earth scientist (1849-1937).
+Rima Carmen,Rima,19.95480,29.29800,15.020,5048,Spanish female name.
+Dorsum Higazy,Mons,27.93140,-17.46550,63.100,1616,Riad Abdel-Megid; Egyptian Earth scientist (1919-1967).
+Rima Ariadaeus,Rima,6.47520,13.43810,247.449,5040,Named from nearby crater.
+Rima Billy,Rima,-14.74070,-48.04070,69.821,5042,Named from nearby crater.
+Rima Messier,Rima,-0.75650,44.54540,74.218,5073,Named from nearby crater.
+Rima Zahia,Rima,25.02090,-30.45560,15.242,5089,Arabic female name.
+Vallis Alpes,Vallis,49.20880,3.63140,155.417,6290,"""Alpine Valley."""
+Vallis Baade,Vallis,-45.55330,-77.22980,206.789,6291,Named from nearby crater.
+Vallis Bohr,Vallis,10.24890,-88.86190,95.322,6292,Named from nearby crater.
+Vallis Bouvard,Vallis,-38.44970,-82.32040,287.924,6293,"Alexis; French astronomer, mathematician (1767-1843)."
+Vallis Capella,Vallis,-7.39180,35.03850,106.280,6294,Named from nearby crater.
+Vallis Inghirami,Vallis,-43.94700,-72.58970,145.084,6295,Named from nearby crater.
+Vallis Palitzsch,Vallis,-26.16350,64.63740,110.498,6296,Named from nearby crater.
+Vallis Planck,Vallis,-57.26490,126.15590,502.899,6297,Named from nearby crater.
+Vallis Christel,Vallis,24.54410,11.08140,2.100,1200,"German female name, part of Aratus CA."
+Mons Andre,Mons,5.18270,120.56030,10.517,3972,French male name.
+Dorsa Barlow,Mons,14.04390,30.56730,112.575,1589,William; British crystallographer (1845-1934).
+Rima Birt,Rima,-21.40340,-9.28110,54.183,5043,Named from nearby crater.
+Mons Agnes,Mons,18.65710,5.33310,0.000,3970,Greek female name.
+Dorsum Bucher,Mons,30.76330,-39.55030,84.651,1607,Walter Herman; American geologist (1889-1965).
+Dorsum Arduino,Mons,24.77340,-36.26520,99.732,1605,Giovanni; Italian Earth scientist (1713-1795).
+Dorsum Azara,Mons,26.86060,19.16640,103.196,1606,Felix De; Spanish Earth scientist (1746-1811).
+Rima Cleomedes,Rima,27.97760,56.51450,45.541,5050,Within crater.
+Abel,Crater,-34.62570,85.77620,137.349,12,Niels Henrik; Norwegian mathematician (1802-1829).
+Dorsa Dana,Mons,2.26230,89.59520,82.312,1593,James Dwight; American Earth scientist (1813-1895).
+Dorsum Nicol,Mons,18.32170,22.66240,43.742,1617,William; Scottish physicist (1768-1851).
+Ryder,Crater,-43.87470,143.29940,15.548,6956,"Graham; United Kingdom-born, American geologist (1949-2002)."
+Bi Sheng,Crater,78.34500,148.45870,55.271,14748,Chinese inventor (c. 990-1051).
+Dorsa Ewing,Mons,-11.06100,-38.31480,261.565,1594,William Maurice; American geophysicist (1906-1974).
+Dorsum Niggli,Mons,29.00560,-52.27790,47.752,1618,Paul; Swiss Earth scientist (1888-1953).
+Dorsa Aldrovandi,Mons,23.60590,28.65370,126.806,1585,Ulisse; Italian Earth scientist (1522-1605).
+Abbot,Crater,5.55620,54.74310,10.404,10,Charles Greeley; American astrophysicist (1872-1973).
+Abenezra,Crater,-20.99360,11.89070,43.189,14,"Abraham ben Meir Ibn Ezra; Spanish mathematician, astronomer (1092-1164/1167)."
+Rimae Repsold,Rima,50.73650,-80.45870,152.054,5136,Named from nearby crater.
+Rima Gartner,Rima,58.84450,35.76540,42.727,5063,Within crater.
+Dorsum Grabau,Mons,29.75800,-14.19120,123.689,1613,Amadeus William; American paleontologist (1870-1946).
+Dorsa Argand,Mons,28.29160,-40.33600,91.939,1587,Émile; Swiss geologist (1879-1940).
+Cai Lun,Crater,80.11660,113.66390,44.891,14749,Chinese inventor (c. 57-121).
+Abetti,Crater,20.11270,27.81570,1.599,16,Antonio; Italian astronomer (1846-1928); Giorgio; Italian astronomer (1882-1982).
+Zhang Yuzhe,Crater,-69.06990,-137.82050,38.004,14750,Chinese astronomer (1902-1986).
+Abbe,Crater,-57.57550,174.77500,63.976,9,"Ernst Karl; German optician, physicist, astronomer (1840-1905)."
+Abul Wafa,Crater,0.96260,116.63060,54.179,22,"Abū al-Wafā al-Būzajāni; Persian mathematician, astronomer (940-998)."
+Dorsa Geikie,Mons,-4.20570,52.82850,218.352,1595,Sir Archibald; Scottish geologist (1835-1924).
+Dorsum Zirkel,Mons,29.54680,-24.81870,195.217,1625,"Ferdinand; German geologist, mineralogist (1838-1912)."
+Dorsum Guettard,Mons,-9.91750,-18.26400,40.457,1614,"Jean-Etienne; French geologist, mineralogist (1715-1786)."
+Rima Cauchy,Rima,10.41510,38.07460,167.000,5049,Named from nearby crater.
+Rimae Posidonius,Rima,32.03140,29.60560,78.000,5133,Within crater.
+Vallis Schroteri,Vallis,26.15550,-51.58050,185.323,6300,Schröter's Valley.
+Vallis Snellius,Vallis,-30.92620,57.83820,640.000,6301,Named from nearby crater.
+Rimae Hase,Rima,-34.70840,67.78060,257.236,6898,Named from nearby crater.
+Dorsum Termier,Mons,11.62510,57.15320,89.645,1622,Pierre-Marie; French geologist (1859-1930).
+Dorsum Von Cotta,Mons,23.59880,11.95270,183.059,1624,Carl Bernard; German Earth scientist (1808-1879).
+Rimae Arzachel,Rima,-18.30770,-1.38320,57.000,5095,Within crater.
+Rima Agricola,Rima,29.24770,-53.42040,125.078,5038,Named from nearby Montes.
+Rupes Altai,Mons,-24.31760,23.12400,545.193,5224,Named from terrestrial Altai Mountains.
+Alfraganus,Crater,-5.42170,18.97060,20.521,181,"Al-Fargani, Abu'l-'Abbās Ahmad Ibn Muhammad Ibn Kathīr; Persian astronomer (unkn-c. 840)."
+Rima Rudolf,Rima,19.70950,29.62490,8.288,5077,German male name.
+Dorsa Lister,Mons,19.76250,23.51920,180.087,1597,"Martin; British stratigrapher, zoologist (1639-1712)."
+Dorsa Mawson,Mons,-7.77480,52.48340,142.714,1598,Douglas; English-Australian Antarctic explorer (1882-1958).
+Dorsa Rubey,Mons,-9.87910,-42.36240,100.639,1599,William Walden; American geologist (1898-1974).
+Rima Schroter,Rima,1.27520,-6.24610,27.245,5079,Named from nearby crater.
+Rima Artsimovich,Rima,26.66320,-38.64570,68.058,5041,Named from nearby crater.
+Rima Bradley,Rima,24.17360,-0.60390,133.763,5044,Named from nearby Mons.
+Rima Draper,Rima,17.36910,-25.36720,244.159,5056,Named from nearby crater.
+Rima Brayley,Rima,22.29780,-36.35280,327.263,5045,Named from nearby crater.
+Rima Calippus,Rima,37.03160,12.65970,40.000,5046,Named from nearby crater.
+Rima Cardanus,Rima,11.31750,-71.13750,221.928,5047,Named from nearby crater.
+Rima Cleopatra,Rima,30.03150,-53.80070,14.661,5051,Greek female name.
+Rima Conon,Rima,18.69210,1.85300,37.319,5052,Named from nearby crater.
+Rima Dawes,Rima,17.57760,26.63040,15.000,5053,Named from nearby crater.
+Rimae Apollonius,Rima,4.38810,54.33060,89.638,5092,Named from nearby crater.
+Rima Delisle,Rima,30.87300,-32.34820,57.598,5054,Named from nearby crater.
+Rimae Palmieri,Rima,-27.83460,-47.17000,27.127,5126,Named from nearby crater.
+Rimae Gutenberg,Rima,-4.42210,36.41860,223.000,5111,Named from nearby crater.
+Aloha,Crater,29.79260,-53.87960,2.548,199,Hawaiian female first name.
+Rupes Liebig,Mons,-25.13700,-45.92330,144.783,5228,Named from nearby crater.
+Rupes Mercator,Mons,-30.20750,-22.84250,132.403,5229,Named from nearby crater.
+Rupes Recta,Mons,-21.67480,-7.70190,115.948,5230,"Latin for ""straight cliff"" (the straight wall)."
+Rima Hadley,Rima,25.71590,3.14670,116.086,5064,Named from nearby Mountain (Mons Hadley).
+Rima Diophantus,Rima,28.70380,-33.67340,201.505,5055,Named from nearby crater.
+Rimae Menelaus,Rima,17.10470,17.77240,87.000,5123,Named from nearby crater.
+Rima Marius,Rima,16.37230,-49.54180,283.540,5072,Named from nearby crater.
+Rima Hansteen,Rima,-12.08820,-52.99220,30.894,5065,Named from nearby crater.
+Rima Hesiodus,Rima,-30.53960,-21.84930,251.460,5066,Named from nearby crater.
+Rimae Hevelius,Rima,0.80910,-66.37660,180.000,5113,Named from nearby crater.
+Alhazen,Crater,15.91480,71.82790,34.648,183,Abū Ali Al-Hasan Ibn Al Haitham; Iraqi mathematician (987-1038).
+Rima Mairan,Rima,38.27890,-46.82730,120.511,5070,Named from nearby crater.
+Rima Marcello,Rima,18.58950,27.73890,3.951,5071,Italian male name.
+Rimae Maupertuis,Rima,51.23720,-22.82100,50.000,5122,Named from nearby crater.
+Rima Galilaei,Rima,12.90810,-59.20390,185.877,5061,Named from nearby crater.
+Aliacensis,Crater,-30.59520,5.13080,79.647,185,"D'Ailly, Pierre; French geographer (1350-1420)."
+Rupes Boris,Mons,30.67380,-33.59940,8.583,5225,Named from nearby crater.
+Rupes Cauchy,Mons,9.31090,37.07590,169.845,5226,Named from nearby crater.
+Almanon,Crater,-16.84500,15.13510,47.758,196,Abdalla Al Mamun; Persian astronomer (786-833).
+Rima Krieger,Rima,29.29380,-46.26260,22.623,5069,Named from nearby crater.
+Alpetragius,Crater,-16.04800,-4.51040,40.023,202,"Al-Bitrūjī Al-Ishbīlī, Abū Ishāq; Spanish astronomer (unkn-c. 1100)."
+Alphonsus,Crater,-13.38790,-2.84630,110.540,206,Alfonso X (El Sabio); Spanish astronomer (1221-1284).
+Rimae Alphonsus,Rima,-13.40320,-1.94280,87.000,5091,Within crater of same name.
+Rupes Kelvin,Mons,-28.02810,-33.17380,85.915,5227,Named from nearby promontorium.
+Alter,Crater,18.74010,-107.79690,64.733,208,"Dinsmore; American astronomer, meteorologist (1888-1968)."
+Rima Euler,Rima,21.08420,-30.31210,104.972,5057,Named from nearby crater.
+Rima Flammarion,Rima,-2.38420,-4.67320,49.747,5058,Named from nearby crater.
+Rima Furnerius,Rima,-35.29500,61.17170,65.854,5059,Within crater.
+Rima G  Bond,Rima,32.85780,35.25090,166.846,5060,Named from nearby crater.
+Rima Hyginus,Rima,7.61640,6.77460,203.960,5067,Named from nearby crater.
+Rima Jansen,Rima,14.49510,29.51150,45.123,5068,Named from nearby crater.
+Rima Gay Lussac,Rima,13.17720,-22.32730,40.037,5062,Named from nearby crater.
+Artemis,Crater,25.03260,-25.35520,2.282,399,Greek female first name.
+Rima T  Mayer,Rima,13.25840,-31.37090,67.807,5085,Named from nearby crater.
+Rima Vladimir,Rima,25.19570,-0.75390,10.505,5086,Slavic male name.
+Artem ev,Crater,10.39530,-145.22220,66.391,402,Vladimir Andreevich; Soviet rocket scientist (1885-1962).
+Rupes Toscanelli,Mons,26.97080,-47.53460,50.137,5232,Named from nearby crater.
+Rima Milichius,Rima,8.02940,-32.86540,140.724,5074,Named from nearby crater.
+Rima Oppolzer,Rima,-1.53380,1.27570,94.200,5075,Named from nearby crater.
+Rima Reiko,Rima,18.55240,27.71060,4.293,5076,Japanese female name.
+Rimae Doppelmayer,Rima,-26.23450,-44.52930,7.799,5104,Named from nearby crater.
+Rimae Focas,Rima,-27.68030,-97.54150,61.000,5105,Named from nearby crater.
+Banting,Crater,26.58140,16.42840,5.150,597,Sir Frederick Grant; Canadian doctor; Nobel laureate (1891-1941).
+Rima Wan Yu,Rima,19.98170,-31.43320,13.719,5087,Chinese female name.
+Rimae de Gasparis,Rima,-24.98740,-50.30340,46.655,5103,Named from nearby crater.
+Rimae Sirsalis,Rima,-15.00530,-61.35640,405.000,5141,Named from nearby crater.
+Rimae Fresnel,Rima,28.11160,3.72770,75.000,5106,Named from nearby promontorium.
+Rimae Aristarchus,Rima,27.52330,-47.24830,175.000,5094,Named from nearby crater.
+Rimae Boscovich,Rima,9.87110,11.26530,32.000,5098,Within crater.
+Mons Ardeshir,Mons,5.02590,121.04170,7.101,3973,Persian male name.
+Rimae Mersenius,Rima,-20.69440,-46.52880,240.000,5124,Named for nearby crater.
+Ameghino,Crater,3.29950,57.03700,9.196,223,Fiorino (or Florentino); Argentine paleontologist and anthropologist (1854-1911).
+Rimae Archimedes,Rima,26.33590,-4.52820,215.000,5093,Named from nearby crater.
+Rimae Atlas,Rima,46.81900,44.41770,46.800,5096,Within crater.
+Rimae Gassendi,Rima,-17.47060,-39.87060,70.000,5107,Within crater.
+Amici,Crater,-10.06200,-172.22700,52.033,232,"Giovanni Battista; Italian astronomer, optician (1786-1863)."
+Ammonius,Crater,-8.52090,-0.82600,8.552,236,Greek philosopher (unkn.-c. A.D. 517-526).
+Rimae Bode,Rima,9.54230,-3.22200,233.000,5097,Named from nearby crater.
+Barkla,Crater,-10.66800,67.21870,40.898,606,Charles Glover; British physicist; Nobel laureate (1877-1944).
+Ball,Crater,-35.92280,-8.39420,40.311,579,William; British astronomer (unkn-1690).
+Rimae Gerard,Rima,45.53960,-84.36110,110.000,5108,Named from nearby crater.
+Balmer,Crater,-20.27150,70.22470,136.296,580,"Johann Jakob; Swiss mathematician, physician (1825-1898)."
+Rimae Burg,Rima,44.70470,25.27420,98.000,5099,Named from nearby crater.
+Rimae Chacornac,Rima,29.00990,31.24170,100.000,5100,Named from nearby crater.
+Banachiewicz,Crater,5.27700,80.00970,99.094,592,"Tadeusz; Polish astronomer, mathematician (1882-1954)."
+Bancroft,Crater,28.06590,-6.43390,12.498,594,Wilder Dwight; American chemist (1867-1953).
+Rimae Daniell,Rima,37.52930,24.32770,140.248,5101,Named from nearby crater.
+Barbier,Crater,-23.85030,157.93370,65.377,605,Daniel; French astronomer (1907-1965).
+Rima Suess,Rima,6.62200,-47.14040,156.388,5083,Named from nearby crater.
+Rima Yangel,Rima,16.62420,4.79350,30.395,5088,Named from nearby crater.
+Rima Sharp,Rima,46.01820,-50.36120,276.668,5080,Named from nearby crater.
+Rima Sheepshanks,Rima,58.27550,23.68850,157.492,5081,Named from nearby crater.
+Rimae Goclenius,Rima,-7.83530,42.87940,190.000,5109,Named from nearby crater.
+Rimae Grimaldi,Rima,-6.18170,-63.89780,162.000,5110,Named from nearby crater.
+Louville,Crater,44.12480,-46.03950,34.813,3486,"Jacques D'Allonville, Chevalier de Louville; French astronomer, mathematician (1671-1732)."
+Arago,Crater,6.14870,21.42610,25.509,337,Dominique Francois Jean; French astronomer (1786-1853).
+Aratus,Crater,23.57930,4.50520,10.233,344,Aratus of Soli; Greek astronomer (c. 310-240/239 B.C.).
+Rimae Darwin,Rima,-19.84160,-66.65620,170.000,5102,Named from nearby crater.
+Rimae Parry,Rima,-8.06710,-16.51800,210.000,5127,Named from nearby crater.
+Archimedes,Crater,29.71720,-3.99310,81.042,350,"Greek physicist, mathematician (c. 287-212 B.C.)."
+Rimae Herigonius,Rima,-13.92160,-36.75290,180.000,5112,Named from nearby crater.
+Rimae Janssen,Rima,-45.79880,39.26040,120.000,5116,Within crater.
+Rimae Pitatus,Rima,-29.83520,-13.62340,90.000,5130,Within crater.
+Archytas,Crater,58.86620,4.99250,31.950,351,Greek mathematician (428-347 B.C. ?).
+Barnard,Crater,-29.78830,85.94890,115.735,608,Edward Emerson; American astronomer (1857-1923).
+Barocius,Crater,-44.97910,16.80580,82.724,613,Francesco; Italian mathematician (1537-1604).
+Rimae Petavius,Rima,-25.23400,60.48370,110.000,5128,Within crater.
+Liouville,Crater,2.72780,73.56590,16.121,3416,Joseph; French mathematician (1809-1882).
+Barringer,Crater,-28.21810,-150.43060,66.893,616,"Daniel Moreau; American engineer, geologist (1860-1929)."
+Rimae Kopff,Rima,-14.68130,-88.10480,250.000,5117,Named from nearby crater.
+Rimae Littrow,Rima,22.46780,30.47360,165.000,5119,Named from nearby crater.
+Rimae Maclear,Rima,12.23080,19.89900,94.000,5120,Named from nearby crater.
+Rimae Maestlin,Rima,2.88020,-40.48280,71.000,5121,Named from nearby crater.
+Rimae Plinius,Rima,17.05080,23.14150,100.000,5132,Named from nearby crater.
+Mare Humboldtianum,Mare,56.92210,81.54280,230.782,3676,"Humboldt, Alexander von; German natural historian (1769-1859)."
+Bartels,Crater,24.50650,-89.84520,54.951,621,Julius; German geophysicist (1899-1964).
+Bouguer,Crater,52.32240,-35.82280,22.235,839,Pierre; French hydrographer (1698-1758).
+Rimae Opelt,Rima,-13.64320,-18.13820,55.000,5125,Named from nearby crater.
+Rimae Sulpicius Gallus,Rima,20.65400,9.99130,80.000,5143,Named from nearby crater.
+Mons Vitruvius,Mons,19.33350,30.73530,44.278,3997,Named from nearby crater.
+Barrow,Crater,71.28440,7.58600,93.821,617,Isaac; British mathematician (1630-1677).
+Rimae Hippalus,Rima,-25.59760,-29.35710,266.000,5114,Named from nearby crater.
+Rimae Hypatia,Rima,-0.33990,22.77690,200.000,5115,Named from nearby crater.
+Bonpland,Crater,-8.37550,-17.33410,59.245,817,Aimé-Jacques-Alexandre; French botanist (1773-1858).
+Rimae Plato,Rima,50.87910,-3.01510,180.000,5131,Named from nearby crater.
+Mare Marginis,Mare,12.70190,86.51530,357.632,3681,"""Sea of the Edge."""
+Mons Argaeus,Mons,19.33090,29.00680,61.476,3974,Named from peak in Asia Minor (now Erciyas Dagi).
+Boss,Crater,45.74800,88.67990,50.200,836,Lewis; American astronomer (1846-1912).
+Rimae Pettit,Rima,-25.21890,-93.62960,320.000,5129,Named from nearby crater.
+Rimae Ramsden,Rima,-32.92790,-31.32180,100.000,5135,Named from nearby crater.
+Argelander,Crater,-16.54930,5.80110,33.716,363,Friedrich Wilhelm August; German astronomer (1799-1875).
+Ariadaeus,Crater,4.55490,17.27630,10.401,373,Philip III of Macedonia; chronologer (c. 358-317 B.C.).
+Palus Epidemiarum,Mare,-31.99590,-27.54330,300.384,4565,"""Marsh of Epidemics."""
+Aristarchus,Crater,23.72990,-47.49010,39.994,380,Greek astronomer (310-230 B.C. ?).
+Mare Fecunditatis,Mare,-7.83500,53.66910,840.354,3673,"""Sea of Fecundity."""
+Aldrin,Crater,1.40590,22.08990,2.801,172,"Edwin Eugene, Jr. (""Buzz""); American astronaut (1930-Live)."
+Alan,Crater,-10.93310,-6.17090,1.435,156,Irish male name.
+Aristoteles,Crater,50.24300,17.32000,87.567,382,"Greek astronomer, philosopher (383-322 B.C.)."
+Rimae Taruntius,Rima,5.82580,46.82760,35.000,5144,Within crater.
+Rimae Theaetetus,Rima,33.03510,5.86650,53.000,5145,Named from nearby crater.
+Armstrong,Crater,1.35350,24.94370,4.214,386,Neil Alden; American astronaut (1930-2012).
+Rimae Zupus,Rima,-15.46370,-53.76080,130.000,5148,Named from nearby crater.
+Aristillus,Crater,33.88080,1.20750,54.371,381,Greek astronomer (fl. c. 280 B.C.).
+Arminski,Crater,-16.36280,154.21620,26.760,385,Franciszek; Polish astronomer (1789-1848). (Spelling changed from Armínski.)
+Alekhin,Crater,-67.94400,-131.85240,74.817,174,"Nikolaj Pavlovich; Soviet rocket designer, engineer (1913-1964)."
+Rimae Ritter,Rima,3.50100,17.96780,75.000,5138,Named from nearby crater.
+Rimae Romer,Rima,26.98340,34.86330,112.000,5139,Named from nearby crater.
+Rimae Secchi,Rima,0.99270,44.08320,35.000,5140,Named from nearby crater.
+Rimae Triesnecker,Rima,5.10420,4.83290,200.000,5146,Named from nearby crater.
+Rimae Vasco da Gama,Rima,11.54570,-84.03340,10.394,5147,Named from nearby crater.
+Alexander,Crater,40.25150,13.69320,94.803,177,"Alexander the Great, of Macedon; Greek geographer (356-323 B.C.)."
+Rimae Prinz,Rima,27.04520,-43.50590,10.949,5134,Named from nearby crater.
+Rimae Riccioli,Rima,-1.51520,-73.07100,250.000,5137,Named from nearby crater.
+Abulfeda,Crater,-13.86510,13.91030,62.235,23,Ismail Ibn Abū al-Fidā; Syrian geographer (1273-1331).
+Acosta,Crater,-5.64530,60.13950,13.062,40,"Cristobal; Portuguese doctor, natural historian (1515-1580)."
+Adams,Crater,-31.89160,68.38690,63.270,47,John Couch; British astronomer (1819-1892); Charles Hitchcock; American astronomer (1868-1951); Walter Sydney; American astronomer (1876-1956).
+Landsteiner,Crater,31.29830,-14.78970,6.111,3267,Karl; Austrian-American pathologist; Nobel laureate (1868-1943).
+Agatharchides,Crater,-19.85370,-31.11460,51.983,82,Agatharchides of Cnidos; Greek geographer (c. 116 B.C.).
+Agrippa,Crater,4.09640,10.47410,43.747,92,Greek astronomer (unkn-fl. A.D. 92).
+Airy,Crater,-18.14160,5.61490,38.900,113,George Biddell; British astronomer (1801-1892).
+Mare Humorum,Mare,-24.47850,-38.57160,419.669,3677,"""Sea of Moisture."""
+Al Bakri,Crater,14.33540,20.24510,12.212,145,Abū Ubayd Abdallāh Ibn abd al-Azīz Ibn Muhammad; Spanish-Arab geographer (1010-1094).
+Albategnius,Crater,-11.24000,4.00920,130.840,162,"Muhammed Ben Geber Al-Battānī; Arab astronomer, mathematician (c. 858-929)."
+Aitken,Crater,-16.44300,172.95830,129.693,119,Robert Grant; American astronomer (1864-1951).
+Akis,Crater,20.01090,-31.75940,2.282,133,Greek female name.
+Al Khwarizmi,Crater,7.02190,107.00620,56.253,149,Abū Ja'far Muhammad Ibn Mūsā; Iraqi mathematician (unkn-after 847).
+Al Marrakushi,Crater,-10.44670,55.77030,8.565,150,"Abū `Ali al-Hasan Ibn `Ali al-Marrakushi; Moroccan astronomer, mathematician (fl. c. A.D. 1281/1282)."
+Al Biruni,Crater,18.07130,92.61620,80.410,146,"Abū ar-Rayhān Muhammad ibn Ahmad al-Birūnī; Persian astronomer, mathematician, geographer (973-1048)."
+Boris,Crater,30.53390,-33.50070,1.726,826,Russian male name.
+Alden,Crater,-23.50840,111.11410,111.437,170,Harold Lee; American astronomer (1890-1964).
+Arnold,Crater,66.98460,35.82860,93.133,387,Christoph; German astronomer (1650-1695).
+Krogh,Crater,9.41270,65.68910,19.172,3124,"Schack August Steenberg; Danish zoologist, physiologist; Nobel laureate (1874-1949)."
+Arrhenius,Crater,-55.58370,-91.45370,40.930,391,Svante August; Swedish chemist; Nobel laureate (1859-1927).
+Alder,Crater,-48.62550,-177.88370,82.123,171,Kurt; German organic chemist; Nobel laureate (1902-1958).
+Mons Hadley Delta,Mons,25.72300,3.70650,17.241,3984,Named from nearby mountain (Mons Hadley).
+Artamonov,Crater,25.43870,103.78530,62.446,398,Nikolaj N.; Soviet rocket scientist (1906-1965).
+Amontons,Crater,-5.33720,46.77790,2.467,240,Guillaume; French physicist (1663-1705).
+Andronov,Crater,-22.68070,146.10820,16.567,265,Aleksandr Aleksandrovich; Soviet physicist (1901-1952).
+Amundsen,Crater,-84.43980,83.06910,103.395,247,Roald Engelbregt Gravning; Norwegian explorer (1872-1928).
+Anaximander,Crater,66.96710,-51.44170,68.711,254,Greek astronomer (c. 611-547 B.C.).
+Mare Moscoviense,Mare,27.28160,148.12250,275.570,3682,"""Sea of Muscovy."""
+Anaxagoras,Crater,73.48100,-10.17120,51.896,252,Greek astronomer (500-428 B.C.).
+Ango,Crater,20.47750,-32.33800,0.871,269,African male name.
+Anaximenes,Crater,72.48500,-44.98250,81.117,255,Greek astronomer (585-528 B.C.).
+Anders,Crater,-41.31460,-143.30100,41.326,259,William Alison; American astronaut (1933-Live).
+Mare Nectaris,Mare,-15.18520,34.60210,339.387,3683,"""Sea of Nectar."""
+Anderson,Crater,15.49930,170.79420,105.328,260,John August; American astronomer (1876-1959).
+Andersson,Crater,-49.94980,-95.46280,13.420,261,Leif Erland; American astronomer (1943-1979).
+Mare Serenitatis,Mare,27.28790,18.35960,674.278,3686,"""Sea of Serenity."""
+Andel,Crater,-10.41410,12.38350,32.931,267,Karel; Czechoslovakian astronomer (1884-1948).
+Mare Smythii,Mare,-1.70880,87.04950,373.965,3689,"Smyth, William Henry; British astronomer (1788-1865)."
+Mons Wolff,Mons,16.87910,-6.80140,32.866,3998,"Christian, Baron von; German philosopher (1679-1754)."
+Mont Blanc,Mons,45.41300,0.44030,21.568,4000,Named for terrestrial mountain in Alps.
+Angstrom,Crater,29.89570,-41.66740,9.550,272,Anders Jonas; Swedish physicist (1814-1874).
+Ann,Crater,25.10940,-0.05400,2.119,280,Hebrew female name.
+Annegrit,Crater,29.43090,-25.63650,1.286,283,German female name.
+Ansgarius,Crater,-12.92350,79.72310,91.419,289,St. Ansgar; German theologian (801-864).
+Asada,Crater,7.24660,49.90180,12.373,413,Goryu; Japanese astronomer (1734-1799).
+Anville,Crater,1.84280,49.50800,10.257,307,Jean-Baptiste Bourguignon; French cartographer (1697-1782).
+Antoniadi,Crater,-69.30260,-173.05850,137.917,296,Eugène Michael; Turkish-born French astronomer (1870-1944).
+Apianus,Crater,-26.96250,7.86820,63.440,320,"Bienewitz, Peter; German mathematician, astronomer (1495-1552)."
+Apollo,Crater,-35.68740,-151.47770,524.232,326,Named to honor Apollo missions.
+Anuchin,Crater,-48.85300,101.65970,62.140,304,Dimitrii Nikolaevich; Russian geographer (1843-1923).
+Apollonius,Crater,4.50530,60.96480,50.661,328,Apollonius of Perga; Greek mathematician (c. 262-190 B.C.).
+Tucker,Crater,-5.61980,88.20910,6.781,6123,Richard Hawley; American astronomer (1859-1952).
+Appleton,Crater,37.04650,158.16890,64.591,330,Sir Edward Victor; British physicist; Nobel laureate (1892-1965).
+Artsimovich,Crater,27.61160,-36.62810,7.960,405,Lev Andreevich; Soviet physicist (1909-1973).
+Montes Recti,Mons,48.29570,-19.72390,83.238,4013,"Latin for ""straight range."""
+Aryabhata,Crater,6.20280,35.17330,21.890,411,"Aryabhata I; Indian astronomer, mathematician (476-c.550)."
+Arzachel,Crater,-18.26430,-1.93040,96.988,412,Al-Zarqālī; Spanish-Arabic astronomer (died 1100).
+Montes Carpatus,Mons,14.56770,-23.62450,333.592,4006,Named from terrestrial Carpathians.
+Asclepi,Crater,-55.18990,25.52310,40.563,414,Giuseppe Maria; Italian astronomer (1706-1776).
+Ashbrook,Crater,-81.10430,-110.57500,157.680,422,Joseph; American astronomer (1918-1980).
+Montes Caucasus,Mons,37.51880,9.93110,443.505,4007,Named from terrestrial Caucasus Mountains.
+Auwers,Crater,14.99680,17.11840,19.642,495,Georg Friedrich Julius Arthur; German astronomer (1838-1915).
+Aston,Crater,32.76580,-87.68480,44.479,440,"Francis William; British chemist, physicist; Nobel laureate (1877-1945)."
+Yoshi,Crater,24.56150,10.99230,0.504,6673,Japanese male name.
+Atlas,Crater,46.74030,44.38160,88.116,458,Mythological Greek Titan.
+Galilaei,Crater,10.48040,-62.83250,15.986,2074,"Galileo; Italian astronomer, physicist (1564-1642)."
+Atwood,Crater,-5.87700,57.77500,28.644,466,"George; British mathematician, physicist (1746-1807)."
+Autolycus,Crater,30.67570,1.48580,38.879,493,Autolycus of Pitane; Greek astronomer (fl. c. 310 B.C.).
+Zasyadko,Crater,3.95520,94.18830,10.267,6706,"Alexander Dmitrievich; Russian rocketry scientist, inventor (1779-1837)."
+Auzout,Crater,10.20780,64.00920,32.921,497,"Adrien; French astronomer, physicist (1622-1691)."
+Avery,Crater,-1.31720,81.36670,10.730,507,Oswald Theodore; Canadian doctor (1877-1955).
+Avicenna,Crater,39.62540,-97.27680,72.988,509,Abu Ali Al-Hussein Ibn Abdallah; Persian doctor (980-1037).
+Borel,Crater,22.37350,26.42410,4.662,824,Félix Édouard Émile; French mathematician (1871-1956).
+Avogadro,Crater,63.21380,165.36450,129.840,510,Amedeo (Conte Di Quarengna); Italian physicist (1776-1856).
+Azophi,Crater,-22.19300,12.69580,47.541,524,"Al-Sufi, Abderrahman; Persian astronomer (903-986)."
+Baade,Crater,-44.74960,-82.03460,57.851,529,Wilhelm Heinrich Walter; American astronomer (1893-1960).
+Babakin,Crater,-20.81260,123.26350,19.153,531,Georgii Nikolaevich; Soviet space scientist (1914-1971).
+Babbage,Crater,59.56230,-57.38310,146.558,533,Charles; British mathematician (1792-1871).
+Babcock,Crater,4.13430,94.13570,95.277,535,"Harold Delos; American astronomer, physicist (1882-1968)."
+Back,Crater,1.19640,80.66800,34.633,541,Ernst Emil Alexander; German physicist (1881-1959).
+Backlund,Crater,-16.21700,103.34660,75.462,542,Jöns Oskar; Russian astronomer (1846-1916).
+Baco,Crater,-51.04410,19.09640,65.308,543,"Bacon, Roger; British natural philosopher, optician (c. 1214-c. 1294)."
+Baillaud,Crater,74.60780,37.35170,89.439,560,(Édouard) Benjamin; French astronomer (1848-1934).
+Bailly,Crater,-66.82150,-68.89540,300.565,561,Jean Sylvain; French astronomer (1736-1793).
+Baily,Crater,49.77980,30.55820,25.676,562,Francis; British astronomer (1774-1844).
+Balandin,Crater,-18.94190,152.58360,11.806,569,Aleksey Aleksandrovich; Soviet chemist (1898-1967).
+Balboa,Crater,19.23670,-83.30800,69.195,570,Vasco Nuñez de; Spanish explorer (1475-1519).
+Baldet,Crater,-53.31990,-151.95980,55.759,574,Fernand; French astronomer (1885-1964).
+Boole,Crater,63.78850,-87.28540,61.337,818,George; British mathematician (1815-1864).
+Borda,Crater,-25.19520,46.52260,45.402,820,Jean Charles de; French astronomer (1733-1799).
+Gardner,Crater,17.74740,33.81330,17.617,2104,Irvine Clifton; American physicist (1889-1972).
+Borman,Crater,-39.06270,-148.25160,50.723,827,"Frank; American astronaut, engineer (1928-Live)."
+Glauber,Crater,11.31720,142.66600,15.244,2184,Johann Rudolph; German chemist (c. 1603-1670).
+Golitsyn,Crater,-25.19870,-105.19620,35.465,2214,Boris Borisovich; Russian physicist (1862-1916).
+Born,Crater,-6.05260,66.82740,15.067,828,Max; German physicist (1882-1970).
+Jerik,Crater,18.52790,27.63120,0.626,2822,Scandinavian male name.
+Boscovich,Crater,9.71090,11.01110,41.529,831,Rudjer J.; Italian physicist (1711-1787).
+Jomo,Crater,24.40560,2.44430,7.356,2842,African male name.
+Bayer,Crater,-51.62070,-35.14470,48.514,646,Johann; German astronomer (1572-1625).
+Beals,Crater,37.10900,86.57850,52.609,651,Carlyle Smith; Canadian astronomer (1899-1979).
+Bose,Crater,-53.95300,-169.36060,92.553,832,"Jagadis Chandra; Indian botanist, physicist (1858-1937)."
+Bawa,Crater,-25.27700,102.55860,1.571,644,African male name.
+Beaumont,Crater,-18.08070,28.82290,50.686,653,Jean-Baptiste-Armand-Louis-Léonce Élie de; French geologist (1798-1874).
+Behaim,Crater,-16.60560,79.40510,56.211,662,"Martin; German navigator, cartographer (1459-1507)."
+Beer,Crater,27.07460,-9.10170,9.059,658,Wilhelm; German astronomer (1797-1850).
+Beketov,Crater,16.23090,29.17690,8.297,666,Nikolai Nikolaevich; Russian chemist (1827-1911).
+Jose,Crater,-12.67530,-1.66400,1.217,2846,Spanish male name.
+Becquerel,Crater,40.79450,129.50130,62.857,654,Antoine-Henri; French physicist; Nobel laureate (1852-1908).
+Fairouz,Crater,-26.06860,102.94670,2.865,1901,Arab female name.
+Beijerinck,Crater,-13.40160,151.83750,76.766,664,Martinus Willem; Dutch botanist (1851-1931).
+Das,Crater,-26.49040,-137.04990,35.947,1421,Amil Kumar; Indian astronomer (1902-1961).
+Bell,Crater,21.97820,-96.53180,86.334,672,Alexander Graham; Scottish-American inventor (1847-1922).
+Chadwick,Crater,-52.85200,-101.34240,29.742,1118,Sir James; British physicist (1891-1974).
+Bellinsgauzen  Bellingshausen,Crater,-60.71630,-164.84930,63.229,674,Faddei Faddeevich; Russian explorer (1778-1852).
+Bellot,Crater,-12.47600,48.19450,17.496,677,Joseph Rene; French explorer (1826-1853).
+Belopol skiy,Crater,-17.25080,-128.23400,61.904,679,Aristarch Apollonovich; Russian astronomer (1854-1934).
+Belkovich,Crater,61.52780,90.14700,215.080,684,Igor V.; Soviet astronomer (1904-1949).
+Belyaev,Crater,23.09640,143.11110,55.904,682,Pavel Ivanovich; Soviet cosmonaut (1925-1970).
+Benedict,Crater,4.34920,141.53640,13.832,689,"Francis Gano; American chemist, physiologist (1870-1957)."
+Bergman,Crater,6.97310,137.48960,22.507,700,"Torbern Olof; Swedish chemist, mineralogist, astronomer (1735-1784)."
+Bergstrand,Crater,-18.72460,176.44050,42.982,701,Carl Östen Emanuel; Swedish astronomer (1873-1948).
+Berkner,Crater,25.12590,-105.23570,87.616,702,Lloyd Viel; American geophysicist (1905-1967).
+Berlage,Crater,-63.04140,-163.60830,93.747,703,"Hendrik Petrus; Dutch geophysicist, meteorologist (1896-1968)."
+Bernoulli,Crater,34.92950,60.61240,47.300,709,Jacques; Swiss mathematician (1654-1705); Jean; Swiss mathematician (1667-1748). (Spelling changed from Bernouilli.)
+Boethius,Crater,5.56900,72.33400,11.166,793,Anicius Manlius Severinus; Roman scholar(c. A.D. 470-524).
+Berosus,Crater,33.49560,69.99220,75.237,710,Berosus the Chaldean; Babylonian astronomer (unkn-c. 250 B.C.).
+Bessel,Crater,21.73420,17.92040,15.563,720,Friedrich Wilhelm; German astronomer (1784-1846).
+Bettinus,Crater,-63.39690,-45.16020,71.784,724,"Mario; Italian mathematician, astronomer (1582-1657)."
+Berzelius,Crater,36.55180,50.95480,48.530,716,Jöns Jacob; Swedish chemist (1779-1848).
+Bessarion,Crater,14.85100,-37.30750,9.840,719,John; Greek scholar (1403-1472).
+Becvar,Crater,-2.57400,125.07330,66.620,727,Antonin; Czechoslovakian astronomer (1901-1965).
+Bianchini,Crater,48.78140,-34.37390,37.589,734,Francesco; Italian astronomer (1662-1729).
+Bhabha,Crater,-55.49710,-165.31180,70.255,728,Homi Jehangir; Indian physicist (1909-1966).
+Bingham,Crater,8.01630,115.05430,34.987,749,Hiram; American explorer (1875-1956).
+Biela,Crater,-54.99150,51.62850,77.029,739,Wilhelm von; Austrian astronomer (1782-1856).
+Bilharz,Crater,-5.82780,56.34380,44.553,745,"Theodor; German doctor, zoologist (1825-1862)."
+Billy,Crater,-13.83240,-50.23820,45.571,747,Jacques de; French mathematician (1602-1679).
+Biot,Crater,-22.70030,51.07980,13.009,750,Jean-Baptiste; French astronomer (1774-1862).
+Birkhoff,Crater,58.45410,-145.65190,329.812,753,George David; American mathematician (1884-1944).
+Bombelli,Crater,5.28000,56.18690,9.723,808,Rafael; Italian mathematician (1526-1572).
+Birkeland,Crater,-30.16610,174.00970,81.639,752,Olaf Kristian; Norwegian physicist (1867-1917).
+Lick,Crater,12.35590,52.84340,31.627,3394,James; American benefactor (1796-1876).
+Birmingham,Crater,65.12380,-10.69790,89.917,754,John; Irish astronomer (1816-1884).
+Birt,Crater,-22.36360,-8.59230,15.807,755,William R.; British selenographer (1804-1881).
+Bjerknes,Crater,-38.49520,113.68850,48.179,759,Vilhelm Friman Koren; Norwegian physicist (1862-1951).
+Black,Crater,-9.19590,80.39490,19.462,762,Joseph; French chemist (1728-1799).
+Blackett,Crater,-37.54930,-115.83570,145.305,764,Patrick Maynard Stuart; British physicist; Nobel laureate (1897-1974).
+Blagg,Crater,1.21890,1.46390,4.971,765,Mary Adela; British astronomer (1858-1944).
+Blancanus,Crater,-63.76970,-21.62990,105.822,767,"Biancani, Giuseppe; Italian mathematician, astronomer (1566-1624)."
+Blanchard,Crater,-58.24800,-93.49580,37.459,768,Jean-Pierre-François; French aeronaut (1753-1809).
+Blanchinus,Crater,-25.31560,2.44390,59.901,770,"Bianchini, Giovanni; Italian astronomer (unkn-fl. 1458)."
+Blazhko,Crater,31.36850,-147.86340,51.112,773,Sergei Nikolaevich; Soviet astronomer (1870-1956).
+Bliss,Crater,53.04330,-13.77930,22.850,776,Nathaniel; English Astronomer Royal (1700-1764).
+Bobillier,Crater,19.63110,15.43540,6.044,786,Étienne; French geometer (1798-1840).
+Burbidge,Crater,-86.35000,48.60000,21.000,16250,E. Margaret; British-American observational astronomer and astrophysicist (1919-2020).
+Bobone,Crater,26.70140,-132.11650,32.144,787,Jorge; Argentinean astronomer (1901-1958).
+Bode,Crater,6.71010,-2.45210,17.796,790,Johann Elert; German astronomer (1747-1826).
+Boguslawsky,Crater,-72.90120,43.25720,94.586,796,Palm Heinrich Ludwig von; German astronomer (1789-1851).
+Bohnenberger,Crater,-16.23770,40.05560,31.739,797,Johann Gottlieb Friedrich Von; German astronomer (1765-1831).
+Bohr,Crater,12.70630,-86.52410,70.071,798,Niels Henrik David; Danish physicist; Nobel laureate (1885-1962).
+Bok,Crater,-20.25960,-171.58290,43.028,800,"Priscilla Fairfield; American astronomer (1896-1975), Bart Jan; Dutch-American astronomer (1906-1983)."
+Boltzmann,Crater,-74.82290,-90.40690,72.314,805,Ludwig Eduard; Austrian physicist (1844-1906).
+Bolyai,Crater,-33.85190,126.12100,102.220,806,Janos; Hungarian mathematician (1802-1860).
+Bondarenko,Crater,-17.24430,136.88960,28.259,813,Valentin Vasilyevich; Soviet student-cosmonaut (1937-1961).
+Boussingault,Crater,-70.20630,53.73420,127.609,844,Jean Baptiste Dieudonne; French chemist (1802-1887).
+Floss,Crater,-84.28000,42.27000,9.000,16251,Christine; American cosmochemist (1961-2018).
+Bowditch,Crater,-24.96620,103.06600,43.040,846,"Nathaniel; American astronomer, mathematician (1773-1848)."
+Bowen,Crater,17.62810,9.09800,8.091,847,Ira Sprague; American astronomer (1898-1973).
+Boyle,Crater,-53.28820,177.89350,57.127,851,"Robert; British natural philosopher, chemist (1627-1691)."
+Dag,Crater,18.70980,5.26220,0.358,1385,Scandinavian male name.
+Brackett,Crater,17.83990,23.53560,8.872,855,Frederick Sumner; American physicist (1896-1988).
+Brayley,Crater,20.89630,-36.93730,14.167,866,Edward William; British geographer (1801-1870).
+Bragg,Crater,42.32660,-103.43810,77.206,857,Sir William Henry; Australian physicist; Nobel laureate (1862-1942).
+Bruce,Crater,1.16420,0.37390,6.144,897,"Catherine Wolfe; American philanthropist, astronomy patron (1816-1900)."
+Brashear,Crater,-73.53620,-171.57420,60.161,864,John Alfred; American astronomer (1840-1920).
+Faye,Crater,-21.39380,3.81160,38.021,1922,Hervé-Auguste-Etienne-Albans; French astronomer (1814-1902).
+Bredikhin,Crater,17.25470,-158.37140,61.678,868,Fedor Aleksandrovich; Russian astronomer (1831-1904).
+Breislak,Crater,-48.30750,18.30960,48.639,869,"Scipione; Italian chemist, geologist, mathematician (1748-1826)."
+Brenner,Crater,-39.09360,39.10780,90.011,873,Leo (Spiridon Gopcevic); Austrian astronomer (1855-1928).
+Brewster,Crater,23.26940,34.68570,9.832,874,David; Scottish optician (1781-1868).
+Brianchon,Crater,74.75120,-88.36420,137.264,875,Charles-Julien; French mathematician (1783-1864).
+Bridgman,Crater,43.38590,136.97960,81.886,880,Percy Williams; American physicist; Nobel laureate (1882-1961).
+Briggs,Crater,26.45280,-69.18730,36.753,881,Henry; British mathematician (1561-1630).
+Brisbane,Crater,-49.19970,68.75690,44.320,883,Sir Thomas Makdougall; Scottish astronomer (1773-1860).
+Bronk,Crater,25.90000,-134.67060,66.159,887,Detlev Wulf; American neurophysiologist (1897-1975).
+Condon,Crater,1.87310,60.36010,34.854,1285,Edward Uhler; American physicist (1902-1974).
+Brouwer,Crater,-35.82450,-124.74810,119.597,893,Dirk; American astronomer (1902-1966); Luitzen Egbertus Jan; Dutch mathematician (1881-1966).
+Brown,Crater,-46.52790,-17.98810,34.032,894,"Ernest William; British astronomer, mathematician (1866-1938)."
+Brunner,Crater,-9.85740,90.91260,50.656,900,William Otto; Swiss astronomer (1878-1958).
+Clerke,Crater,21.68030,29.79810,6.661,1242,Agnes Mary; British astronomer (1842-1907).
+Carlini,Crater,33.74990,-24.11940,10.658,1018,Francesco; Italian astronomer (1783-1862).
+Buch,Crater,-38.89900,17.67860,51.313,906,Christian Leopold von; German geologist (1774-1853).
+Buffon,Crater,-40.64420,-133.53390,105.757,910,Georges Louis Leclerc; French natural historian (1707-1788).
+Bullialdus,Crater,-20.74770,-22.26320,60.719,917,"Boulliau, Ismael; French astronomer (1605-1694)."
+Buisson,Crater,-1.46710,112.95080,61.265,913,"Henri; French physicist, astronomer (1873-1944)."
+Coblentz,Crater,-38.09320,126.65130,32.665,1256,"William Weber; American physicist, astronomer (1873-1962)."
+Bunsen,Crater,41.40360,-85.45960,55.224,920,Robert Wilhelm Eberhard; German chemist (1811-1899).
+Burnham,Crater,-13.92080,7.25130,24.091,925,Sherburne Wesley; American astronomer (1838-1921).
+Burckhardt,Crater,31.10720,56.38760,54.365,922,Johann Karl; German astronomer (1773-1825).
+Censorinus,Crater,-0.41690,32.69070,4.098,1099,Roman astronomer (fl. A.D. 238).
+Butlerov,Crater,12.05000,-108.80520,38.772,934,Aleksandr Mikhailovich; Russian chemist (1828-1886).
+Chretien,Crater,-46.11450,162.99110,98.627,1206,"Henri; French mathematician, astronomer (1870-1956)."
+Cichus,Crater,-33.28770,-21.18250,39.185,1214,Francesco Degli Stabili (Cecco D'Ascoli); Italian astronomer (1257-1327).
+Clairaut,Crater,-47.83610,13.86180,76.895,1226,Alexis Claude; French mathematician (1713-1765).
+Buys Ballot,Crater,20.85730,174.82240,66.375,939,Christoph Hendrik Diederik; Dutch meteorologist (1817-1890).
+Byrgius,Crater,-24.73110,-65.37990,84.462,943,"Burgi, Joost; Swiss horologist (1552-1632)."
+Bela,Crater,24.66500,2.26930,10.074,947,"Hungarian male name, also Slovak female name."
+Busching,Crater,-38.04250,19.95510,53.495,949,Anton Friedrich; German geographer (1724-1793).
+C  Mayer,Crater,63.25620,17.30720,37.540,951,"Christian; German astronomer, mathematician, physicist (1719-1783)."
+Cabannes,Crater,-61.24010,-170.20640,81.301,952,Jean; French physicist (1885-1959).
+Cabeus,Crater,-85.33030,-42.13270,100.582,953,"Cabeo, Niccolo; Italian astronomer (1586-1650)."
+Cailleux,Crater,-60.41150,153.49870,52.854,960,Andre; French geologist (1907-1986).
+Cepheus,Crater,40.68100,45.78060,39.434,1102,"Mythological astronomer, father of Andromeda."
+Chacornac,Crater,29.88400,31.66690,50.444,1117,Jean; French astronomer (1823-1873).
+Chaffee,Crater,-39.06500,-154.62870,51.753,1120,"Roger Bruce; American aeronautic engineer, astronaut (1935-1967)."
+Challis,Crater,79.57990,9.08560,53.210,1126,"James; British astronomer, mathematician, physicist (1803-1882)."
+Chalonge,Crater,-20.43910,-116.34930,25.079,1127,Daniel; French astronomer (1895-1977).
+Chamberlin,Crater,-58.83390,96.03790,60.414,1129,Thomas Chrowder; American geologist (1843-1928).
+Champollion,Crater,37.39170,175.02920,48.972,1131,Jean-François; French Egyptologist (1790-1832).
+Chandler,Crater,43.64600,171.75970,88.603,1132,Seth Carlo; American astronomer (1846-1913).
+Cajal,Crater,12.59280,31.07500,8.566,964,Santiago Ramon Y; Spanish doctor; Nobel laureate (1852-1934).
+Cajori,Crater,-47.66800,168.69720,74.649,965,Florian; American mathematician (1859-1930).
+Cameron,Crater,6.18630,45.93370,10.907,986,Robert Curry; American astronomer (1925-1972).
+Campanus,Crater,-28.04260,-27.89790,46.405,989,Campanus of Navara; Italian astronomer (c. 1200-1296).
+Campbell,Crater,45.57380,152.90730,222.479,990,Leon; American astronomer (1881-1951); William Wallace; American astronomer (1862-1938).
+Cannizzaro,Crater,55.50490,-99.72950,54.514,1004,Stanislao; Italian chemist (1826-1910).
+Cannon,Crater,19.87520,81.36410,57.576,1005,Annie Jump; American astronomer (1863-1941).
+Shen Kuo,Crater,44.00000,-49.41000,0.900,15991,"Chinese astronomer, mathematician during the Song Dynasty (1031-1095)."
+Song Yingxing,Crater,42.34000,-49.65000,1.800,15993,Chinese scientist and encyclopedist during the late Ming Dynasty (1587–1666).
+Cantor,Crater,38.03970,118.68780,75.722,1008,Georg; German mathematician (1845-1918); Moritz; German mathematician (1829-1920).
+Capella,Crater,-7.64760,34.91640,48.130,1011,Martianus; Roman astronomer (c. A.D. 400-unkn).
+Liu Hui,Crater,42.88000,-52.61000,1.500,15992,Chinese mathematician during Wei kingdom (about 225-295).
+Capuanus,Crater,-34.09260,-26.73160,59.686,1014,Francesco Capuano Di Manfredonia; Italian astronomer (c. 1400-unkn).
+Cardanus,Crater,13.27160,-72.49830,49.574,1016,"Cardano, Girolamo; Italian mathematician (1501-1576)."
+Carmichael,Crater,19.53420,40.36190,19.731,1022,Leonard; American psychologist (1898-1973).
+Carnot,Crater,52.09380,-144.20260,126.065,1023,Nicolas-Léonard Sadi; French physicist (1796-1832).
+Lhamu,Crater,-85.92000,-1.62000,1.400,16317,Pasang Lhamu Sherpa; first Nepalese female sherpa to climb Mount Everest (1961-1993).
+Clark,Crater,-38.67460,119.34780,52.107,1232,"Alvan; American astronomer (1804-1887); Alvan G.; American astronomer, optician (1832-1897)."
+Clausius,Crater,-36.90300,-43.93470,24.198,1235,Rudolf Julius Emmanuel; German physicist (1822-1888).
+Clavius,Crater,-58.62280,-14.72750,230.770,1236,Christopher Klau; German mathematician (1537-1612).
+Cleomedes,Crater,27.60050,55.50050,130.771,1239,Greek astronomer (unkn-c. 50 B.C.).
+Cleostratus,Crater,60.31960,-77.39700,63.227,1241,Greek astronomer (unkn-c. 500 B.C.).
+Ching Te,Crater,20.01950,29.96810,3.701,1184,Chinese male name.
+Cockcroft,Crater,31.09130,-162.90810,92.162,1261,Sir John Douglas; British nuclear physicist; Nobel laureate (1897-1967).
+Carpenter,Crater,69.51560,-51.23360,59.061,1026,James; British astronomer (1840-1899); Edwin Francis; American astronomer (1898-1963).
+Carrel,Crater,10.66550,26.67960,15.588,1029,"Alexis; French doctor, physiologist; Nobel laureate (1873-1944)."
+Carrillo,Crater,-2.11110,80.96070,17.852,1031,Flores Nabor; Mexican soil engineer (1911-1967).
+Carrington,Crater,43.96740,62.03660,27.773,1032,Richard Christopher; British astronomer (1826-1875).
+Cartan,Crater,4.24160,59.28670,15.623,1035,Elie-Joseph; French mathematician (1869-1951).
+Carver,Crater,-43.45590,127.59780,62.453,1038,George Washington; American botanist (1864-1943).
+Casatus,Crater,-72.69640,-30.74760,102.850,1040,"Casati, Paolo; Italian mathematician (1617-1707)."
+Cassegrain,Crater,-51.95290,113.29810,56.656,1044,"Laurent; French astronomer, doctor (1629-1693)."
+Cassini,Crater,40.25030,4.64370,56.877,1045,Giovanni Domenico; Italian-French astronomer (1625-1712); Jacques; French astronomer (1677-1756).
+Townley,Crater,3.42440,63.18720,17.676,6070,Sidney Dean; American astronomer (1867-1946).
+Catalan,Crater,-45.69550,-87.37160,26.774,1053,Miguel Antonio; Spanish spectroscopist (1894-1957).
+Catharina,Crater,-17.98020,23.55210,98.772,1076,"St. Catherine of Alexandria; Greek theologian, philosopher (unkn-c. 307)."
+Cauchy,Crater,9.55610,38.62610,11.804,1081,Augustin Louis; French mathematician (1789-1857).
+Cavalerius,Crater,5.09730,-66.92800,59.350,1083,"Cavalieri, Buonaventura; Italian mathematician (1598-1647)."
+Cavendish,Crater,-24.62510,-53.78330,52.637,1086,"Henry; British chemist, physicist (1731-1810)."
+Caventou,Crater,29.74370,-29.37760,2.802,1087,"Joseph-Bienaimé; French chemist, pharmacologist (1795-1877)."
+Cayley,Crater,3.93790,15.08960,14.204,1093,"Arthur; British astronomer, mathematician (1821-1895)."
+Celsius,Crater,-34.09800,20.04560,38.958,1098,Anders; Swedish astronomer (1701-1744).
+Chang Heng,Crater,18.90380,112.21490,42.654,1133,Chinese astronomer (78-139).
+Chang Ngo,Crater,-12.68710,-2.16500,2.336,1135,Chinese female name.
+Conon,Crater,21.65710,1.95040,20.965,1289,Conon of Samos; Greek astronomer (c. 260 B.C.).
+Chant,Crater,-40.13520,-109.45850,33.600,1138,"Clarence Augustus; Canadian astronomer, physicist (1865-1956)."
+Chaplygin,Crater,-5.76490,150.23740,123.386,1143,"Sergei Alekseevich; Soviet mathematician, engineer (1869-1942)."
+Chapman,Crater,50.09150,-100.47080,76.835,1144,Sydney; British geophysicist (1888-1970).
+Chappe,Crater,-61.29130,-91.24030,55.793,1145,"d'Auteroche, Jean-Baptiste; French astronomer (1728-1769)."
+Chappell,Crater,54.53170,-176.77040,73.915,1146,James Frederick; American astronomer (1891-1964).
+Charles,Crater,29.89680,-26.36560,1.340,1151,French male name.
+Charlier,Crater,36.21970,-131.69090,109.882,1153,Carl Wilhelm Ludwig; Swedish astronomer (1862-1934).
+Chaucer,Crater,3.38600,-140.70720,45.476,1163,"Geoffrey; British writer, astronomer (c. 1340-1400)."
+Chauvenet,Crater,-11.63600,137.19790,77.674,1165,"William; American astronomer, mathematician (1820-1870)."
+Chebyshev,Crater,-34.01060,-132.88330,179.051,1167,Pafnuty Lvovich; Russian mathematician (1821-1894).
+Chernyshev,Crater,47.01150,174.40780,59.311,1173,Nikolaj Gavrilovich; Soviet rocketry engineer (1906-1963).
+Chevallier,Crater,45.00930,51.57260,51.832,1176,Temple; British astronomer (1794-1873).
+Sinus Viscositatis,Mare,35.25000,-40.99000,68.000,16118,"""Bay of Stickiness."""
+Chladni,Crater,3.98690,1.11720,13.072,1190,Ernst Florens Friedrich; German physicist (1756-1827).
+Collins,Crater,1.29810,23.70890,2.577,1271,Michael; American astronaut (1930-Live).
+Curtis,Crater,14.57410,56.79210,2.878,1352,Heber Doust; American astronomer (1872-1942).
+Colombo,Crater,-15.25500,46.02180,79.019,1273,"Columbus, Christopher; Spanish explorer (1451-1506)."
+Compton,Crater,55.86220,104.05480,164.628,1278,"Arthur Holly; American physicist, Nobel laureate (1892-1962); Karl Taylor; American physicist (1887-1954)."
+Lacus Tenebrarum,Mare,-86.71000,-87.67000,85.000,16415,“Lake of Darkness.”
+Comrie,Crater,23.39320,-113.16940,59.254,1279,Leslie John; British astronomer (1893-1950).
+Comstock,Crater,21.59160,-122.05020,73.231,1280,George Cary; American astronomer (1855-1934).
+Condorcet,Crater,12.09960,69.58320,74.853,1286,Jean de; French mathematician (1743-1794).
+Congreve,Crater,-0.28010,-167.84150,57.605,1288,"Sir William; British rocket engineer, inventor (1772-1828)."
+Cook,Crater,-17.49750,48.80720,45.162,1292,James; British explorer (1728-1779).
+Cooper,Crater,52.68160,175.92010,51.872,1294,"John Cobb; American jurist, scholar (1887-1967)."
+Cartwright,Crater,-87.65000,-46.95000,17.000,16416,Mary Lucy; English mathematician (1900-1998).
+Copernicus,Crater,9.62090,-20.07860,96.070,1296,Nicholas; Polish astronomer (1473-1543).
+Cori,Crater,-50.48020,-152.90520,67.223,1308,Gerty Theresa Radnitz; Czech-American physiologist; Nobel laureate (1896-1957).
+Bay,Crater,-88.76000,-36.85000,3.500,16417,Zoltán Lajos; Hungarian physicist (1900-1992).
+Coriolis,Crater,0.56430,171.79540,78.557,1313,Gaspard-Gustave de; French physicist (1792-1843).
+Couder,Crater,-4.90130,-92.58250,18.558,1322,André; French astronomer (1897-1979).
+Coulomb,Crater,54.46200,-115.00130,89.719,1323,Charles-Augustin de; French physicist (1736-1806).
+Courtney,Crater,25.13500,-30.80510,1.236,1325,English male name.
+Cremona,Crater,67.23520,-90.85710,85.125,1329,Antonio Luigi Gaudenzio Guiseppe; Italian mathematician (1830-1903).
+Crile,Crater,14.20830,45.98420,9.300,1333,George Washington; American doctor (1864-1943).
+Crocco,Crater,-46.98040,150.50580,67.501,1336,Gaetano Arturo; Italian aeronautical engineer (1877-1968).
+Crommelin,Crater,-67.46140,-147.95150,93.477,1337,Andrew Claude De La Cherois; British astronomer (1865-1939).
+Haynes,Crater,-88.75000,167.39000,17.000,16418,Euphemia Lofton; American mathematician (1890-1980).
+Crookes,Crater,-10.39610,-165.10240,48.251,1339,"Sir William; British physicist, chemist (1832-1919)."
+Deseilligny,Crater,21.12910,20.58750,6.013,1501,Jules Alfred Pierrot; French selenographer (1868-1918).
+Crozier,Crater,-13.55950,50.71770,22.514,1340,Francis Rawdon Moira; British explorer (1796-1848).
+Cruger,Crater,-16.67690,-66.96020,45.945,1343,Peter; German mathematician (1580-1639).
+Ctesibius,Crater,0.83480,118.75100,32.097,1344,Egyptian physicist (unkn-c. 100 B.C.).
+Curie,Crater,-23.04550,92.27930,138.869,1350,"Pierre; French physicist, chemist; Nobel laureate (1859-1906)."
+Curtius,Crater,-67.07940,4.40490,99.292,1353,"Curtz, Albert; German astronomer (1600-1671)."
+Vaughan,Crater,-41.41000,-171.85000,3.000,15862,Dorothy; American mathematician (1910-2008).
+Cusanus,Crater,71.82080,69.40040,60.870,1354,"Nikolaus Krebs; German mathematician, philosopher (1401-1464)."
+Cuvier,Crater,-50.29270,9.69210,77.299,1356,"Georges; French natural scientist, paleontologist (1769-1832)."
+Cyrano,Crater,-20.36530,157.37380,79.584,1371,Cyrano De Bergerac Savinien; French writer (1615-1655).
+Harden,Crater,5.46440,143.54750,14.984,2361,Sir Arthur; British chemist; Nobel laureate (1865-1940).
+Fauth,Crater,6.23150,-20.13640,11.935,1920,Philipp Johann Heinrich; German selenographer (1867-1941).
+Cyrillus,Crater,-13.29130,24.06550,98.086,1372,"Saint Cyril; Egyptian theologian, chronologist (unkn-A.D. 444)."
+Cysatus,Crater,-66.20820,-6.33820,47.773,1373,"Cysat, Jean-Baptiste; Swiss mathematician, astronomer (1588-1657)."
+da Vinci,Crater,9.10480,44.95480,37.464,1376,"Leonardo; Italian artist, inventor, mathematician (1452-1519)."
+Daguerre,Crater,-11.90670,33.61350,45.787,1388,"Louis-Jacques-Mandé; French artist, chemist, photographer (1789-1851)."
+Dale,Crater,-9.55810,82.92990,23.406,1389,Sir Henry Hallett; British physiologist; Nobel laureate (1875-1968).
+Dalton,Crater,17.06550,-84.45180,60.685,1392,"John; British chemist, physicist (1766-1844)."
+Daly,Crater,5.74420,59.50040,14.963,1393,Reginald Aldworth; Canadian-born American geologist (1871-1957).
+Damoiseau,Crater,-4.85140,-61.25000,36.663,1396,Baron Marie-Charles-Theodor de; French astronomer (1768-1846).
+Danjon,Crater,-11.42090,123.90330,69.304,1402,Andre; French astronomer (1890-1967).
+Darney,Crater,-14.60710,-23.56820,14.812,1415,Maurice; French astronomer (1882-1958).
+Darwin,Crater,-19.92790,-69.20510,122.182,1417,Charles; British natural scientist (1809-1882).
+Daubree,Crater,15.72980,14.74640,14.667,1424,Gabriel-Auguste; French geologist (1814-1896).
+Davisson,Crater,-37.92720,-174.96530,92.460,1428,Clinton Joseph; American physicist; Nobel laureate (1881-1958).
+Henson,Crater,-88.57000,-130.63000,43.000,16004,Matthew; American polar explorer (1866-1955).
+Davy,Crater,-11.84700,-8.14910,33.939,1429,Humphry; British physicist (1778-1829).
+Dawes,Crater,17.20820,26.34310,17.596,1430,William Rutter; British astronomer (1799-1868).
+Dawson,Crater,-66.98970,-135.04840,44.315,1432,Bernhard Hildebrandt; Argentinean astronomer (1890-1960).
+De Forest,Crater,-76.93560,-163.33330,56.255,1437,Lee; American inventor (1873-1961).
+de Gasparis,Crater,-25.83310,-50.82640,30.896,1438,Annibale; Italian astronomer (1819-1892).
+De La Rue,Crater,59.01790,52.84090,135.221,1440,Warren; British astronomer (1815-1889).
+de Gerlache,Crater,-88.48490,-88.34470,32.705,1439,Adrien; Belgian Antarctic explorer (1866-1934).
+De Morgan,Crater,3.30600,14.88820,9.680,1443,Augustus; British mathematician (1806-1871).
+Feuillee,Crater,27.37240,-9.46150,8.940,1952,Louis; French natural scientist (1660-1732).
+De Moraes,Crater,49.38210,142.99640,54.411,1442,Abraao de; Brazilian astronomer (1916-1970).
+De Roy,Crater,-55.23510,-98.98630,43.506,1444,Felix; Belgian astronomer (1883-1942).
+De Sitter,Crater,79.81230,38.57010,63.786,1445,Willem; Dutch astronomer (1872-1934).
+De Vries,Crater,-19.68130,-176.78470,57.510,1449,Hugo Marie; Dutch botanist (1848-1935).
+Finsch,Crater,23.58280,21.26930,4.053,1958,Otto Friedrich Hermann; German zoologist (1839-1917).
+Debes,Crater,29.47390,51.62400,31.924,1452,Ernst; German cartographer (1840-1923).
+Debus,Crater,-10.68290,99.68330,19.766,1454,Kurt Heinrich; German physicist (1908-1983).
+Debye,Crater,49.42600,-176.02690,127.034,1455,"Peter Joseph William; Dutch physicist, chemist; Nobel laureate (1884-1966)."
+Dechen,Crater,46.12040,-68.18130,12.042,1456,"Ernst Heinrich Karl von; German geologist, mineralogist (1800-1889)."
+Delambre,Crater,-1.93910,17.39400,51.486,1467,Jean-Baptiste Joseph; French astronomer (1749-1822).
+Delaunay,Crater,-22.25770,2.61870,44.626,1468,Charles-Eugène; French astronomer (1816-1872).
+Delia,Crater,-10.91240,-6.12570,1.573,1470,Greek female name.
+Delisle,Crater,29.98310,-34.67720,24.835,1472,Joseph Nicolas; French astronomer (1688-1768).
+Dellinger,Crater,-6.86850,140.69550,82.040,1473,John Howard; American physicist (1886-1962).
+Delmotte,Crater,27.16150,60.20480,32.156,1474,Gabriel; French astronomer (1876-1950).
+Delporte,Crater,-15.89380,121.55440,42.497,1477,Eugène Joseph; Belgian astronomer (1882-1955).
+Democritus,Crater,62.30760,34.99050,37.782,1483,"Greek astronomer, philosopher (c. 460-360 B.C.)."
+Deluc,Crater,-55.01650,-2.97540,45.689,1480,"Jean Andre; Swiss geologist, physicist (1727-1817)."
+Golgi,Crater,27.78490,-59.95530,5.583,2213,Camillo; Italian doctor; Nobel laureate (c. 1843-1926).
+Dembowski,Crater,2.87790,7.27430,26.107,1481,Baron Ercole; Italian astronomer (1815-1881).
+Demonax,Crater,-78.08640,59.35520,121.931,1484,Greek philosopher (fl. 2nd century A.D.).
+Denning,Crater,-16.26160,142.75520,44.176,1489,William Fredrick; British astronomer (1848-1931).
+Desargues,Crater,70.24820,-73.42360,84.847,1497,"Gérard; French mathematician, engineer (1593-1662)."
+Descartes,Crater,-11.74280,15.66670,47.729,1498,"René; French mathematician, philosopher (1596-1650)."
+Dionysius,Crater,2.77330,17.29300,17.247,1542,St. Dionysius the Areopagite; Greek astronomer (fl. 1st century A.D.).
+Deslandres,Crater,-32.55400,-5.57160,227.019,1502,Henri Alexandre; French astrophysicist (1853-1948).
+Diderot,Crater,-20.41740,121.54380,20.002,1529,Denis; French philosopher (1713-1784).
+Deutsch,Crater,24.34860,110.90880,73.333,1510,Armin Joseph; American astronomer (1918-1969).
+Harold,Crater,-10.88050,-6.06920,1.435,2370,Scandinavian male name.
+Fox,Crater,0.47150,98.14440,23.968,2006,Philip; American astronomer (1878-1944).
+Diophantus,Crater,27.61940,-34.29790,17.572,1543,Greek mathematician (unkn-c. A.D. 300).
+Dewar,Crater,-2.61230,165.62260,46.307,1515,Sir James; British chemist (1842-1923).
+Diana,Crater,14.29460,35.65400,1.554,1524,Latin female name.
+Dirichlet,Crater,10.58000,-152.05200,47.241,1545,Peter Gustav Lejeune; German mathematician (1805-1859).
+Dobrovol skiy,Crater,-12.83470,129.67620,38.396,1559,Georgy Timofeyevich; Soviet cosmonaut (1928-1971).
+Dollond,Crater,-10.48330,14.41300,11.041,1566,John; British optician (1706-1761).
+Donati,Crater,-20.69410,5.10070,35.843,1574,Giovanni Battista; Italian astronomer (1826-1873).
+Edith,Crater,-25.76700,102.32730,6.921,1724,English female name.
+Doerfel,Crater,-68.96880,-108.52750,68.632,1562,Georg Samuel; German astronomer (1643-1688).
+Gaston,Crater,30.87770,-33.95990,2.020,2112,French male name.
+Eijkman,Crater,-63.21330,-142.51480,56.363,1737,Christiaan; Dutch doctor; Nobel laureate (1858-1930).
+D Arrest,Crater,2.26480,14.60410,29.668,1695,Heinrich Louis; German astronomer (1822-1875).
+Rima Louville,Rima,47.61000,-51.54000,86.000,16006,"Jacques D'Allonville, Chevalier de Louville; French astronomer, mathematician (1671-1732)."
+Eichstadt,Crater,-22.62810,-78.41820,49.572,1735,"Lorentz; German mathematician, astronomer (1596-1660)."
+Dorsa Whiston,Mons,29.76640,-56.96180,138.931,1604,"William; British mathematician, astronomer (1667-1752)."
+Douglass,Crater,35.49850,-122.72140,50.947,1630,Andrew Ellicott; American astronomer (1867-1962).
+Eimmart,Crater,23.96760,64.80390,44.990,1742,Georg Christoph; German astronomer (1638-1705).
+Geissler,Crater,-2.59690,76.50520,17.390,2136,Heinrich; German physicist (1814-1879).
+Einstein,Crater,16.60300,-88.65450,181.473,1745,Albert; German-American physicist; Nobel laureate (1879-1955).
+Einthoven,Crater,-5.05970,110.06430,73.935,1746,Willem; Dutch physiologist; Nobel laureate (1860-1927).
+Elger,Crater,-35.40040,-29.81100,21.515,1763,Thomas Gwyn Empy; British astronomer (1836-1897).
+Donna,Crater,7.22030,38.30500,1.842,1575,Italian female name.
+Donner,Crater,-31.35450,97.99450,55.053,1577,Anders Severin; Finnish astronomer (1854-1938).
+Doppelmayer,Crater,-28.47790,-41.50700,65.078,1579,"Johann Gabriel; German mathematician, astronomer (1671-1750)."
+Doppler,Crater,-12.58280,-159.84160,101.789,1580,"Johann Christian; Austrian physicist, mathematician, astronomer (1803-1853)."
+Dorsa Andrusov,Mons,-1.55930,56.76990,80.977,1586,Nikolai Ivanovich; Soviet geologist (1861-1924).
+Dorsa Burnet,Mons,26.17810,-56.78120,194.994,1591,Thomas; British Earth scientist (1635-1715).
+Dove,Crater,-46.83220,31.42420,30.358,1632,Heinrich Wilhelm; German physicist (1803-1879).
+Draper,Crater,17.56410,-21.75360,8.277,1635,Henry; American astronomer (1837-1882).
+Pei Xiu,Crater,44.06000,-52.75000,2.200,15990,"Chinese geographer, cartographer during Jin dynasty (224-271)."
+Drebbel,Crater,-40.93430,-49.12190,30.233,1637,Cornelius; Dutch inventor (1572-1634).
+Drygalski,Crater,-79.57380,-87.17700,162.489,1645,"Erich Dagobert von; German geographer, geophysicist (1865-1949)."
+Dreyer,Crater,10.23720,97.09480,63.843,1638,Johann Ludwig Emil; Danish astronomer (1852-1926).
+Drude,Crater,-38.56440,-91.88880,27.135,1642,Paul Karl Ludwig; German physicist (1863-1906).
+Dryden,Crater,-33.21470,-156.15070,54.450,1644,"Hugh Latimer; American physicist, engineer (1898-1965)."
+D Arsonval,Crater,-10.31390,124.58740,30.365,1697,Jacques Arsène; French physicist (1851-1940).
+Dubyago,Crater,4.38310,69.94900,48.121,1655,Dmitrij Ivanovich; Russian astronomer (1850-1918); Alexander Dmitrievich; Soviet astronomer (1903-1959).
+Dufay,Crater,5.56660,169.53970,36.106,1657,Jean Claude Barthélemy; French astronomer (1896-1967).
+Dugan,Crater,64.12130,103.10590,49.652,1658,Raymond Smith; American astronomer (1878-1940).
+Dunthorne,Crater,-30.11880,-31.70580,15.117,1668,Richard; British astronomer (1711-1775).
+Dyson,Crater,60.87420,-121.70860,63.136,1685,Sir Frank Watson; British astronomer (1868-1939).
+d Alembert,Crater,51.07230,164.89070,233.554,1694,"Jean-Le-Rond; French mathematician, physicist (1717-1783)."
+Dziewulski,Crater,20.98500,99.01510,68.905,1689,Wladyslaw; Polish astronomer (1878-1962).
+Eckert,Crater,17.28300,58.37750,2.619,1715,Wallace John; American astronomer (1902-1971).
+Eddington,Crater,21.50250,-72.01750,120.130,1719,"Sir Arthur Stanley; British astrophysicist, mathematician (1882-1944)."
+Edison,Crater,24.88050,99.26800,62.722,1723,Thomas Alva; American inventor (1847-1931).
+Egede,Crater,48.71730,10.63590,34.182,1728,Hans; Danish natural historian (1686-1758).
+Ehrlich,Crater,40.81610,-172.26850,33.581,1734,Paul; German doctor; Nobel laureate (1854-1915).
+Marvin,Crater,-89.13000,-87.78000,4.600,16008,Ursula; American planetary geologist (1921-2018).
+Ellerman,Crater,-25.43840,-120.39310,46.208,1769,Ferdinand; American astronomer (1869-1940).
+Ellison,Crater,54.93320,-108.04600,36.987,1770,Mervyn Archdall; Irish-born British astronomer (1909-1963).
+Elmer,Crater,-10.23180,84.17770,16.861,1774,Charles Wesley; American astronomer (1872-1954).
+Elvey,Crater,9.00850,-100.64430,80.206,1777,"Christian Thomas; American astronomer, geophysicist (1899-1970)."
+Encke,Crater,4.57070,-36.68300,28.266,1796,"Johann Franz; German mathematician, astronomer (1791-1865)."
+Endymion,Crater,53.60670,56.48320,122.101,1799,Greek mythological character.
+Engel gardt  Engelhardt,Crater,5.38900,-159.46850,43.512,1801,Vasilij Pavlovich; Russian astronomer (1828-1915).
+Epigenes,Crater,67.49740,-4.62210,54.512,1815,Greek astronomer (unkn-c. 200 B.C.).
+Epimenides,Crater,-40.91720,-30.33120,22.561,1817,"Greek philosopher, writer (unkn-fl. 596 B.C.)."
+Eratosthenes,Crater,14.47370,-11.31620,58.768,1820,"Greek astronomer, geographer (c. 276-196 B.C.)."
+Erro,Crater,5.68290,98.54000,63.751,1837,Luis Enrique; Mexican astronomer (1897-1955).
+Esclangon,Crater,21.46850,42.06180,15.292,1842,Ernest Benjamin; French astronomer (1876-1954).
+Jaci,Crater,-85.42000,31.23000,1.800,16268,Tupi first name.
+Esnault Pelterie,Crater,47.41490,-141.82570,76.787,1848,Robert-Albert-Charles; French rocketry engineer (1881-1957).
+Espin,Crater,28.14550,109.33850,70.009,1849,Thomas Henry Espinall Compton; British astronomer (1858-1934).
+Euclides,Crater,-7.40090,-29.56390,11.799,1860,Euclid; Greek mathematician (unkn-c. 300 B.C.).
+Euctemon,Crater,76.25900,30.56910,62.697,1861,Greek astronomer (unkn-fl. 432 B.C.).
+Masina,Crater,-85.42000,32.15000,1.400,16269,Samoan female first name.
+Euler,Crater,23.26270,-29.18100,26.025,1866,Leonhard; Swiss mathematician (1707-1783).
+Evans,Crater,-9.62660,-133.77820,69.395,1883,Sir Arthur; British archaeologist (1851-1941).
+Mirzakhani,Crater,-17.47000,85.20000,5.000,16271,"Maryam; Iranian-American mathematician, first female winner of the Fields Medal (1977-2017)."
+Evdokimov,Crater,34.57380,-153.04270,48.881,1884,Nikolaj N.; Soviet astronomer (1868-1940).
+Fahrenheit,Crater,13.12170,61.70510,6.654,1898,Gabriel Daniel; Dutch physicist (1686-1736).
+Evershed,Crater,35.30080,-159.50590,65.277,1887,John; British astronomer (1864-1956).
+Maskelyne,Crater,2.15580,30.04370,22.420,3740,Nevil; British astronomer (1732-1811).
+Eotvos,Crater,-35.60970,134.42720,101.798,1893,Lóránt (English - Roland) von; Hungarian physicist (1848-1919).
+Fabbroni,Crater,18.65790,29.27150,10.549,1894,Giovanni Valentino Mattia; Italian chemist (1752-1822).
+Dawa,Crater,-85.45000,31.66000,0.650,16270,Tibetan male first name.
+Fabricius,Crater,-42.75090,41.84210,78.897,1895,"Goldschmidt, David; Dutch astronomer (1564-1617)."
+Fabry,Crater,43.07340,100.68440,179.438,1896,Charles; French physicist (1867-1945).
+Rubin,Crater,-82.82000,77.65000,4.000,16273,Vera; American astronomer (1928-2016).
+Faraday,Crater,-42.44610,8.74750,69.027,1911,"Michael; British chemist, physicist (1791-1867)."
+Faustini,Crater,-87.18320,84.30990,42.485,1919,Arnaldo; Italian polar geographer (1874-1944).
+Statio Shiv Shakti,LandingSite,-69.37340,32.31980,0.000,16272,Compound word from Indian philosophy that depicts the masculine (“Shiva”) and feminine (“Shakti”) duality of nature; Landing site of Chandrayaan-3’s Vikram lander.
+Fechner,Crater,-58.24620,125.03140,59.324,1925,"Gustav Theodor; German physicist, psychologist, and philosopher (1801-1887)."
+Felix,Crater,25.08640,-25.37660,1.447,1934,Latin male name.
+Mons Song,Mons,-43.64000,-153.37000,114.000,16318,"Named from terrestrial Mount Song Shan, in Henan, China."
+Feoktistov,Crater,30.73470,140.50140,22.063,1936,Konstantin P.; Soviet cosmonaut (1926-2009).
+Fermat,Crater,-22.71130,19.79230,37.774,1939,Pierre De; French mathematician (1601-1665).
+Fermi,Crater,-19.60970,123.24140,241.407,1940,Enrico; Italian-American physicist; Nobel laureate (1901-1954).
+Fernelius,Crater,-38.17830,4.85880,68.417,1942,"Jean François; French doctor, astronomer (1497-1558)."
+Xu Xiake,Crater,-40.90000,-153.76000,10.000,16319,"Chinese geographer, traveler during the Ming Dynasty (1586-1641)."
+Fersman,Crater,17.90290,-126.06230,148.144,1945,Aleksandr Yevgenyevich; Soviet geochemist (1883-1945).
+Fesenkov,Crater,-23.15900,135.14140,36.118,1947,Vasilii Grigor'evich; Russian astrophysicist (1889-1972).
+Finsen,Crater,-42.29140,-177.72050,72.979,1959,Niels Ryberg; Danish phototherapist; Nobel laureate (1860-1904).
+Firsov,Crater,4.20430,112.69730,50.998,1964,Georgij Frolovich; Soviet rocketry engineer (1917-1960).
+Levi-Montalcini,Crater,-40.79000,-154.32000,5.000,16320,Rita; Nobel Prize-winning Italian neurologist (1909-2012).
+Firmicus,Crater,7.24550,63.42590,56.807,1963,Julius Maternus of Syracuse; Roman astrologer (fl. A.D. 330-354).
+Fischer,Crater,7.98990,142.43910,30.477,1966,Emil Hermann; German chemist (1852-1919); Hans; German organic chemist (1881-1945).
+Fitzgerald,Crater,26.67440,-172.13620,104.211,1967,George Francis; Irish physicist (1851-1901).
+Foucault,Crater,50.45890,-39.86180,25.080,2001,Leon; French physicist (1819-1868).
+Fizeau,Crater,-58.18640,-134.11480,107.079,1968,Armand-Hippolyte-Louis; French physicist (1819-1896).
+Grachev,Crater,-3.83500,-108.42110,34.984,2232,Andrej Dmitrievich; Soviet rocketry scientist (1900-1964).
+Flammarion,Crater,-3.32860,-3.73250,76.178,1972,Camille; French astronomer (1842-1925).
+Flamsteed,Crater,-4.49060,-44.33980,19.343,1974,John; British astronomer (1646-1719).
+Salam,Crater,-42.23000,-153.02000,6.000,16321,Abdus; Nobel Prize-winning Pakinstani theoretical physicist (1926-1996).
+Fleming,Crater,14.90980,109.27760,126.370,1979,"Alexander; British doctor, Nobel laureate (1881-1955); Williamina Paton; Scottish-born American astronomer (1857-1911)."
+Halley,Crater,-8.04920,5.72980,34.590,2330,Edmond; British astronomer (1656-1742).
+Huggins,Crater,-41.06870,-1.51920,65.789,2574,Sir William; British astronomer (1824-1910).
+Humason,Crater,30.73050,-56.65930,4.338,2580,Milton Lasell; American astronomer (1891-1972).
+Humboldt,Crater,-27.02120,80.96360,199.459,2582,Wilhelm von; German philologist (1767-1835).
+Hume,Crater,-4.67690,90.47370,22.295,2583,David; Scottish philosopher (1711-1776).
+Zhang Zhongjing,Crater,-41.56000,-154.87000,1.500,16322,"Chinese pharmacologist, physician, inventor during the Eastern Han dynasty (150-219)."
+Focas,Crater,-33.70460,-93.91110,22.042,1988,Ionnas (Jean-Henri); Greek/French astronomer (1909-1969).
+Fontana,Crater,-16.03940,-56.79050,31.471,1990,Francesco; Italian astronomer (c. 1585-1646).
+Su Song,Crater,-41.80000,-154.49000,0.700,16323,Chinese scientist during the Northern Song Dynasty (1020-1101).
+Fontenelle,Crater,63.41920,-18.95610,37.682,1992,Bernard Le Bovier De; French astronomer (1657-1757).
+Foster,Crater,23.58770,-141.49350,37.019,1999,John Stuart; Canadian physicist (1890-1964).
+Chien-Shiung Wu,Crater,-41.88000,-153.68000,0.700,16324,Chinese-American physicist (1912-1997).
+Fourier,Crater,-30.31310,-53.10460,51.569,2003,Jean-Baptiste Joseph; French mathematician (1768-1830).
+Fowler,Crater,42.58620,-145.26540,139.522,2005,Alfred; British astronomer (1868-1940); Ralph Howard; British mathematician; physicist (1889-1944).
+Li Shizhen,Crater,-41.69000,-154.08000,0.400,16325,"Chinese pharmacologist, physician, and naturalist during the Ming Dynasty, author of Bencao Gangmu (1518-1593)."
+Fra Mauro,Crater,-6.06100,-16.97380,96.759,2007,Italian geographer (unkn-1459).
+Fracastorius,Crater,-21.35870,33.07030,120.575,2008,"Fracastoro, Girolamo; Italian doctor, astronomer (1483-1553)."
+Perey,Crater,-42.46000,-153.69000,1.600,16326,Marguerite Catherine; French nuclear physicist who discovered the element francium and first woman to be elected to the French Académie des Sciences (1909-1975)).
+Franck,Crater,22.58700,35.55940,11.909,2012,James; German physicist; Nobel laureate (1882-1964).
+Franz,Crater,16.56860,40.24450,25.483,2015,Julius Heinrich; German astronomer (1847-1913).
+Li Bing,Crater,-41.44000,-154.19000,0.400,16327,Chinese hydraulic engineer of the State of Qin during Warring States period (~302-235 B.C.).
+Fredholm,Crater,18.36610,46.55260,13.391,2018,Erik Ivar; Swedish mathematician (1866-1927).
+Glaisher,Crater,13.18700,49.34060,15.916,2182,James; British meteorologist (1809-1903).
+Statio Tianjiang,LandingSite,-41.63000,-153.98000,0.000,16328,"Constellation name in the ancient Chinese star map; means “the celestial river”, synonymous with tian he, the Milky Way; landing site of Chang’e 6."
+Fraunhofer,Crater,-39.51550,59.06340,57.754,2016,"Joseph von; German astronomer, optician (1787-1826)."
+Godin,Crater,1.82350,10.15830,34.246,2201,"Louis; French astronomer, mathematician (1704-1760)."
+Glazenap,Crater,-1.85120,137.75650,38.961,2186,Sergei Pavlovich; Soviet astronomer (1848-1937).
+Glushko,Crater,8.11240,-77.66780,40.099,2195,Valentin Petrovich; Russian space scientist (1908-1989).
+Goclenius,Crater,-10.05040,45.03100,73.039,2198,"Gockel, Rudolf; German physicist, doctor, mathematician (1572-1621)."
+Goddard,Crater,15.15450,89.12750,93.185,2199,Robert Hutchings; American rocketry scientist (1882-1945).
+Freundlich,Crater,25.00260,170.89400,83.163,2023,Erwin (Finlay-); German-British astronomer (1885-1964).
+Greaves,Crater,13.18210,52.79140,14.269,2241,William Michael Herbert; British astronomer (1897-1955).
+Fridman  Friedmann,Crater,-12.48120,-126.87880,101.451,2027,Aleksandr Alexandrovich; Soviet physicist (1888-1925).
+Frost,Crater,37.40720,-118.90100,78.298,2031,Edwin Brant; American astronomer (1866-1935).
+Froelich,Crater,80.00140,-111.63160,56.733,2030,Jack Edward (Froehlich); American rocket scientist (1921-1967).
+Fryxell,Crater,-21.25440,-101.65230,17.623,2033,Roald Hilding; American geologist (1934-1974).
+Furnerius,Crater,-36.00380,60.53830,135.029,2043,"Fournier, Georges: French mathematician (1595-1652)."
+Fenyi,Crater,-44.94060,-105.05860,43.307,2045,Gyula; Hungarian astronomer (1845-1927).
+G  Bond,Crater,32.38730,36.32210,19.048,2046,George Philip; American astronomer (1826-1865).
+Gadomski,Crater,36.21080,-147.35790,65.657,2052,Jan; Polish astronomer (1889-1966).
+Galen,Crater,21.95490,4.96060,9.185,2072,Claudius; Greek doctor (c. 129-200).
+Galle,Crater,55.87330,22.32860,20.959,2079,Johann Gottfried; German astronomer (1812-1910).
+Galois,Crater,-13.93940,-152.99320,231.968,2081,Evariste; French mathematician (1811-1832).
+Galvani,Crater,49.51210,-84.56180,76.829,2083,Luigi; Italian physicist (1737-1798).
+Gambart,Crater,0.92360,-15.23890,24.675,2085,Jean-Felix-Adolphe; French astronomer (1800-1836).
+Gamow,Crater,65.28690,144.64540,113.916,2086,George; American physicist (1904-1968).
+Gaudibert,Crater,-10.92940,37.82320,33.138,2116,Casimir Marie; French astronomer (1823-1901).
+Ganskiy  Hansky,Crater,-9.64060,97.00290,42.106,2100,Aleksey Pavlovich; Russian astronomer (1870-1908).
+Ganswindt,Crater,-79.41550,111.16730,77.517,2101,Hermann; German rocketry engineer (1856-1934).
+Garavito,Crater,-47.21320,156.78100,81.047,2102,Julio Garavito Armero; Colombian astronomer (1865-1920).
+Gassendi,Crater,-17.55460,-39.96370,111.391,2111,"Pierre; French astronomer, mathematician (1592-1655)."
+Gruithuisen,Crater,32.88670,-39.77920,14.975,2262,Franz von; German astronomer (1774-1852).
+Gauricus,Crater,-33.90660,-12.74200,79.640,2119,"Gaurico, Luca; Italian astronomer (1476-1558)."
+Gauss,Crater,36.00630,79.07670,170.723,2120,Karl Friedrich; German mathematician (1777-1855).
+Gavrilov,Crater,17.40840,131.22220,61.618,2122,"Aleksandr Ivanovich; Soviet rocket engineer (1884-1955), Igor V.; Soviet astronomer (1928-1982)."
+Gay Lussac,Crater,13.87500,-20.79280,25.404,2124,Joseph Louis; French physicist (1778-1850).
+Geber,Crater,-19.46140,13.84790,44.675,2128,"Jābir Ibn Aflah Al-Ishbīlī, Abū Muhammad; Spanish-Arab astronomer (fl. first half of twelfth cent.)."
+Geiger,Crater,-14.38770,158.40920,36.634,2133,Johannes Hans Wilhelm; German physicist (1882-1945).
+Geminus,Crater,34.41970,56.66070,81.978,2137,Greek astronomer (unkn-c. 70 B.C.).
+Hansen,Crater,14.04380,72.54230,41.180,2353,Peter Andreas; Danish astronomer (1795-1874).
+Gemma Frisius,Crater,-34.32850,13.36850,88.543,2138,"Jemma, Reinier; Dutch doctor (1508-1555)."
+Haret,Crater,-58.77100,-176.18540,29.774,2363,Spiru; Rumanian astronomer (1851-1912).
+Hargreaves,Crater,-2.17830,64.09260,17.996,2364,"Frederick James; British astronomer, optician (1891-1970)."
+Gerard,Crater,44.53530,-80.50630,98.781,2143,Alexander; Scottish explorer (1792-1839).
+Gibbs,Crater,-18.36590,84.26750,78.763,2155,Josiah Willard; American mathematical physicist (1839-1903).
+Gerasimovich,Crater,-22.95190,-123.41910,90.186,2144,Boris Petrovich; Soviet astronomer (1889-1937).
+Helmert,Crater,-7.56400,87.67190,26.718,2437,"Friedrich Robert; German astronomer, geodesist (1843-1917)."
+Gernsback,Crater,-36.52610,99.52610,47.205,2148,Hugo; American writer (1884-1967).
+Holetschek,Crater,-27.61290,151.14630,37.768,2541,Johann; Austrian astronomer (1846-1923).
+Gilbert,Crater,-3.19500,76.15980,100.247,2159,"Grove Karl; American geologist (1843-1918), William; English physician and physicist (1544-1603)."
+Gill,Crater,-63.76520,75.94570,63.896,2163,Sir David; British astronomer (1843-1914).
+Galimov,Crater,-64.30000,-126.53000,33.000,16287,Erik; Russian geochemist (1936-2020).
+Nam Byeong-Cheol,Crater,-14.66000,-123.41000,132.000,16337,Korean astronomer and mathematician of the late Joseon Dynasty (1817-1863).
+Ginzel,Crater,14.24960,97.40030,53.234,2170,Friedrich Karl; Austrian astronomer (1850-1926).
+Giordano Bruno,Crater,35.96860,102.89330,22.132,2172,Italian astronomer (1548-1600).
+Golovin,Crater,39.75280,161.24420,37.864,2215,Nicholas Erasmus; American rocketry scientist (1912-1969).
+Goodacre,Crater,-32.67460,14.07550,44.094,2221,Walter; British selenographer (1856-1938).
+Gould,Crater,-19.25800,-17.24780,32.993,2227,Benjamin Apthorp; American astronomer (1824-1896).
+Grace,Crater,14.20820,35.89340,1.485,2230,English female name.
+Graff,Crater,-42.30320,-88.70970,36.165,2233,Kasimir Romuald; Polish-German astronomer (1878-1950).
+Grave,Crater,-17.04330,150.23040,36.946,2239,Dmitry Aleksandrovich; Soviet mathematician (1863-1939); Ivan Platonovich; Soviet engineer (1874-1960).
+Hilbert,Crater,-17.87320,108.32050,173.237,2503,David; German mathematician (1862-1943).
+Green,Crater,3.68520,133.11610,68.279,2243,George; British mathematician (1793-1841).
+Gregory,Crater,1.75860,127.27970,63.901,2246,"James; Scottish astronomer, mathematician (1638-1675)."
+Grigg,Crater,12.50300,-130.13140,36.725,2251,John; New Zealander astronomer (1838-1920).
+Grotrian,Crater,-66.15170,128.28300,36.783,2258,Walter; German astronomer (1890-1954).
+Grove,Crater,40.30300,32.98340,28.546,2259,Sir William Robert; British physicist (1811-1896).
+Grissom,Crater,-46.92370,-147.97650,59.818,2255,"Virgil Ivan (""Gus""); American astronaut (1926-1967)."
+Mavis,Crater,29.76140,-26.35740,1.092,3762,Scottish female name.
+Gruemberger,Crater,-67.04130,-10.30210,91.496,2261,Christoph; Austrian astronomer (1561-1636).
+Guericke,Crater,-11.56630,-14.18720,60.752,2268,"Otto von; German physicist, engineer, naturalist (1602-1686)."
+Guillaume,Crater,45.15770,-173.38340,56.748,2272,Charles Edouard; Swiss metallurgist; Nobel laureate (1861-1938).
+Herigonius,Crater,-13.35550,-33.97130,14.858,2468,"Herigone, Pierre; French mathematician, astronomer (fl. 1634)."
+Gullstrand,Crater,44.95350,-129.66660,45.052,2280,Allvar; Swedish ophthalmologist; Nobel laureate (1862-1930).
+Hornsby,Crater,23.79500,12.50870,2.853,2556,Thomas; British astronomer (1733-1810).
+Gum,Crater,-40.33700,88.90880,54.547,2282,Colin; Australian astronomer (1924-1960).
+Gartner,Crater,59.24330,34.75790,101.789,2302,"Christian; German mineralogist, geologist (c. 1750-1813)."
+H  G  Wells,Crater,40.84120,122.62870,108.898,2305,Herbert George; British scientific writer (1866-1946).
+Hagecius,Crater,-59.91680,46.62930,79.549,2312,"Hayek, Thaddaeus; Czechoslovakian astronomer, mathematician (1525-1600)."
+Gutenberg,Crater,-8.61370,41.24900,70.650,2290,Johannes Gensfleisch Zur Laden; German inventor (c. 1390-1468).
+Guthnick,Crater,-47.75900,-94.03560,37.025,2291,Paul; German astronomer (1879-1947).
+Guyot,Crater,11.62560,117.12200,98.281,2292,"Arnold Henry; Swiss-born American geographer, geologist (1807-1884)."
+Hermann,Crater,-0.87460,-57.46910,15.921,2469,Jacob; Swiss mathematician (1678-1733).
+Hagen,Crater,-48.32050,135.94780,57.520,2313,Johann Georg; Austrian astronomer (1847-1930).
+Hahn,Crater,31.21600,73.54900,87.494,2314,Friedrich von; German astronomer (1741-1805); Otto; German chemist (1879-1968).
+Haidinger,Crater,-39.17630,-25.13890,21.326,2315,"Wilhelm Karl von; Austrian geologist, physicist (1795-1871)."
+Hainzel,Crater,-41.23150,-33.52070,70.564,2317,Paul; German astronomer (1527-1581).
+Haldane,Crater,-1.65900,84.10540,40.255,2319,John Burdon Sanderson; British doctor (1892-1964).
+Hall,Crater,33.80930,36.75010,31.769,2327,Asaph; American astronomer (1829-1907).
+Hamilton,Crater,-42.77480,84.41270,57.454,2339,Sir William Rowan; Irish mathematician (1805-1865).
+Hanno,Crater,-56.46370,71.38410,59.541,2351,Carthaginian navigator(unkn-c. 500 B.C.).
+Hale,Crater,-74.12610,91.71250,84.417,2321,George Ellery; American astronomer (1868-1938); William; British rocket scientist (1797-1870).
+Hansteen,Crater,-11.53070,-52.05920,44.990,2354,Christopher; Norwegian astronomer (1784-1873).
+Horrocks,Crater,-3.98870,5.84910,29.654,2558,Jeremiah; British astronomer (1619-1641).
+Hortensius,Crater,6.46710,-27.99950,14.162,2559,"Hove, Martin van den; Dutch astronomer (1605-1639)."
+Houtermans,Crater,-9.41940,87.37600,42.678,2562,Friedrich Georg; German physicist (1903-1966).
+Houzeau,Crater,-17.24920,-123.89230,76.843,2563,Jean-Charles-Hippolyte-Joseph de Lehaie; Belgian astronomer (1820-1888).
+Harlan,Crater,-38.30730,79.64750,63.452,2366,Harlan James Smith; American astronomer (1924-1991).
+Hubble,Crater,22.28960,86.90760,81.837,2573,Edwin Powell; American astronomer (1889-1953).
+Isabel,Crater,28.18410,-34.06780,1.223,2722,Spanish female name.
+Harpalus,Crater,52.73160,-43.49380,39.769,2372,Greek astronomer (unkn-c. 460 B.C.).
+Hartwig,Crater,-6.13560,-80.46940,78.456,2376,(Carl) Ernst (Albrecht); German astronomer (1851-1923).
+Harriot,Crater,33.19850,114.39600,52.773,2374,"Thomas; British mathematician, astronomer (1560-1621)."
+Hatanaka,Crater,29.33350,-121.92380,30.146,2381,Takeo; Japanese astronomer (1914-1963).
+Hartmann,Crater,2.71380,135.45070,63.288,2375,Johannes Franz; German astronomer (1865-1936).
+Hell,Crater,-32.41490,-7.79820,33.311,2428,Maximilian; Hungarian astronomer (1720-1792).
+Harvey,Crater,19.34580,-146.51420,59.978,2379,William; British doctor (1578-1657).
+Hase,Crater,-29.37080,62.68280,82.075,2380,Johann Matthias; German mathematician (1684-1742).
+Hausen,Crater,-65.11050,-88.49050,163.237,2388,"Christian August; German astronomer, mathematician, physicist (1693-1743)."
+Hayford,Crater,12.68230,-176.44900,28.151,2393,"John Fillmore; American civil engineer, geodesist (1868-1925)."
+Hayn,Crater,64.55770,83.86750,86.214,2394,Friedrich Karl; German astronomer (1863-1928).
+Healy,Crater,32.49540,-110.99530,37.979,2397,Roy; American rocketry scientist (1915-1968).
+Heaviside,Crater,-10.44210,166.77360,164.463,2400,"Oliver; British mathematician, physicist (1850-1925)."
+Hecataeus,Crater,-22.06130,79.67540,133.674,2405,Greek geographer (unkn-c. 476 B.C.).
+Hedin,Crater,2.87460,-76.57380,157.379,2409,Sven Anders; Swedish explorer (1865-1952).
+Heinrich,Crater,24.84120,-15.36510,6.863,2416,Wladimir Wáclav; Czechoslovakian astronomer (1884-1965).
+Helberg,Crater,22.62820,-102.45860,61.927,2421,Robert J.; American aeronautical engineer (1906-1967).
+Heinsius,Crater,-39.48100,-17.82490,64.870,2417,Gottfried; German astronomer (1709-1769).
+Heis,Crater,32.47320,-31.98110,13.687,2418,Eduard; German astronomer (1806-1877).
+Helicon,Crater,40.43060,-23.10820,23.736,2424,"Greek astronomer, mathematician (fl. c. 361 B.C.)."
+Henderson,Crater,4.76160,152.00420,43.490,2445,Thomas; Scottish astronomer (1798-1844).
+Helmholtz,Crater,-68.64230,65.34210,110.164,2438,Hermann Von; German doctor (1821-1894).
+Herodotus,Crater,23.25370,-49.83530,35.872,2475,Of Halikarnassus; Greek historian (c. 484-408 B.C.).
+Hendrix,Crater,-46.85760,-159.97110,16.634,2446,Don Osgood; American optician (1905-1961).
+Henry,Crater,-23.97320,-57.01320,39.061,2451,Joseph; American physicist (1797-1878).
+Ingalls,Crater,26.15650,-153.33550,37.231,2691,Albert Graham; American optician (1888-1958).
+Henry Freres,Crater,-23.52210,-59.01600,41.733,2453,Prosper; French astronomer (1849-1903); Paul; French astronomer (1848-1905).
+Hyginus,Crater,7.75980,6.27000,8.696,2606,Caius Julius; Spanish astronomer (fl. first century B.C.).
+Henyey,Crater,12.69850,-152.32530,68.743,2455,Louis George; American astronomer (1910-1970).
+Hypatia,Crater,-4.25020,22.58140,38.818,2610,Hypatia of Alexandria; Egyptian mathematician and philosopher (c. 370-415).
+Heraclitus,Crater,-49.30510,6.42020,85.736,2465,Greek philosopher (c. 540-480 B.C.).
+Hooke,Crater,41.13730,54.85880,34.347,2548,"Robert; British physicist, inventor (1635-1703)."
+Hercules,Crater,46.82190,39.21350,68.315,2467,Latin spelling for Greek mythological hero Heracles.
+J  Herschel,Crater,62.31390,-41.85860,154.441,2779,Sir John Frederick William; British astronomer (1792-1871).
+Maury,Crater,37.10880,39.69130,16.577,3761,Matthew Fontaine; American oceanographer (1806-1873); Antonia Caetana de Paiva Pereira; American astronomer (1866-1952).
+Lepaute,Crater,-33.30060,-33.69250,16.358,3354,Nicole Reine De La Briere; French astronomer (1723-1788).
+Herschel,Crater,-5.68600,-2.08540,39.089,2477,Sir William; German-born British astronomer (1738-1822).
+Michael,Crater,25.04940,0.21460,3.464,3880,English male name.
+Hesiodus,Crater,-29.41950,-16.41850,43.237,2485,Hesiod; Greek humanitarian (c. 735 B.C.).
+Hess,Crater,-54.46920,174.18680,90.439,2490,Victor Franz (Francis); American physicist (1883-1964); Harry Hammond; American geologist (1906-1969).
+Hertz,Crater,13.32280,104.56170,82.943,2481,Heinrich Rudolf; German physicist (1857-1894).
+Hill,Crater,20.91260,40.81340,15.860,2506,"George William; American astronomer, mathematician (1838-1914)."
+Hippalus,Crater,-24.91860,-30.41730,57.359,2515,Greek explorer (unkn-c. 120).
+Hipparchus,Crater,-5.35650,4.91330,143.946,2516,Greek astronomer (unkn-fl. 140 B.C.).
+Hevelius,Crater,2.19520,-67.46260,113.869,2493,"Howelcke, Johann; Polish astronomer (1611-1687)."
+Hogg,Crater,33.51400,121.95750,38.393,2533,Arthur Robert; Australian astronomer (1903-1966); Frank Scott; Canadian astronomer (1904-1951).
+Heymans,Crater,74.75530,-144.93930,46.450,2494,Corneille-Jean-François; Belgian physiologist; Nobel laureate (1892-1968).
+Heyrovsky,Crater,-39.55080,-95.42430,16.655,2495,Jaroslav; Czechoslovakian chemist (1890-1967).
+Hippocrates,Crater,70.26100,-146.53960,59.237,2518,Greek doctor (c. 460-377 B.C.).
+Hirayama,Crater,-6.01270,93.62950,145.208,2520,Kiyotsugu; Japanese astronomer (1874-1943); Shin; Japanese astronomer (1867-1945).
+Hoffmeister,Crater,15.04380,136.83730,44.461,2532,Cuno; German astronomer (1892-1968).
+Hohmann,Crater,-17.91590,-94.26430,16.806,2534,Walter; German space flight engineer (1880-1945).
+Holden,Crater,-19.18730,62.52970,47.604,2539,Edward Singleton; American astronomer (1846-1914).
+Hommel,Crater,-54.73830,32.92530,113.597,2546,"Johann; German astronomer, mathematician (1518-1562)."
+Hopmann,Crater,-51.00850,159.23460,87.840,2551,Josef; Austrian astronomer (1890-1975).
+Kosberg,Crater,-20.18680,149.61240,14.630,3094,C. A.; Soviet aeronaut (1903-1965).
+Horrebow,Crater,58.80160,-40.93130,24.976,2557,Peder; Danish astronomer (1679-1764).
+Hedervari,Crater,-81.77190,85.60050,74.141,2620,Peter; Hungarian geoscientist (1931-1984).
+Lacus Veris,Mare,-16.48440,-85.90860,382.882,3221,"""Lake of Spring."""
+Hutton,Crater,37.22340,168.68290,45.168,2592,James; Scottish geologist (1726-1797).
+Menzel,Crater,3.40720,36.94250,3.437,3846,"Donald Howard; American astrophysicist, Smithsonian researcher (1901-1976)."
+Huxley,Crater,20.19690,-4.54300,3.480,2594,Thomas Henry; British biologist (1825-1895).
+Kimura,Crater,-56.81570,118.38220,27.442,3033,Hisashi; Japanese astronomer (1870-1943).
+Mons La Hire,Mons,27.66120,-25.50530,21.706,3988,"Philippe De; French mathematician, astronomer (1640-1718)."
+Kinau,Crater,-60.74730,14.93540,41.871,3035,Adolph Gottfried; German selenographer (1814-1887).
+Nasmyth,Crater,-50.48630,-56.39430,78.375,4158,"James; Scottish engineer, astronomer (1808-1890)."
+King,Crater,4.96170,120.49430,76.210,3037,Arthur Scott; American physicist (1876-1957); Edward Skinner; American astronomer (1861-1931).
+Izsak,Crater,-23.32120,117.59130,30.828,2776,Imre; Hungarian-American astronomer (1929-1965).
+Ibn Battuta,Crater,-6.95160,50.43710,11.513,2633,Abu Abd Allah Mohammed Ibn Abd Allah; Moroccan geographer (1304-1377).
+Il in,Crater,-17.80080,-97.67680,12.423,2673,N.Ja.; Soviet rocketry scientist (1901-1937).
+Nassau,Crater,-24.91370,177.33700,75.801,4159,Jason John; American astronomer (1892-1965).
+Ian,Crater,25.71840,-0.38780,1.512,2627,Scottish male name.
+Ibn Firnas,Crater,6.83400,122.30420,88.292,2634,"Abbas Ibn Firnas; Spanish-Arab humanitarian, technologist (unkn- A.D. 887)."
+Ibn Yunus,Crater,14.13820,91.13620,59.687,2635,Abul al-Hasan ben Ahmad; Egyptian astronomer (950-1009).
+Ibn Rushd,Crater,-11.68680,21.71320,31.076,2636,Abu al-Walîd Ibn Rushd (Averroës); Spanish-Arab philosopher/doctor (1126-1198).
+Icarus,Crater,-5.49120,-173.25850,93.728,2642,Greek mythical flyer.
+Ideler,Crater,-49.31970,22.24300,37.775,2649,Christian Ludwig; German astronomer (1766-1846).
+Inghirami,Crater,-47.49460,-68.94710,94.598,2692,Giovanni; Italian astronomer (1779-1851).
+Innes,Crater,27.84990,119.30750,42.830,2696,Robert Thornton Ayton; Scottish astronomer (1861-1933).
+Idel son,Crater,-81.34780,112.69390,59.816,2650,Naum Ilich; Soviet astronomer (1885-1951).
+Ioffe,Crater,-14.38020,-129.15520,83.948,2705,"Joffe, Abram Feodorovich; Soviet physicist (1880-1960)."
+Isidorus,Crater,-7.96290,33.50080,41.392,2736,St. Isidore of Seville; Spanish astronomer and encyclopaedist (c. 560-636).
+Isaev,Crater,-17.56590,147.49100,94.102,2724,Alexei Mikhailovich; Soviet rocket designer (1908-1971).
+Joy,Crater,25.01120,6.55870,5.117,2851,Alfred Harrison; American astronomer (1882-1973).
+Julius Caesar,Crater,9.16650,15.21050,84.716,2859,"Roman emperor, introduced the Julian calendar (c. 102-44 B.C.)."
+Jules Verne,Crater,-34.84560,147.27550,145.536,2856,French writer (1828-1905).
+Julienne,Crater,26.05760,3.12820,1.801,2858,French female name.
+Kaiser,Crater,-36.48530,6.47860,53.149,2889,Frederick; Dutch astronomer (1808-1872).
+Jacobi,Crater,-56.81520,11.30370,66.278,2782,Karl Gustav Jacob; German mathematician (1804-1851).
+Jansen,Crater,13.55210,28.64140,24.206,2798,"Janszoon, Zacharias; Dutch optician (1580-c. 1638)."
+Jackson,Crater,22.05000,-163.31860,71.378,2781,John; Scottish astronomer (1887-1958).
+Kathleen,Crater,25.34270,-0.83400,5.367,2955,Irish female name.
+Jansky,Crater,8.62790,89.50470,73.775,2799,Karl Guthe; American radio engineer (1905-1950).
+Janssen,Crater,-44.95950,40.82210,200.651,2800,Pierre Jules César; French astronomer (1824-1907).
+Jehan,Crater,20.71170,-31.86120,4.464,2816,Turkish female name.
+Jarvis,Crater,-35.13450,-148.20620,41.223,2808,Gregory Bruce; Member of the Challenger crew (1944-1986).
+Jeans,Crater,-55.57950,91.51340,81.130,2814,Sir James Hopwood; British mathematical physicist (1877-1946).
+Jenkins,Crater,0.37170,78.04050,37.766,2818,Louise Freeland; American astronomer (1888-1970).
+Jenner,Crater,-42.01000,95.98370,73.663,2819,Edward; British doctor (1749-1823).
+Joule,Crater,27.15090,-144.13590,97.524,2848,James Prescott; British physicist (1818-1889).
+Kane,Crater,62.99490,25.84330,54.964,2913,Elisha Kent; American explorer (1820-1857).
+Kamerlingh Onnes,Crater,14.71860,-116.28630,70.030,2906,Heike Kamerlingh Onnes; Dutch physicist; Nobel laureate (1853-1926).
+Keldysh,Crater,51.22530,43.64660,32.754,2980,Mstislav Vsevolodovich; Soviet mathematician (1911-1978).
+Kant,Crater,-10.62350,20.19790,30.851,2919,Immanuel; German philosopher (1724-1804).
+Kao,Crater,-6.71220,87.81030,34.541,2922,Ping-Tse; Taiwanese astronomer (1888-1970).
+Kapteyn,Crater,-10.78960,70.59440,48.654,2924,Jacobus Cornelis; Dutch astronomer (1851-1922).
+Kunowsky,Crater,3.21510,-32.52800,18.267,3161,Georg Karl Friedrich; German astronomer (1786-1846).
+Karpinskiy,Crater,72.60940,166.80140,91.403,2934,Alexander Petrovich; Soviet geologist (1846-1936).
+Katchalsky,Crater,5.90600,116.07460,32.298,2953,"Katzir-Katchalsky, Aharon; Polish-Israeli chemist (1914-1972)."
+Lacus Somniorum,Mare,37.56220,30.80460,424.759,3217,"""Lake of Dreams."""
+Karrer,Crater,-52.06450,-142.27960,55.562,2936,Paul; Russian/Swiss biochemist; Nobel laureate (1889-1971).
+Kasper,Crater,8.29900,122.12390,12.389,2946,Polish male name.
+Keeler,Crater,-9.77980,161.77610,158.066,2976,James Edward; American astronomer (1857-1900).
+Kepler,Crater,8.12100,-38.00870,29.490,2990,Johannes; German astronomer (1571-1630).
+Kekule,Crater,16.30940,-138.46610,94.222,2979,Friedrich August; German chemist (1829-1896).
+Natasha,Crater,19.97590,-31.16320,10.985,4163,Russian female name.
+Kepinski,Crater,28.62820,126.71760,31.669,2993,Felicjan; Polish astronomer (1885-1966).
+Khvol son,Crater,-14.12590,111.87090,55.877,3018,Orest Danilovich; Soviet physicist (1852-1934).
+Kibal chich,Crater,2.72130,-147.17870,91.667,3020,Nikolaj Ivanovich; Russian rocketry scientist (1853-1881).
+Kircher,Crater,-67.00750,-45.48180,71.197,3047,Athanasius; German humanitarian (1601-1680).
+Kidinnu,Crater,35.79260,122.94540,55.101,3024,Or Cidenas; Babylonian astronomer (unkn-c. 343 B.C.).
+Lassell,Crater,-15.48660,-7.90340,21.821,3286,William; British astronomer (1799-1880).
+Kies,Crater,-26.30720,-22.62530,45.541,3025,"Johann; German mathematician, astronomer (1713-1781)."
+Kuo Shou Ching,Crater,8.10440,-134.65650,33.484,3163,Chinese astronomer (1231-1316).
+Kiess,Crater,-6.40920,84.11080,67.787,3026,Carl Clarence; American astrophysicist (1887-1967).
+Liebig,Crater,-24.35410,-48.29900,38.962,3397,"Justus, Baron von Liebig; German chemist (1803-1873)."
+Kirchhoff,Crater,30.30180,38.84440,24.380,3048,Gustav Robert; German physicist (1824-1887).
+Kirkwood,Crater,68.33980,-156.66290,68.122,3050,Daniel; American astronomer (1814-1895).
+Klaproth,Crater,-69.85290,-26.26140,121.373,3061,"Martin Heinrich; German chemist, mineralogist (1743-1817)."
+Klein,Crater,-11.98640,2.52640,43.474,3062,Hermann Joseph; German astronomer (1844-1914).
+Klute,Crater,36.92530,-141.76280,77.467,3065,Daniel O'Donnell; American rocketry scientist (1921-1964).
+Kleymenov,Crater,-32.47750,-140.35550,55.975,3064,Ivan Terent'evich; Soviet rocketry scientist (1898-1938).
+Taylor,Crater,-5.28230,16.64790,36.353,5889,Brook; British mathematician (1685-1731).
+Knox Shaw,Crater,5.35670,80.19360,13.440,3067,Harold; British astronomer (1885-1970).
+Koch,Crater,-42.13110,150.33060,94.702,3068,Robert; German doctor; Nobel laureate (1843-1910).
+Kolhorster,Crater,10.78750,-115.01150,78.778,3078,Werner; German physicist (1887-1946).
+Konoplev,Crater,-28.16160,-124.37010,27.674,3085,B.T.; Soviet radio engineer (1912-1960).
+Kohlschutter,Crater,14.24260,153.94550,56.251,3071,Arnold; German astronomer (1883-1969).
+Leakey,Crater,-3.18950,37.46330,12.480,3316,Louis Seymour Bazett; British archaeologist (1903-1972).
+Naumann,Crater,35.37980,-62.01980,9.927,4165,Karl Friedrich; German geologist (1797-1873).
+Kopff,Crater,-17.39030,-89.68000,40.489,3088,August; German astronomer (1882-1960).
+Lacus Timoris,Mare,-39.42150,-27.95220,153.649,3220,"""Lake of Fear."""
+Komarov,Crater,24.58680,152.24800,80.427,3082,Vladimir Mikhaylovich; Soviet cosmonaut (1927-1967).
+Lacus Perseverantiae,Mare,7.83770,61.93490,70.640,3215,"""Lake of Perseverance."""
+Lacus Solitudinis,Mare,-27.52300,103.87640,122.672,3216,"""Lake of Solitude."""
+Kondratyuk,Crater,-15.33490,115.80290,97.971,3083,Yury Vasilyevich; Soviet rocketry scientist (1897-1942).
+Tebbutt,Crater,9.45910,53.51890,33.992,5893,John; Australian astronomer (1834-1916).
+Korolev,Crater,-4.19130,-157.40820,423.411,3090,Sergey Pavlovich; Soviet rocketry scientist (1906-1966).
+Kovalevskaya,Crater,30.86130,-129.43500,113.709,3104,Sofya Vasilyevna; Russian mathematician (1850-1891).
+Konstantinov,Crater,19.55720,158.34150,68.077,3087,Konstantin Ivanovich; Russian rocketry scientist (1817-1871).
+Kramarov,Crater,-2.29460,-98.89180,21.048,3113,Grigory Moiseevich; Soviet space scientist (1887-1970).
+Kostinskiy,Crater,14.43320,118.85340,67.911,3096,Sergey Konstantinovich; Soviet astronomer (1867-1936).
+Krieger,Crater,29.02360,-45.60910,22.869,3120,Johann Nepomuk; German selenographer (1865-1902).
+Koval skiy,Crater,-21.89160,101.03440,44.974,3105,Marian Albertovich; Russian astronomer (1821-1884). (Spelling changed from Koval'skij.)
+Kozyrev,Crater,-46.64190,129.59440,59.353,3109,Nikolai Alexandrovich; Soviet astronomer (1908-1983).
+Krafft,Crater,16.55760,-72.72160,51.146,3111,"Wolfgang Ludwig; German-Russian astronomer, physicist (1743-1814)."
+Kramers,Crater,53.28040,-127.97920,61.591,3114,Hendrik Anthony; Dutch physicist (1894-1952).
+Krasnov,Crater,-29.93350,-79.82200,41.171,3115,Aleksander V.; Russian astronomer (1866-1907).
+Kreiken,Crater,-9.04810,84.55220,29.365,3118,Egbert Adriaan; Dutch astronomer (1896-1964).
+Krasovskiy,Crater,3.79020,-175.63350,61.675,3117,Theodosy Nicolaevich; Soviet geodesist (1878-1948).
+Krusenstern,Crater,-26.30000,5.75780,46.440,3127,"Adam Johann, Baron Von; Russian explorer (1770-1846)."
+La Condamine,Crater,53.53710,-28.21800,37.827,3186,"Charles-Marie de; French astronomer, physicist (1701-1774)."
+Krylov,Crater,35.26380,-166.11290,49.829,3128,"Aleksei Nikolaevich; Soviet mathematician, mechanical engineer (1863-1945)."
+Maclear,Crater,10.52210,20.10490,20.339,3558,Sir Thomas; Irish-born South African astronomer (1794-1879).
+Kugler,Crater,-53.44090,104.09940,65.871,3137,Franz Xaver; German-Babylonian chronologist (1862-1929).
+Kuiper,Crater,-9.77500,-22.68330,6.276,3138,Gerard Peter; Dutch-American astronomer (1905-1973).
+Kulik,Crater,41.97700,-154.62860,60.458,3143,Leonid Alekseevich; Soviet mineralogist (1883-1942).
+Lents  Lenz,Crater,2.72340,-102.29990,21.984,3348,Heinrich Friedrich Emil; Russian physicist (1804-1865).
+Kurchatov,Crater,38.29530,141.73540,110.959,3165,Igor' Vasil'evich; Soviet nuclear physicist (1903-1960).
+Priscilla,Crater,-10.95640,-6.21160,1.499,4826,Latin female name.
+Kastner,Crater,-6.90190,78.93670,116.075,3182,"Abraham Gotthelf; German mathematician, physicist (1719-1800)."
+Konig,Crater,-24.22760,-24.67920,22.856,3183,"Rudolf; Austrian mathematician, astronomer (1865-1927)."
+La Perouse,Crater,-10.66900,76.28090,80.402,3189,"Jean Francois de Galoup, Comte De La Pérouse; French explorer (1741-1788)."
+Maclaurin,Crater,-1.92350,67.98940,54.332,3557,Colin; Scottish mathematician (1698-1746). (Spelling changed from MacLaurin.)
+Lacroix,Crater,-37.93370,-59.20000,36.074,3201,Sylvestre Francois; French mathematician (1765-1843).
+Lacus Aestatis,Mare,-14.83380,-68.56970,86.387,3202,"""Lake of Summer."""
+Lacus Autumni,Mare,-11.81500,-83.17240,195.645,3203,"""Lake of Autumn."""
+Leonov,Crater,19.06520,148.36280,34.043,3352,Aleksey Arkhipovich; Soviet cosmonaut (1934-2019).
+Letronne,Crater,-10.50060,-42.48790,117.587,3363,Jean Antoine; French archaeologist (1787-1848).
+Lacus Doloris,Mare,16.80130,8.61490,102.902,3205,"""Lake of Sorrow."""
+Lacus Excellentiae,Mare,-35.65480,-43.57660,197.739,3206,"""Lake of Excellence."""
+Lacus Felicitatis,Mare,18.52000,5.35880,98.482,3207,"""Lake of Happiness."""
+Longomontanus,Crater,-49.55160,-21.87930,145.497,3465,"Christian Sorensen; Danish astronomer, mathematician (1562-1647)."
+Louise,Crater,28.48660,-34.19610,0.641,3483,French female name.
+Love,Crater,-6.33280,129.17120,90.077,3487,"Augustus Edward Hough; British mathematician, geophysicist (1863-1940)."
+Littrow,Crater,21.50370,31.39410,28.518,3427,Johann Josef von; Bohemian astronomer (1781-1840).
+Neander,Crater,-31.35270,39.88500,49.220,4180,"Neumann, Michael; German mathematician (1529-1581)."
+Lacus Mortis,Mare,45.13480,27.31910,158.782,3212,"""Lake of Death."""
+Leucippus,Crater,29.24100,-116.41380,57.034,3364,Greek philosopher (unkn-fl. c. 440 B.C.).
+Leuschner,Crater,1.66570,-109.05080,50.142,3366,Armin Otto; American astronomer (1868-1953).
+Lacus Oblivionis,Mare,-20.38810,-168.52420,49.014,3213,"""Lake of Forgetfulness."""
+Lacus Odii,Mare,19.21800,7.27290,72.678,3214,"""Lake of Hatred."""
+Pickering,Crater,-2.87640,6.99180,15.397,4722,Edward Charles; American astronomer (1846-1919); William H.; American astronomer (1858-1938).
+Nearch,Crater,-58.58060,39.01300,72.793,4181,Nearchus of Crete; Greek explorer (unkn-fl. 312 B.C.).
+Piccolomini,Crater,-29.69980,32.19860,87.581,4721,Alessandro; Italian astronomer (1508-1578).
+Pictet,Crater,-43.56360,-7.49240,59.949,4724,"Pictet-Turretin, Marc-Auguste; Swiss physicist (1752-1825)."
+Lacus Temporis,Mare,46.77280,56.20530,205.297,3219,"""Lake of Time."""
+Lade,Crater,-1.32620,9.99010,58.109,3223,Heinrich Eduard von; German astronomer (1817-1904).
+Lalande,Crater,-4.45560,-8.64670,23.541,3245,Joseph Jérôme Le François de; French astronomer (1732-1807).
+Lamb,Crater,-42.67350,100.94180,103.551,3252,"Sir Horace; British mathematician, physicist (1849-1934)."
+Lagalla,Crater,-44.48470,-22.35990,88.776,3228,Giulio Cesare; Italian philosopher (1571-1624).
+Lallemand,Crater,-14.40070,-84.20630,16.686,3246,Andre; French astronomer (1904-1978).
+Lagrange,Crater,-32.60260,-71.44740,162.213,3233,Joseph Louis; Italian mathematician (1736-1813).
+Lamarck,Crater,-23.12050,-70.05770,114.655,3249,Jean Baptiste Pierre Antoine de Monet; French natural historian (1744-1829).
+Lambert,Crater,25.77170,-20.98640,30.121,3253,"Johann Heinrich; German astronomer, mathematician, physicist (1728-1777); also for Gérard; French physicist (1930-2008)."
+Lampland,Crater,-31.16780,131.50970,63.042,3259,Carl Otto; American astronomer (1873-1951).
+Lamont,Crater,5.13810,23.31640,83.234,3256,Johann von; Scottish-born German astronomer (1805-1879).
+Lansberg,Crater,-0.31180,-26.62730,38.746,3276,Philippe van; Belgian astronomer (1561-1632).
+Lame,Crater,-14.75530,64.55900,84.279,3261,Gabriel; French mathematician (1795-1870).
+Lamech,Crater,42.78900,13.15070,12.409,3262,Felix Chemla; French selenographer (1894-1962).
+Landau,Crater,42.16290,-119.33970,218.147,3264,Lev Davidovich; Soviet physicist; Nobel laureate (1908-1968).
+Lander,Crater,-15.33710,131.80680,40.050,3265,Richard Lemon; British explorer (1804-1834).
+Lane,Crater,-9.50100,132.36480,53.757,3268,"Jonathan Homer; American physicist, astrophysicist (1819-1880)."
+Peters,Crater,68.06930,29.39210,14.668,4670,Christian August Friedrich; German astronomer (1806-1880).
+Langemak,Crater,-9.93360,119.45310,104.758,3269,Georgij Erikhovich; Soviet rocketry scientist (1898-1938).
+Langevin,Crater,44.16620,162.69120,57.796,3270,Paul; French physicist (1872-1946).
+Langley,Crater,51.16620,-86.04990,59.170,3271,"Samuel Pierpont; American astronomer, physicist (1834-1906)."
+Langmuir,Crater,-35.84610,-128.89490,91.503,3272,"Irving; American physicist, chemist; Nobel laureate (1881-1957)."
+Langrenus,Crater,-8.86040,61.03800,131.977,3273,"Langren, Michel Florent van; Belgian selenographer, engineer (c. 1600-1675)."
+Laue,Crater,28.29040,-97.05120,89.165,3297,Max Theodor Felix von; German physicist; Nobel laureate (1879-1960).
+Lauritsen,Crater,-27.54430,96.30900,51.243,3303,Charles Christian; Danish-American physicist (1892-1968).
+Lavoisier,Crater,38.16940,-81.25300,71.011,3307,Antoine Laurent; French chemist (1743-1794).
+Moltke,Crater,-0.59280,24.16420,6.155,3957,"Helmuth Karl, Graf von; German benefactor (1800-1891)."
+Lawrence,Crater,7.35190,43.29650,24.022,3308,"Ernest Orlando; American physicist; Nobel laureate (1901-1958), and Robert Henry, Jr.; American astronaut (1935-1967)."
+Le Gentil,Crater,-74.27390,-76.01990,125.384,3311,Guillaume Hyazinthe; French astronomer (1725-1792).
+Le Monnier,Crater,26.65600,30.50150,68.395,3312,"Pierre Charles; French astronomer, physicist (1715-1799)."
+Lindbergh,Crater,-5.41230,52.90330,13.342,3408,Charles Augustus; American aviator (1902-1974).
+Petermann,Crater,74.34680,67.89230,76.949,4669,August Heinrich; German geographer (1822-1878).
+Leavitt,Crater,-44.85610,-139.89220,69.310,3319,Henrietta Swan; American astronomer (1868-1921).
+Lee,Crater,-30.65740,-40.75900,41.173,3328,"John; British astronomer, humanitarian (1783-1866)."
+Lebedev,Crater,-46.80390,107.88560,121.800,3320,Pëtr Nikolajevich; Russian physicist (1866-1912).
+Lebedinskiy,Crater,7.84400,-164.88760,63.392,3322,Aleksandr I.; Soviet astrophysicist (1913-1967).
+Lebesgue,Crater,-5.13600,88.97470,11.392,3323,Henri Leon; French mathematician (1875-1941).
+Legendre,Crater,-28.92200,70.01930,78.082,3330,Adrien Marie; French mathematician (1752-1833).
+Monge,Crater,-19.24100,47.54430,36.604,3965,Gaspard; French mathematician (1746-1818).
+Lehmann,Crater,-39.95550,-56.16740,53.848,3331,Jacob Heinrich Wilhelm; German astronomer (1800-1863).
+Lemaitre,Crater,-61.36200,-149.97780,93.698,3340,Georges Henri Joseph Édouard; Belgian mathematician (1894-1966).
+Levi Civita,Crater,-23.34380,143.13890,108.225,3367,"Tullio; Italian mathematician, physicist (1873-1941)."
+Lewis,Crater,-18.50730,-114.22930,40.316,3369,Gilbert Newton; American chemist (1875-1946).
+Lexell,Crater,-35.77530,-4.26510,63.703,3370,"Anders Johan; Swedish-Russian mathematician, astronomer (1740-1784)."
+Lichtenberg,Crater,31.85370,-67.71610,19.529,3393,Georg Christoph; German physicist (1742-1799).
+Ley,Crater,42.10560,154.83910,81.046,3372,Willy; German-American rocketry scientist (1906-1969).
+Licetus,Crater,-47.18960,6.54350,75.418,3392,"Liceti, Fortunio; Italian physicist, philosopher, doctor (1577-1657)."
+Lilius,Crater,-54.60180,6.09360,61.177,3402,"Luigi Giglio; Italian doctor, philosopher, chronologist (unkn-1576)."
+Linda,Crater,30.68700,-33.37550,1.106,3406,Spanish female name.
+Lindblad,Crater,70.03360,-99.22240,59.366,3409,Bertil; Swedish astronomer (1895-1965).
+Linne,Crater,27.74640,11.79940,2.229,3413,Carl von; Swedish botanist (1707-1778).
+Lindenau,Crater,-32.34880,24.77420,53.077,3410,Bernhard von; German astronomer (1780-1854).
+Lindsay,Crater,-6.99750,13.01010,32.230,3411,Eric M.; Irish astronomer (1907-1974).
+Brill,Crater,-88.27000,-93.41000,17.000,16195,Yvonne; Canadian-American rocket scientist (1924-2013).
+Lippershey,Crater,-25.96130,-10.38100,6.743,3417,Hans (Jan Lapprey); Dutch optician (unkn-1619).
+Lippmann,Crater,-55.42740,-114.31730,160.069,3418,Gabriel; French physicist; Nobel laureate (1845-1921).
+Litke  Lutke,Crater,-16.76060,123.12290,38.176,3425,Fyodor Petrovich; Russian geographer (1797-1882).
+Lobachevskiy,Crater,9.75650,113.07330,87.255,3439,Nikolay Ivanovich; Russian mathematician (1793-1856).
+Maestlin,Crater,4.89740,-40.71650,6.819,3570,Michael; German mathematician (1550-1631).
+Lockyer,Crater,-46.27330,36.59500,35.076,3443,Sir Joseph Norman; British astrophysicist (1836-1920).
+Loewy,Crater,-22.69310,-32.85230,22.453,3450,Maurice (Moritz); French astronomer (1833-1907).
+Lodygin,Crater,-17.42390,-146.77800,56.112,3449,Aleksandr Nikolaevich; Russian inventor (1847-1923).
+Lohrmann,Crater,-0.43990,-67.38260,31.253,3452,Wilhelm Gotthelf; German selenographer (1796-1840).
+Lohse,Crater,-13.76210,60.30790,43.341,3453,Oswald; German astronomer (1845-1915).
+Lomonosov,Crater,27.35010,98.27860,90.690,3462,"Mikhail Vasilievich; Russian poet, scientist, and grammarian (1711-1765)."
+Lubbock,Crater,-3.98590,41.78860,14.094,3498,"Sir John William; British astronomer, mathematician (1803-1865)."
+Mairan,Crater,41.59650,-43.49790,39.492,3597,Jean Jacques D'Ortous De; French geophysicist (1678-1771).
+Lovelace,Crater,82.08040,-109.50960,57.063,3488,"William Randolph, II; American doctor, space scientist (1907-1965)."
+Lovell,Crater,-36.74190,-142.47230,35.096,3489,"James A., Jr.; American astronaut (1928-Live)."
+Lowell,Crater,-12.96550,-103.41790,62.648,3493,Percival; American astronomer (1855-1916).
+Mons Pico,Mons,45.82000,-8.87000,24.419,3992,"Spanish for ""peak."""
+Lubiniezky,Crater,-17.88160,-23.89410,42.971,3499,Stanislaus; Polish astronomer (1623-1675).
+Lucian,Crater,14.34130,36.78200,6.847,3503,Of Samosata; Greek writer (125-190).
+Lucretius,Crater,-8.22240,-121.24380,64.611,3505,Titus Lucretius Carus; Roman scientific philosopher (c. 94-55 B.C.).
+Marco Polo,Crater,15.52340,-2.04840,28.252,3658,Italian explorer (1254-1324).
+Ludwig,Crater,-7.72160,97.45290,23.290,3508,Carl Friedrich Wilhelm; German physiologist (1816-1895).
+Luther,Crater,33.19670,24.15020,9.287,3523,Carl Theodor Robert; German astronomer (1822-1900).
+Palus Putredinis,Mare,27.35600,0.00390,180.451,4566,"""Marsh of Decay."""
+Lyapunov,Crater,26.42900,89.36390,67.581,3526,"Aleksandr Mikhailovich; Russian mathematician, engineer (1857-1918)."
+Lyell,Crater,13.62820,40.55640,31.167,3532,Sir Charles; Scottish geologist (1797-1875).
+Lyman,Crater,-64.95840,162.47000,83.253,3534,Theodore; American physicist (1874-1954).
+Macrobius,Crater,21.25560,45.97020,62.790,3560,Ambrosius Aurelius Theodosius; Roman writer (unkn-fl. c. 410).
+Lyot,Crater,-50.46580,84.80400,150.600,3537,Bernard Ferdinand; French astronomer (1897-1952).
+Magelhaens,Crater,-11.97580,44.07400,37.205,3578,Fernao De (Ferdinand Magellan); Portuguese explorer (1480-1521).
+Main,Crater,80.86940,10.40850,47.425,3595,Robert; British astronomer (1808-1878).
+Maginus,Crater,-50.03370,-5.98370,155.578,3581,"Magini, Giovanni Antonio; Italian astronomer, mathematician (1555-1617)."
+Maksutov,Crater,-40.74700,-168.65290,83.835,3602,Dmitrij Dmitrievich; Soviet optician (1896-1964).
+Petit,Crater,2.32250,63.46160,5.041,4671,Alexis Therese; French physicist (1771-1820).
+Malapert,Crater,-84.99980,11.40310,72.385,3603,"Charles; Belgian astronomer, mathematician, philosopher (1581-1630)."
+Mallet,Crater,-45.41290,54.05460,58.919,3610,"Robert; Irish seismologist, engineer (1810-1881)."
+Malyy,Crater,22.02940,105.55840,41.290,3613,Aleksandr L'vovich; Soviet rocketry scientist (1907-1961).
+Manilius,Crater,14.45200,9.07370,38.339,3631,Marcus; Roman writer (unkn-c. 50 B.C.).
+Manners,Crater,4.57010,19.99460,15.045,3633,Russell Henry; British astronomer (1800-1870).
+Manuel,Crater,24.46650,11.35570,0.568,3644,Spanish male name.
+Manzinus,Crater,-67.51000,26.37360,95.971,3646,"Manzini, Carlo Antonio; Italian astronomer (1599-1677)."
+Maraldi,Crater,19.36060,34.79720,39.618,3650,"Giovanni Domenico; Italian-born French astronomer, geodesist (1709-1788); Giacomo Filippo; Italian-born French astronomer (1665-1729)."
+Marci,Crater,22.22830,-167.57210,24.466,3657,Jan Marek Marci von Kronland; Czechoslovakian physicist (1595-1667).
+Marconi,Crater,-9.48120,145.20250,72.877,3659,"Guglielmo; Italian physicist, inventor; Nobel laureate (1874-1937)."
+Mare Anguis,Mare,22.42680,67.57530,145.986,3664,"""Serpent Sea."""
+Mare Ingenii,Mare,-33.24580,164.82680,282.204,3679,"""Sea of Cleverness."""
+Mare Insularum,Mare,7.79200,-30.64020,511.933,3680,"""Sea of Islands."""
+Mare Cognitum,Mare,-10.53080,-22.31440,350.009,3670,"""Sea that has become known."" Ranger VII impact site."
+Mare Crisium,Mare,16.17740,59.10370,555.921,3671,"""Sea of Crises."""
+Petrov,Crater,-61.36180,88.17520,55.441,4675,Evgenij Stepanovich; Soviet rocketry scientist (1900-1942).
+Pytheas,Crater,20.56700,-20.59430,18.808,4887,"Of Marseilles; Greek navigator, geographer (c. 308 B.C.)."
+Markov,Crater,53.43330,-62.84050,39.919,3720,Aleksandr Vladimirovich; Soviet astrophysicist (1897-1968); Andrei Andreevich; Russian mathematician (1856-1922).
+Moulton,Crater,-60.90810,97.56780,54.704,4055,Forest R.; American astronomer (1872-1952).
+Mohorovicic,Crater,-18.73050,-164.83170,49.968,3946,Andrija; Croatian geophysicist (1857-1936). (Spelling changed from Mohoróvičic.)
+Menelaus,Crater,16.25930,15.92940,27.133,3840,"Of Alexandria; Greek geometer, astronomer (c. A.D. 98)."
+Moigno,Crater,66.26670,28.79520,36.827,3947,"Francois Napoleon Marie; French mathematician, physicist (1804-1884)."
+Murakami,Crater,-23.38260,-140.97030,44.519,4070,"Harutaro; Japanese physicist, astronomer (1872-1947)."
+Moiseev,Crater,9.44120,103.25620,61.556,3949,Nikolay Dmitrievich; Soviet astronomer (1902-1955).
+Moissan,Crater,4.77080,137.44860,22.446,3950,Ferdinand Frederic Henri; French chemist; Nobel laureate (1852-1907).
+Petrie,Crater,45.14220,108.46600,32.861,4673,Robert Methven; Scottish-born Canadian astrophysicist (1906-1966).
+Mare Tranquillitatis,Mare,8.34870,30.83460,875.749,3691,"""Sea of Tranquility."""
+Mare Undarum,Mare,7.49120,68.65890,244.843,3693,"""Sea of Waves."""
+Petropavlovskiy,Crater,36.92420,-115.27570,64.065,4674,Boris S.; Soviet rocketry engineer (1898-1933).
+Mare Nubium,Mare,-20.58940,-17.28720,714.499,3684,"""Sea of Clouds."""
+Mare Orientale,Mare,-19.86550,-94.67030,294.155,3685,"""Eastern sea."""
+Marinus,Crater,-39.37590,76.57390,56.554,3712,Of Tyre; Greek geographer (unkn-c. 100).
+Mariotte,Crater,-28.45670,-139.06390,70.272,3713,Edme; French physicist (1620-1684).
+Marius,Crater,11.89680,-50.83550,40.089,3715,"Mayer, Simon; German astronomer (1573-1624)."
+Mary,Crater,18.92510,27.39220,0.528,3731,English form of Hebrew female name.
+McClure,Crater,-15.31920,50.23690,23.965,3778,Robert Le Mesurier; British explorer (1807-1873).
+Mason,Crater,42.69960,30.50870,33.333,3742,Charles; British astronomer (1730-1787).
+Maunder,Crater,-14.52500,-93.87550,53.798,3756,Annie Scott Dill Russell; British astronomer (1868-1947); Edward Walter; British astronomer (1851-1928).
+Montes Teneriffe,Mons,47.89080,-13.18720,111.983,4019,Named from terrestrial island.
+Maupertuis,Crater,49.69680,-27.28290,45.485,3758,Pierre Louis Moreau de; French mathematician (1698-1759).
+McDonald,Crater,30.38840,-20.88350,6.967,3779,William Johnson; American benefactor (1844-1926); Thomas Logie; Scottish selenographer (1901-1973).
+McAuliffe,Crater,-33.24330,-149.77200,19.113,3777,Sharon Christa Corrigan; civilian school teacher member of the Challenger crew (1948-1986).
+Maurolycus,Crater,-41.77190,13.92010,115.350,3760,"Maurolico, Francesco; Italian mathematician (1494-1575)."
+Maxwell,Crater,29.90480,98.52560,109.241,3765,James Clerk; British physicist (1831-1879).
+McAdie,Crater,2.10970,92.21820,41.003,3776,Alexander George; American meteorologist (1863-1943).
+Mons Piton,Mons,40.71670,-0.92270,22.502,3993,Named from Mt. Piton on Tenerife Islands.
+McKellar,Crater,-15.71810,-170.86180,50.163,3780,Andrew; Canadian astronomer (1910-1960).
+Plinius,Crater,15.35690,23.60670,41.313,4762,Gaius Plinius Secundus (The Elder); Roman natural scientist (23-79).
+McLaughlin,Crater,47.00810,-92.82770,75.290,3781,Dean Benjamin; American astronomer (1901-1965).
+Montes Spitzbergen,Mons,34.47240,-5.21350,59.187,4017,"German for ""sharp peaks"", and named for resemblance to the terrestrial island group."
+Montes Taurus,Mons,27.32320,40.33550,166.163,4018,Named from terrestrial Taurus Mts.
+McMath,Crater,16.63030,-166.09180,88.585,3783,"Francis Charles; American engineer, astronomer (1867-1938); Robert Raynolds; American astronomer (1891-1962)."
+McNair,Crater,-35.93010,-147.95190,32.017,3785,Ronald Ewald; member of the Challenger crew (1950-1986).
+McNally,Crater,22.49590,-127.65150,47.032,3786,Paul Aloysius; American astronomer (1890-1955).
+Mechnikov,Crater,-10.47400,-148.98510,58.827,3788,Ilya Ilich; Russian-French bacteriologist; Nobel laureate (1845-1916).
+Mee,Crater,-43.62530,-35.18720,134.108,3797,Arthur Butler Phillips; Scottish astronomer (1860-1926).
+Osman,Crater,-10.97820,-6.25190,1.794,4511,Turkish male name.
+Mees,Crater,13.57000,-96.18030,51.551,3798,Charles Edward Kenneth; British-born American photographer (1882-1960).
+Meggers,Crater,24.30060,122.94110,51.155,3802,William Frederick; American physicist (1888-1966).
+Meitner,Crater,-10.87150,113.10400,87.273,3807,Lise; Austrian physicist (1878-1968).
+Melissa,Crater,8.12220,121.77770,17.208,3819,Greek female name.
+Mendel,Crater,-48.82820,-109.86130,139.651,3835,Gregor Johann; Austrian biologist (1822-1884).
+Mendeleev,Crater,5.37540,141.16760,325.127,3837,Dmitri Ivanovich; Russian chemist (1834-1907).
+Mercator,Crater,-29.25350,-26.11040,46.322,3849,"Gerard De Kremer (Gerhardus Mercator); Belgian cartographer, geographer, mathematician (1512-1594)."
+Mercurius,Crater,46.66340,66.07030,64.302,3850,Mercury; Roman mythical messenger.
+Merrill,Crater,74.83000,-117.44780,56.991,3860,Paul Willard; American astronomer (1887-1961).
+Mersenius,Crater,-21.49280,-49.33620,84.461,3862,"Mersenne, Marin; French mathematician, physicist (1588-1648)."
+Meshcherskiy,Crater,12.10610,125.52640,65.944,3866,Ivan Vsevolodovich; Russian mathematician (1859-1935).
+Milichius,Crater,10.00590,-30.23140,12.190,3897,"Milich, Jacob; German doctor, mathematician, astronomer (1501-1559)."
+Messala,Crater,39.30790,60.05910,122.398,3868,(Ma-Sa-Allah); Jewish astronomer (unkn- c. 815).
+Messier,Crater,-1.90380,47.65330,13.795,3869,Charles; French astronomer (1730-1817).
+Mons Hadley,Mons,26.69480,4.11830,26.396,3983,"John, British instrument maker (1682-1744)."
+Metius,Crater,-40.42440,43.37270,83.814,3873,Adriaan Adriaanszoon; Dutch astronomer (1571-1635).
+Wallace,Crater,20.25710,-8.74910,25.715,6477,Alfred Russel; British natural historian (1823-1913).
+Madler,Crater,-11.04150,29.75900,27.581,4091,Johann Heinrich; German astronomer (1794-1874).
+Meton,Crater,73.56730,19.62620,124.702,3874,Greek astronomer (unkn-fl. 432 B.C.).
+Mezentsev,Crater,71.77120,-129.63610,84.511,3876,Yurij Borisovich; Soviet rocket scientist (1929-1965).
+Milne,Crater,-31.00300,112.78210,259.969,3904,"Edward Arthur; British mathematician, astrophysicist (1896-1950)."
+Michelson,Crater,6.72460,-121.54600,123.143,3883,Albert Abraham; German-American physicist; Nobel laureate (1852-1931).
+Mons Maraldi,Mons,20.33880,35.50120,15.896,3989,Named from nearby crater.
+Mons Moro,Mons,-11.83870,-19.84370,13.681,3990,Antonio Lazzaro; Italian Earth scientist (1687-1764).
+Mons Penck,Mons,-10.00380,21.74480,37.590,3991,Albrecht; German geographer (1858-1945).
+Milankovic,Crater,76.52630,171.35140,94.211,3892,Milutin; Yugoslavian astronomer (1879-1958).
+Millikan,Crater,46.75990,121.51520,93.972,3900,Robert Andrews; American physicist; Nobel laureate (1868-1953).
+Mills,Crater,8.54470,155.74090,35.654,3903,Mark Muir; American physicist (1917-1958).
+Mineur,Crater,24.66560,-161.72980,72.284,3911,"Henri; French mathematician, astronomer (1899-1954)."
+Mons Rumker,Mons,40.76070,-58.37750,73.249,3994,Karl Ludwig Christian; German astronomer (1788-1862).
+Minkowski,Crater,-56.12910,-145.80110,107.513,3913,Hermann; German mathematician (1864-1909); Rudolph Leo Bernhard; American astronomer (1895-1976).
+Mitchell,Crater,49.76960,20.17100,32.150,3932,Maria; American astronomer (1818-1889).
+Mutus,Crater,-63.64790,29.92540,76.335,4083,"Vincente Mut, or Muth; Spanish astronomer (unkn-1673)."
+Monira,Crater,-12.54320,-1.73270,1.073,3968,Arabic female name.
+Mitra,Crater,17.76440,-154.65140,97.096,3935,Sisir Kumar; Indian physicist (1890-1963).
+Popov,Crater,16.93360,99.37590,71.395,4800,"Aleksandr Stepanovich; Russian physicist, engineer (1859-1905); C.; Bulgarian astronomer (1880-1966)."
+Muller,Crater,-7.63910,2.03860,23.400,4095,Karl; Czechoslovakian astronomer (1866-1942).
+Porter,Crater,-56.14680,-10.18290,51.465,4803,Russell Williams; American telescope designer (1871-1949).
+Mons Delisle,Mons,29.42490,-35.78830,32.422,3976,Named from nearby crater.
+Mons Dieter,Mons,4.99670,120.29770,20.411,3977,German male name.
+Mons Esam,Mons,14.60810,35.70570,7.921,3979,Arabic male name.
+Mons Ganau,Mons,4.79190,120.58880,13.493,3980,African male name.
+Mobius,Crater,15.63230,101.13080,48.958,4093,"August Ferdinand; German mathematician, astronomer (1790-1868)."
+Mosting,Crater,-0.70090,-5.88080,24.377,4094,Johan Sigismund von; Danish benefactor (1759-1843).
+Mons Hansteen,Mons,-12.19480,-50.21480,30.648,3985,Named from nearby crater.
+Mons Herodotus,Mons,27.50150,-52.93570,6.765,3986,Named from nearby crater.
+Mons Huygens,Mons,19.91880,-2.85710,41.968,3987,"Christiaan; Dutch astronomer, mathematician, physicist (1629-1695)."
+Nagaoka,Crater,19.50660,154.04770,50.544,4106,Hantaro; Japanese physicist (1865-1940).
+Naonobu,Crater,-4.70020,57.93030,32.960,4148,Ajima; Japanese mathematician (c. 1732-1798).
+Posidonius,Crater,31.87830,29.99130,95.057,4808,Of Apamea; Greek geographer (135(?)-51(?) B.C.).
+Montes Agricola,Mons,29.05930,-54.07150,159.760,4002,Georgius; German Earth scientist (1494-1555).
+Montes Archimedes,Mons,25.39390,-5.24980,146.537,4005,Named from nearby crater.
+Montgolfier,Crater,47.05600,-160.08170,83.714,4024,Jacques-Étienne; French inventor (1745-1799); Joseph-Michael; French inventor (1740-1810).
+Moore,Crater,37.25150,-177.54980,52.665,4026,Joseph Haines; American astronomer (1878-1949).
+Moretus,Crater,-70.63460,-5.94700,114.447,4034,"Moret, Theodore; Belgian mathematician (1602-1667)."
+Plante,Crater,-10.21810,163.25620,36.798,4751,Gaston; French physicist (1834-1889).
+Plummer,Crater,-24.62330,-154.85690,75.702,4765,Henry Crozier Keating; British astronomer (1875-1946).
+Reiner,Crater,6.92000,-54.98300,29.848,4986,"Reinieri, Vincentio; Italian astronomer, mathematician (unkn-1648)."
+Plutarch,Crater,24.17680,79.05190,69.589,4766,Greek biographer (c. A.D.46-c. 120).
+Poczobutt,Crater,57.26780,-99.23320,212.355,4770,Martin Odlanicky; Polish astronomer (1728-1810).
+Pogson,Crater,-42.37850,111.11370,40.874,4774,Norman Robert; British astronomer (1829-1891).
+Poinsot,Crater,78.90200,-146.21500,65.110,4776,Louis; French mathematician (1777-1859).
+Poisson,Crater,-30.33930,10.56480,41.402,4777,Simeon Denis; French mathematician (1781-1840).
+Polybius,Crater,-22.46340,25.62740,40.809,4786,Greek historian (204(?)-122(?) B.C.).
+Montes Riphaeus,Mons,-7.48290,-27.60250,190.118,4014,Named from range in Asia (now Ural Mountains).
+Morley,Crater,-2.82010,64.61570,13.712,4038,Edward Williams; American chemist (1838-1923).
+Morozov,Crater,4.61880,127.32640,41.012,4040,Nikolaj Aleksandrovich; Soviet natural scientist (1854-1945).
+Palmieri,Crater,-28.64070,-47.79740,39.843,4562,"Luigi; Italian physicist, mathematician (1807-1896)."
+Morse,Crater,21.89670,-175.29060,72.766,4043,Samuel Finley Breese; American inventor (1791-1872).
+Richards,Crater,7.70330,140.09490,16.798,5025,Theodore William; American chemist; Nobel laureate (1868-1928).
+Mouchez,Crater,78.37870,-26.82450,82.781,4054,Ernest Amedee Barthelemy; French astronomer (1821-1892).
+Necho,Crater,-5.24830,123.24450,36.865,4182,Egyptian ruler (fl. 6th-7th century B.C.).
+Neison,Crater,68.20550,25.02330,51.027,4196,"(Neville), Edmund; British astronomer, selenographer (1849-1940)."
+Moseley,Crater,20.95430,-90.20080,88.889,4048,Henry Gwyn Jeffreys; British physicist (1887-1915).
+Protagoras,Crater,56.01770,7.34070,21.053,4849,Greek philosopher (c. 485-415 B.C.).
+Neper,Crater,8.76490,84.58200,144.318,4208,John; Scottish mathematician (1550-1617).
+Nernst,Crater,35.57020,-94.63620,121.523,4217,Walther Hermann; German physical chemist; Nobel laureate (1864-1941).
+Neujmin,Crater,-26.67950,125.17450,97.034,4223,Grigorij Nikolaevich; Soviet astronomer (1885-1946).
+Puiseux,Crater,-27.81790,-39.18700,24.952,4866,Pierre; French astronomer (1855-1928).
+Neumayer,Crater,-71.16140,70.92310,84.381,4226,"Georg Balthasar von; German meteorologist, hydrographer (1826-1909)."
+Newcomb,Crater,29.76230,43.66660,39.803,4232,Simon; Canadian-American astronomer (1835-1909).
+Nicholson,Crater,-26.21600,-85.21070,38.082,4248,Seth Barnes; American astronomer (1891-1963).
+Wallach,Crater,4.88890,32.26540,5.744,6479,Otto; German chemist; Nobel laureate (1847-1931).
+Newton,Crater,-76.52070,-17.44140,83.851,4235,"Sir Isaac; British mathematician, physicist, astronomer (1643-1727)."
+Nicolai,Crater,-42.47100,25.87150,40.541,4251,Friedrich Bernhard Gottfried; German astronomer (1793-1846).
+Nicollet,Crater,-21.94840,-12.49580,14.726,4253,Joseph Nicholas; French astronomer (1786-1843).
+Nielsen,Crater,31.80350,-51.75600,9.644,4256,Axel Vilfrid; Danish astronomer (1902-1970); Harald Herborg; American physicist (1903-1973).
+Niepce,Crater,72.19840,-120.14680,59.687,4257,"Joseph-Nicéphore; French physicist, photographer (1765-1833). (Spelling changed from Niépce.)"
+Nijland,Crater,33.19440,134.16820,35.458,4265,Albertus Antonie; Dutch astronomer (1868-1936).
+Nikolaev,Crater,35.07990,151.28020,42.670,4268,Andriyan Grigoryevich; Soviet cosmonaut (1929-2004).
+Spudis,Crater,-89.51000,-84.61000,13.000,16007,Paul D.; American planetary geologist (1952-2018).
+Nishina,Crater,-44.57390,-170.79780,62.125,4310,Yoshio; Japanese physicist (1890-1951).
+Nobel,Crater,14.73300,-101.38950,50.866,4320,Alfred Bernhard; Swedish inventor (1833-1896).
+Nobile,Crater,-85.27520,53.27250,79.272,4321,Umberto; Italian artic explorer (1885-1978).
+Nobili,Crater,0.16610,75.94860,41.790,4322,Leopoldo; Italian physicist (1784-1835).
+Nonius,Crater,-34.90240,3.78890,70.610,4330,Pedro Nuñez Salaciense; Portuguese mathematician (1502-1578).
+Polzunov,Crater,25.56750,115.00820,66.525,4789,Ivan Ivanovich; Russian heat engineer (1728-1766).
+Pomortsev,Crater,0.73660,66.91050,25.508,4791,Mikhail Mikhailovich; Russian rocketry scientist (1851-1916).
+Poncelet,Crater,75.90940,-54.57180,67.570,4793,"Jean-Victor; French mathematician, engineer (1788-1867)."
+Pons,Crater,-25.43470,21.55200,39.697,4795,Jean Louis; French astronomer (1761-1831).
+Pontanus,Crater,-28.42230,14.35620,55.662,4797,"Pontano, Giovanni Gioviani; Italian astronomer (1427-1503)."
+Norman,Crater,-11.78140,-30.35400,9.873,4336,Robert; British natural scientist (unkn-fl. c. 1590).
+Nunn,Crater,4.61510,91.14630,18.494,4359,Joseph; American engineer (1905-1968).
+Numerov,Crater,-70.51800,-162.20030,105.387,4354,Boris Vasilievich; Soviet astronomer (1891-1941).
+Nusl,Crater,32.19350,167.45060,60.579,4368,Frantisek; Czechoslovakian astronomer (1867-1925). (Spelling changed from Nüsl.)
+Noggerath,Crater,-48.82000,-45.84180,32.117,4379,"Johann Jakob; German geologist, mineralogist, seismologist (1788-1877)."
+Nother  Noether,Crater,66.34530,-114.17670,64.799,4380,Emmy; German mathematician (1882-1935).
+Oberth,Crater,62.49260,154.83800,49.521,4387,Hermann; Austrian space scientist (1894-1989).
+Mare Vaporum,Mare,13.20000,4.09000,242.458,3694,"""Sea of Vapors."""
+Obruchev,Crater,-38.66710,162.42970,72.226,4390,Vladimir Afanasievich; Soviet geologist (1863-1956).
+Oceanus Procellarum,Mare,20.67140,-56.67740,2592.238,4395,"""Ocean of Storms."""
+Oenopides,Crater,57.12530,-64.20280,73.469,4408,"Of Chios; Greek astronomer, geometrician (500(?)-430 B.C.)."
+Oersted,Crater,43.08570,47.25470,42.278,4410,"Hans Christian; Danish physicist, chemist (1777-1851)."
+Pupin,Crater,23.86880,-11.00040,2.166,4870,Michael Idvorsky; American physicist and inventor of Serbian origin (1858-1935).
+Ohm,Crater,18.32050,-113.77580,61.755,4417,Georg Simon; German physicist (1789-1854).
+Ramsden,Crater,-32.95640,-31.87500,25.105,4940,Jesse; British instrument maker (1735-1800).
+Oken,Crater,-43.75560,76.09140,78.667,4424,"(Okenfuss), Lorenz; German biologist, physiologist (1779-1851)."
+Olbers,Crater,7.29860,-76.14330,73.017,4432,"Heinrich Wilhelm Matthäus; German astronomer, doctor (1758-1840)."
+Olcott,Crater,20.57300,117.78830,79.938,4433,William Tyler; American astronomer (1873-1936).
+Olivier,Crater,58.72270,138.44340,78.451,4442,Charles Pollard; American astronomer (1884-1975).
+Omar Khayyam,Crater,58.20980,-102.21660,68.639,4456,"Al-Khayyāmī; Persian mathematician, astronomer, poet (c. 1048-c. 1131)."
+Onizuka,Crater,-36.37730,-149.78840,26.883,4468,Ellison Shoji; member of the Challenger crew (1946-1986).
+Opelt,Crater,-16.31550,-17.64010,48.732,4472,"Friedrich Wilhelm; German astronomer (1794-1863), Otto Moritz; German astronomer (1829-1912)."
+Oppenheimer,Crater,-35.31870,-166.03490,201.165,4480,J. (Julius) Robert; American physicist (1904-1967).
+Sinus Medii,Mare,1.63000,1.03000,286.674,5567,"""Bay of the center."""
+Pettit,Crater,-27.52050,-86.75360,36.670,4676,Edison; American astronomer (1889-1962).
+Petzval,Crater,-62.72900,-110.83050,93.472,4678,Joseph von; Austrian optician (1807-1891).
+Oresme,Crater,-42.61450,169.22360,82.051,4487,"Oresme, Nicole; French mathematician (1323(?)-1382)."
+Rutherford,Crater,10.56370,137.09170,15.975,5239,Sir Ernest; New Zealand-British physicist; Nobel laureate (1871-1937).
+Orlov,Crater,-25.76850,-175.08070,72.927,4493,Aleksandr Iakovlevich; Soviet astronomer (1880-1954); Sergei Vladimirovich; Soviet astronomer (1880-1958).
+Orontius,Crater,-40.36910,-3.95990,121.019,4497,"Oronce Fine (Orontius Finaeus Delphinatus); French mathematician, cartographer (1494-1555)."
+Osama,Crater,18.60900,5.26680,0.422,4503,Arabic male name
+Phillips,Crater,-26.57450,75.67060,104.215,4689,"John; British geologist, astronomer (1800-1874)."
+Phocylides,Crater,-52.79180,-57.31250,115.180,4704,Johannes Phocylides Holwarda (Jan Fokker); Dutch astronomer (1618-1651).
+Philolaus,Crater,72.22210,-32.88450,71.435,4691,"Of Croton; Greek mathematician, astronomer, philosopher (unkn-fl. 400 B.C.)."
+Sampson,Crater,29.57790,-16.53130,1.827,5296,"Ralph Allen; Irish-born British astronomer, mathematician (1866-1939)."
+Picard,Crater,14.56630,54.72400,22.348,4720,Jean; French astronomer (1620-1682).
+Osiris,Crater,18.64930,27.64580,0.957,4508,Egyptian male first name.
+Rankine,Crater,-3.86870,71.49390,10.480,4948,"William John Macquorn; Scottish physicist, engineer (1820-1872)."
+Piazzi,Crater,-36.15710,-68.00880,102.574,4717,Giuseppe; Italian astronomer (1746-1826).
+Piazzi Smyth,Crater,41.91380,-3.24310,12.958,4718,Charles; Italian-born Scottish astronomer (1819-1900).
+Ostwald,Crater,10.23510,121.94780,108.126,4514,Wilhelm; German chemist; Nobel laureate (1853-1932).
+Stearns,Crater,34.68280,162.60470,38.941,5685,Carl Leo; American astronomer (1892-1972).
+Palisa,Crater,-9.46680,-7.18860,33.474,4556,Johann; Czechoslovakian-Austrian astronomer (1848-1925).
+Palitzsch,Crater,-28.02390,64.38960,41.868,4558,Johann Georg; German astronomer (1723-1788).
+Susan,Crater,-10.99820,-6.30060,0.954,5776,English female name.
+O Day,Crater,-30.42380,157.29340,70.406,4540,Marcus; American physicist (1897-1961).
+Sulpicius Gallus,Crater,19.62620,11.67880,11.605,5757,Gaius; Roman astronomer (unkn-fl. c. B.C. 166).
+Paneth,Crater,62.59630,-94.63420,60.916,4576,Friedrich Adolf; German chemist (1887-1958).
+Pontecoulant,Crater,-58.77880,66.06730,91.404,4798,"Philippe Gustave Doulcet, Comte De Pontécoulant; French mathematician (1795-1874)."
+Pallas,Crater,5.47640,-1.65330,49.507,4560,"Peter Simon; German-born Russian geologist, natural historian (1741-1811)."
+Swasey,Crater,-5.45750,89.67040,24.845,5787,Ambrose; American inventor (1846-1937).
+Pannekoek,Crater,-4.19870,140.69370,67.502,4580,Antonie; Dutch astronomer (1873-1960).
+Spurr,Crater,27.91120,-1.26950,13.206,5675,Josiah Edward; American geologist (1870-1950).
+Parenago,Crater,25.87740,-108.91110,94.570,4587,Pavel Petrovich; Soviet astronomer (1906-1960).
+Papaleksi,Crater,10.14510,163.94730,92.033,4583,Nikolaj Dmitrievich; Soviet physicist (1880-1947).
+Paracelsus,Crater,-22.92260,163.44340,85.880,4584,"Philippus Aureolus Theophrastus Bombast von Hohenheim; Swiss-German doctor, chemist (1493-1541)."
+Paraskevopoulos,Crater,50.09310,-150.34480,98.874,4586,John Stefanos; Greek-American astronomer (1889-1951).
+Parsons,Crater,37.24670,-171.15940,41.124,4596,"John ""Jack"" Whiteside; American rocketry scientist (1914-1952)."
+Pascal,Crater,74.35700,-70.63010,108.205,4599,Blaise; French mathematician (1623-1662).
+Parkhurst,Crater,-33.28510,103.69350,93.083,4590,John A.; American astronomer (1861-1925).
+Sporer,Crater,-4.30250,-1.77450,25.572,5676,Friedrich Wilhelm Gustav; German astronomer (1822-1895).
+Parrot,Crater,-14.57310,3.29210,70.659,4594,"Johann Jacob Friedrich Wilhelm; Russian doctor, physicist (1792-1840)."
+Walter,Crater,28.04440,-33.81120,1.262,6482,German male name.
+Parry,Crater,-7.88340,-15.77940,47.282,4595,William Edward; British explorer (1790-1855).
+Zinner,Crater,26.64110,-58.86350,4.557,6741,Ernst; German astronomer (1886-1970).
+Paschen,Crater,-14.05790,-140.52800,127.358,4600,Friedrich; German physicist (1865-1940).
+Pasteur,Crater,-11.57690,104.90780,232.766,4604,"Louis; French chemist, microbiologist (1822-1895)."
+Pawsey,Crater,44.23830,145.29390,59.979,4622,Joseph Lade; Australian radio astronomer (1908-1962).
+Verne,Crater,24.95330,-25.37720,1.541,6358,Latin male name.
+Regnault,Crater,54.04380,-87.88050,51.306,4980,Henri Victor; French chemist; physicist (1810-1878).
+Pease,Crater,12.51200,-106.30460,40.839,4628,Francis Gladheim; American astronomer (1881-1938).
+Reichenbach,Crater,-30.47730,47.95450,64.848,4981,Georg von; German optician (1772-1826).
+Patricia,Crater,24.90750,0.49850,10.081,4610,English female name.
+Patsaev,Crater,-16.77380,133.59830,55.250,4611,"Viktor Ivanovich; Soviet engineer, cosmonaut (1933-1971)."
+Peek,Crater,2.75970,86.95820,12.545,4631,Bertrand Meigh; British astronomer (1891-1965).
+Pauli,Crater,-44.75880,137.35010,95.276,4613,Wolfgang; Austrian-American physicist; Nobel laureate (1900-1958).
+Peirce,Crater,18.26410,53.35360,18.860,4633,"Benjamin; American mathematician, astronomer (1809-1880)."
+Pavlov,Crater,-28.28420,142.40100,143.053,4616,Ivan Petrovich; Soviet physiologist; Nobel laureate (1849-1936).
+Peirescius,Crater,-46.40500,67.79760,61.535,4634,"Peiresc, Nicolas Claude Fabri De; French astronomer, archaeologist (1580-1637)."
+Pentland,Crater,-64.56990,11.34250,56.448,4649,Joseph Barclay; Irish geographer (1797-1873).
+Perel man,Crater,-24.05220,106.01220,48.868,4654,Yakov Isidorovich; Soviet rocketry scientist (1882-1942).
+Sarabhai,Crater,24.75390,21.00050,7.378,5320,Vikram Ambalal; Indian astrophysicist (1919-1971).
+Perrine,Crater,42.11120,-127.94530,87.414,4661,Charles Dillon; American astronomer (1867-1951).
+Perepelkin,Crater,-9.98910,128.80020,88.743,4655,Yevgenii Yakovlevich; Soviet astrophysicist (1906-1938).
+Virtanen,Crater,15.64300,176.73680,39.647,6406,Artturi Ilmari; Finnish agricultural biochemist; Nobel laureate (1895-1973).
+Perkin,Crater,47.01700,-175.72700,62.476,4660,Richard Scott; American telescope manufacturer (1906-1969).
+Petavius,Crater,-25.39140,60.77760,184.062,4668,"Petau, Denis; French chronologist, astronomer (1583-1652)."
+Pingre,Crater,-58.63780,-73.95220,88.431,4735,Alexandre Guy; French astronomer (1711-1796).
+Pikel ner,Crater,-48.36820,124.24730,40.959,4727,"Solomon Borisovich; Soviet astronomer, cosmologist (1921-1975)."
+Plana,Crater,42.25440,28.22150,42.972,4748,"Baron Giovanni Antonio Amedeo; Italian astronomer, geometrician (1781-1864)."
+Pilatre,Crater,-60.17020,-86.69510,64.367,4730,Jean-François Pilâtre de Rozier; French aeronaut (1756-1785).
+Pirquet,Crater,-20.34430,139.92540,62.143,4738,Baron Guido von; Austrian (spacecraft trajectories) astronaut (1880-1966).
+Pitatus,Crater,-29.88160,-13.52690,100.628,4740,"Pitati, Pietro; Italian astronomer, mathematician (unkn.-fl. c. 1500)."
+Pizzetti,Crater,-35.06330,119.28910,53.467,4746,Paolo; Italian geodesist (1860-1918).
+Pitiscus,Crater,-50.61120,30.56610,79.847,4741,Bartholemaeus; German mathematician (1561-1613).
+Planck,Crater,-57.27210,135.33740,319.459,4749,Max Karl Ernst; German physicist; Nobel laureate (1858-1947).
+Plato,Crater,51.61920,-9.38250,100.684,4757,Greek philosopher c.428-c.347 B.C.
+Priestley,Crater,-56.71000,108.47240,54.881,4822,Joseph; British chemist (1733-1804).
+Playfair,Crater,-23.56040,8.44520,49.885,4759,"John; Scottish mathematician, geologist (1748-1819)."
+Poynting,Crater,17.50160,-133.37550,127.548,4815,John Henry; British physicist (1852-1914).
+Prager,Crater,-3.99090,130.78150,53.896,4817,Richard; German-American astronomer (1883-1945).
+Schonfeld,Crater,44.76010,-98.00090,24.572,5391,Eduard; German astronomer (1828-1891).
+Stewart,Crater,2.15000,66.97860,13.768,5705,John Quincy; American astrophysicist (1894-1972).
+Prinz,Crater,25.48780,-44.14150,46.129,4825,Wilhelm; German-Belgian astronomer (1857-1910).
+Prandtl,Crater,-59.61930,141.54150,87.535,4818,Ludwig; German physicist (1875-1953).
+Proclus,Crater,16.08780,46.89430,26.908,4827,"Diadochos (The Successor); Greek mathematician, astronomer, philosopher (410-485)."
+Reimarus,Crater,-47.69170,60.42130,47.617,4985,"Baer, Nicolai Reymers; German mathematician (c. 1550-c. 1600)."
+Proctor,Crater,-46.42920,-5.04400,47.638,4828,Mary; American astronomer (1862-1957).
+Tralles,Crater,28.31810,52.84960,44.161,6076,Johann Georg; German physicist (1763-1822).
+Triesnecker,Crater,4.18100,3.59880,24.965,6081,Francis a Paula; Austrian astronomer (1745-1817).
+Purkyne,Crater,-1.53550,94.86060,50.295,4876,"Jan Evangelista; Czechoslovakian doctor, physiologist (1787-1869)."
+Theophrastus,Crater,17.46350,39.05700,8.030,5966,Greek philosopher and scientist (c. 372-287 B.C.).
+Steklov,Crater,-36.73130,-105.05040,36.608,5694,Vladimir Andreevich; Soviet mathematician (1864-1926).
+Pythagoras,Crater,63.68140,-62.97590,144.552,4886,"Of Samos; Greek philosopher, mathematician (unkn-fl. c. 532 B.C.)."
+Quetelet,Crater,42.65780,-135.30220,54.768,4897,"Lambert Aldophe Jacques; Belgian statistician, astronomer (1796-1874)."
+Steno,Crater,32.60690,161.77720,32.294,5696,Nicolaus; Danish doctor (1638-1686).
+Rabbi Levi,Crater,-34.78150,23.45650,82.438,4908,"Gershon, Levi Ben; French philosopher, mathematician, astronomer (1288-1344)."
+Rayet,Crater,44.65170,114.50360,27.757,4965,Georges-Antoine-Pons; French astronomer (1839-1906).
+Raimond,Crater,14.77910,-159.62940,68.366,4928,"Jean Jacques, Jr.; Dutch astronomer (1903-1961)."
+Recht,Crater,9.76130,123.99490,19.960,4974,"Albert W.; American astronomer, mathematician (1892-1962)."
+Rothmann,Crater,-30.81340,27.69810,41.667,5200,Christopher; German astronomer (unkn-1600).
+Raman,Crater,26.95870,-55.15600,10.170,4935,Chandrasekhara Venkata; Indian physicist; Nobel laureate (1888-1970).
+Ramsay,Crater,-40.02020,145.04160,61.283,4939,Sir William; British chemist; Nobel laureate (1852-1916).
+Raspletin,Crater,-22.40610,151.75100,45.519,4952,Aleksandr Andreyevich; Soviet radio engineer (1908-1967).
+Ravi,Crater,-12.50430,-1.96670,1.621,4960,Indian male name.
+Rayleigh,Crater,29.11940,89.44670,113.769,4966,"John William Strutt, Lord Rayleigh; British physicist; Nobel laureate (1842-1919)."
+Razumov,Crater,38.94980,-114.62970,75.079,4971,Vladimir V.; Soviet rocket builder (1890-1967).
+Reinhold,Crater,3.28150,-22.86250,43.285,4988,"Erasmus; German astronomer, mathematician (1511-1553)."
+Repsold,Crater,51.30720,-78.41030,108.654,4999,Johann Georg; German inventor (1770-1830).
+Resnik,Crater,-34.15020,-150.83570,22.164,5002,Judith Arlene; member of the Challenger crew (1949-1986).
+Respighi,Crater,2.86120,71.89970,17.883,5004,Lorenzo; Italian astronomer (1824-1890).
+Rhaeticus,Crater,0.03180,4.92410,44.427,5013,"Georg Joachim von Lauchen of Rhaetia; Hungarian astronomer, mathematician (1514-1576)."
+Thiel,Crater,40.17100,-134.56140,35.674,5971,Walter; German rocket builder (1910-1943).
+Ritter,Crater,1.95800,19.17130,29.525,5158,Karl; German geographer (1779-1859); Georg August Dietrich; German astrophysicist (1826-1908).
+Rheita,Crater,-37.10000,47.17080,70.811,5015,"Anton Maria Schyrle of Rhaetia; Czechoslovakian astronomer, optician (c. 1597-1660)."
+Riccioli,Crater,-2.90040,-74.41550,155.664,5022,Giovanni Battista; Italian astronomer (1598-1671).
+Riccius,Crater,-37.02500,26.42550,71.789,5023,"Augustine; Italian astronomer (fl. 1513); Ricci, Matteo; Italian mathematician, geographer (1552-1610)."
+Richardson,Crater,30.92570,99.89190,162.564,5027,Sir Owen Willans; British quantum physicist; Nobel laureate (1879-1959).
+Riedel,Crater,-48.88810,-140.04740,49.142,5029,Klaus; German rocketry scientist (1907-1944); Walter; German rocket scientist (1902-1968).
+Riemann,Crater,39.38040,87.17760,117.854,5030,Georg Friedrich Bernhard; German mathematician (1826-1866).
+Ritchey,Crater,-11.12850,8.47670,24.070,5155,"George Willis; American astronomer, optician (1864-1945)."
+Rittenhouse,Crater,-74.24820,107.06680,27.502,5157,"David; American inventor, astronomer, mathematician (1732-1796)."
+Rocco,Crater,28.90780,-45.00010,4.352,5165,Italian male name.
+Ritz,Crater,-15.37010,92.38480,53.767,5159,Walter; Swiss physicist (1878-1909).
+Robert,Crater,19.02880,27.44950,0.557,5160,English male name.
+Rosa,Crater,20.30500,-32.30370,0.817,5186,Spanish female name.
+Roberts,Crater,70.66210,-174.24550,89.373,5161,Alexander William; South African astronomer (1857-1938); Isaac; British astronomer (1829-1904).
+Robertson,Crater,21.84080,-105.36500,89.854,5162,"Howard Percy; American physicist, mathematician (1903-1961)."
+Robinson,Crater,59.06450,-46.02920,24.091,5163,"(John) Thomas Romney; Irish astronomer, physicist, meteorologist (1792-1882)."
+Rocca,Crater,-12.88770,-72.89430,84.065,5164,Giovanni Antonio; Italian mathematician (1607-1656).
+Roche,Crater,-42.36520,136.54130,152.672,5166,Édouard Albert; French astronomer (1820-1883).
+Romeo,Crater,7.52740,122.68300,7.153,5175,Italian male name.
+Rosenberger,Crater,-55.49240,43.14890,91.649,5189,"Otto August; German astronomer, mathematician (1800-1890)."
+Ross,Crater,11.66900,21.73750,24.485,5192,"James Clark; British explorer (1800-1862); Frank Elmore; American astronomer, optician (1874-1966)."
+Rosse,Crater,-17.94790,34.98100,11.426,5195,"William Parsons, Third Earl of Rosse; Irish astronomer (1800-1867)."
+Rosseland,Crater,-40.81980,130.68310,67.657,5196,Svein; Norwegian astrophysicist (1894-1985).
+Rost,Crater,-56.42370,-33.84340,46.846,5198,Johann Leonhard; German astronomer (1688-1727).
+Rowland,Crater,56.98210,-162.48290,166.117,5204,Henry Augustus; American physicist (1848-1901).
+Rumford,Crater,-28.81130,-169.80150,60.829,5220,"Benjamin Thompson, Count Rumford; British physicist (1753-1814)."
+Ruth,Crater,28.70900,-45.06420,3.083,5237,Hebrew female name.
+Runge,Crater,-2.42900,86.80600,38.982,5223,Carl David Tolme; German mathematician (1856-1927).
+Russell,Crater,26.51160,-75.54780,103.366,5235,"Henry Norris; American astronomer (1877-1957); John; British artist, selenographer (1745-1806)."
+Rutherfurd,Crater,-61.14580,-12.24680,49.982,5241,Lewis Morris; American astronomer (1816-1892).
+Rydberg,Crater,-46.43100,-96.42700,48.030,5245,Johannes Robert; Swedish physicist (1854-1919).
+Rynin,Crater,46.78410,-103.73140,77.883,5246,Nikolaj Alexsevitch; Soviet rocketry scientist (1877-1942).
+Romer,Crater,25.42580,36.40510,43.705,5254,Ole; Danish astronomer (1644-1710).
+Rontgen,Crater,32.87910,-91.42450,128.424,5255,Wilhelm Conrad; German physicist; Nobel laureate (1845-1923).
+Sabatier,Crater,13.18640,79.00720,9.603,5256,Paul; French chemist; Nobel laureate (1854-1941).
+Sabine,Crater,1.37690,20.06600,29.751,5258,"Sir Edward; Irish physicist, astronomer (1788-1883)."
+Sacrobosco,Crater,-23.75220,16.64010,97.668,5270,"John of Holywood, Johannes Sacrobuschus; British astronomer, mathematician (c. 1200-1256)."
+Saenger,Crater,4.48510,102.80240,74.569,5272,Eugen; German rocketry scientist (1905-1964).
+Saha,Crater,-1.68650,103.04070,103.341,5277,Meghnad; Indian astrophysicist (1893-1956).
+Samir,Crater,28.50440,-34.28790,1.865,5294,Arabic male name.
+Sanford,Crater,32.37690,-139.20570,55.091,5305,Roscoe Frank; American astronomer (1883-1958).
+Santbech,Crater,-20.98830,44.06020,62.243,5314,"Daniel Santbech Noviomagus; Dutch mathematician, astronomer (unkn-fl. 1561)."
+Santos Dumont,Crater,27.79480,4.75470,8.795,5315,Alberto; Brazilian aeronautical engineer (1873-1932).
+Sarton,Crater,49.12040,-121.14090,71.335,5331,George Alfred Leon; Belgian-American historian of science (1884-1956).
+Sasserides,Crater,-39.27760,-9.44440,81.739,5335,"Sasceride, Gellio; Danish astronomer, doctor (1562-1612)."
+Saunder,Crater,-4.26010,8.71790,44.385,5342,"Samuel Arthur; British mathematician, selenographer (1852-1912)."
+Saussure,Crater,-43.37760,-3.88490,54.557,5343,Horace Benedict De; Swiss geologist (1740-1799).
+Scaliger,Crater,-27.25510,109.14450,86.396,5352,Joseph Justus; French chronologist (1540-1609).
+Vitello,Crater,-30.41940,-37.55060,42.506,6412,"Witelo, Erazmus Ciokek; Polish physicist, mathematician (1210-1285)."
+Scheele,Crater,-9.44850,-37.84660,4.691,5363,Carl Wilhelm; Swedish chemist (1742-1786).
+Schaeberle,Crater,-26.32520,117.70810,56.741,5361,John Martin; American astronomer (1853-1924).
+Scheiner,Crater,-60.35320,-27.80910,110.069,5364,Christoph; German astronomer (1573-1650).
+Schiaparelli,Crater,23.37880,-58.82070,24.200,5365,Giovanni Virginio; Italian astronomer (1835-1910).
+Schiller,Crater,-51.72440,-39.78400,179.362,5369,Julius; German astronomer (unkn-fl. 1627).
+Schjellerup,Crater,69.03780,158.24470,62.823,5370,Hans Carl; Danish astronomer (1827-1887).
+Schlesinger,Crater,47.12090,-138.98070,97.276,5371,Frank; American astronomer (1871-1943).
+Schliemann,Crater,-1.99000,155.12320,77.401,5372,Heinrich; German archaeologist (1822-1890).
+Schluter,Crater,-5.93350,-83.38900,87.552,5373,Heinrich; German astronomer (1815-1844).
+Schmidt,Crater,0.95640,18.78060,11.130,5374,Johann Friedrich Julius; German astronomer (1825-1884); Bernhard Voldemar; German optician (1879-1935); Otto Yulyevich; Soviet astronomer (1891-1956).
+Schneller,Crater,41.33530,-163.72700,56.873,5376,"Schneller, Herbert; German astronomer (1901-1967)."
+Spallanzani,Crater,-46.38350,24.72770,30.860,5662,"Lazzaro; Italian natural scientist, biologist (1729-1799)."
+Schroter,Crater,2.73840,-6.98370,36.667,5382,Johann Hieronymus; German astronomer (1745-1816).
+Sinas,Crater,8.85110,31.60010,11.673,5552,Simon; Greek benefactor (1810-1876).
+Schrodinger,Crater,-74.73260,132.92520,316.388,5381,"Schrödinger, Erwin; Austrian physicist; Nobel laureate (1887-1961)."
+Toscanelli,Crater,27.95910,-47.61360,7.050,6069,"Paolo Dal Pozza; Italian doctor, cartographer (1397-1482)."
+Sommering,Crater,0.19270,-7.52630,27.965,5806,Samuel Thomas von; German doctor (1755-1830).
+Schomberger,Crater,-76.63920,24.69120,85.802,5378,"Georg; Austrian astronomer, mathematician (1597-1645)."
+Sinus Amoris,Mare,19.92030,37.28930,189.102,5559,"""Bay of Love."""
+Schorr,Crater,-19.45390,89.79620,52.093,5379,Richard; German astronomer (1867-1951).
+Schubert,Crater,2.78360,81.01430,51.945,5383,Theodor Friedrich von; Russian cartographer (1789-1865).
+Swift,Crater,19.34630,53.44480,10.065,5788,Lewis; American astronomer (1820-1913).
+Schumacher,Crater,42.42100,60.80920,61.313,5385,Heinrich Christian; German astronomer (1780-1850).
+Schwabe,Crater,65.10320,45.48080,25.471,5388,Samuel Heinrich; German astronomer (1789-1875).
+Schwarzschild,Crater,70.08020,121.56720,211.421,5389,Karl; German astronomer (1873-1916).
+Schuster,Crater,4.44330,146.42430,100.082,5387,"Sir Arthur; British mathematician, physicist (1851-1934)."
+Scobee,Crater,-31.35800,-149.64370,41.533,5392,"Francis Richard ""Dick""; member of the Challenger crew (1939-1986)."
+Secchi,Crater,2.40390,43.55850,22.135,5401,"Pietro Angelo; Italian astronomer, astrophysicist (1818-1878)."
+Scoresby,Crater,77.72980,14.13340,54.932,5394,William; British explorer (1789-1857).
+Scott,Crater,-82.35320,48.51540,107.823,5395,Robert Falcon; British explorer (1868-1912).
+Seares,Crater,73.73820,147.23380,99.502,5398,Frederick Hanley; American astronomer (1873-1964).
+Sechenov,Crater,-6.97310,-143.08870,63.798,5403,Ivan Mikhaylovich; Russian physiologist (1829-1905).
+Seeliger,Crater,-2.21550,2.99500,8.285,5405,Hugo von; German astronomer (1849-1924).
+Segers,Crater,46.99330,127.51530,17.277,5406,Carlos; Argentinean astronomer (1900-1967).
+Segner,Crater,-58.95970,-48.67520,67.841,5407,"Johann Andreas von; German physicist, mathematician (1704-1777)."
+Shahinaz,Crater,7.58030,122.42340,15.995,5451,Turkish female name.
+Seidel,Crater,-32.65430,152.47030,55.390,5410,"Philipp Ludwig von; German astronomer, mathematician (1821-1896)."
+Shatalov,Crater,24.26090,140.47750,24.046,5476,Vladimir Alexandrovich; Soviet cosmonaut (1927-Live).
+Seleucus,Crater,21.09080,-66.66080,45.014,5418,Babylonian astronomer (unkn-fl. c. 150 B.C.).
+Sherrington,Crater,-11.12810,118.00030,18.803,5485,Sir Charles Scott; British neurophysiologist; Nobel laureate (1856-1952).
+Seneca,Crater,26.71110,79.80620,47.572,5427,"Lucius Annaeus; Roman philosopher, natural scientist (4 B.C.- A.D. 65)."
+Seyfert,Crater,29.26370,114.33500,102.626,5446,Carl Keenan; American astronomer (1911-1960).
+T  Mayer,Crater,15.53700,-29.16700,33.150,5808,Johann Tobias; German astronomer (1723-1762).
+Shaler,Crater,-32.89190,-85.27050,48.473,5461,"Nathaniel Southgate; American geologist, paleontologist (1841-1906)."
+Shapley,Crater,9.35430,56.83410,24.825,5468,Harlow; American astronomer (1885-1972).
+Sharonov,Crater,12.37280,173.09950,75.122,5469,Vsevolod Vasilievich; Soviet astronomer (1901-1964).
+Sharp,Crater,45.75130,-40.21660,37.609,5471,"Abraham; British astronomer, mathematician (1651-1742)."
+Shayn,Crater,32.51580,172.41600,92.904,5479,Grigorii Abramovich; Soviet astrophysicist (1892-1956).
+Sheepshanks,Crater,59.24190,17.03860,23.671,5480,Anne; British benefactor (1789-1876).
+Shi Shen,Crater,75.78470,104.13480,46.519,5487,Shi(H) Shen; Chinese astronomer (unkn-c. 300 B.C.).
+Short,Crater,-74.53700,-7.68400,67.942,5499,"James; Scottish mathematician, optician (1710-1768)."
+McGetchin,Crater,1.35360,67.17650,0.200,16447,Thomas R.; American geologist and planetary scientist (1936-1979).
+Shirakatsi,Crater,-12.18360,128.55900,48.134,5490,Anania; Armenian geographer (620(?)-685(?)).
+Shuleykin,Crater,-27.10620,-92.67430,14.668,5506,Mikhail Vasil'evich; Soviet radio engineer (1884-1939). (Spelling changed from Shulejkin.)
+Shoemaker,Crater,-88.13700,45.91100,51.816,5494,Eugene Merle; American astrogeologist (1928-1997).
+Shternberg  Sternberg,Crater,19.37730,-116.81860,74.363,5502,Pavel Karlovich; Russian astronomer (1865-1920).
+Shuckburgh,Crater,42.64810,52.71270,37.728,5504,"Sir George; British geographer, benefactor (1751-1804)."
+Siedentopf,Crater,22.04750,135.08410,62.704,5522,Heinrich; German astronomer (1906-1963).
+Sikorsky,Crater,-65.88700,103.64620,97.668,5531,Igor Ivanovich; Russian-American aeronautical engineer (1889-1972).
+Sierpinski,Crater,-26.93490,154.80960,66.943,5523,Waclaw; Polish mathematician (1882-1969).
+Silberschlag,Crater,6.20660,12.52910,12.561,5533,Johann Esaias; German astronomer (1721-1791).
+Simpelius,Crater,-72.61250,14.74300,68.889,5543,"Sempill, Hugh; Scottish mathematician (1596-1654)."
+Sumner,Crater,37.61760,108.76210,52.869,5761,"Thomas Hubbard; American geographer, navigator (1807-1876)."
+Sundman,Crater,10.75540,-91.69330,41.038,5762,Karl Frithiof; Finnish astronomer (1873-1949).
+Sinus Asperitatis,Mare,-5.41190,27.48850,219.139,5561,"""Bay of Roughness."""
+Sinus Concordiae,Mare,10.97900,42.47230,159.027,5562,"""Bay of Harmony."""
+Sinus Fidei,Mare,17.99210,2.03790,70.699,5563,"""Bay of Trust."""
+Smoluchowski,Crater,60.22190,-96.90760,84.264,5607,Marian; Polish physicist (1872-1917).
+Snellius,Crater,-29.33320,55.70480,85.984,5609,"Snell, Willebrod van Roijen; Dutch mathematician, astronomer, optician (1580-1626)."
+Sniadecki,Crater,-22.28730,-168.84070,41.130,5610,"Jan; Polish astronomer, mathematician (1756-1830)."
+Soddy,Crater,0.44830,121.76530,40.791,5617,Frederick; British physicist; Nobel laureate (1877-1956).
+Sinus Honoris,Mare,11.71950,17.86580,111.609,5564,"""Bay of Honor."""
+Sinus Iridum,Mare,45.01010,-31.66530,249.290,5565,"""Bay of Rainbows."""
+Sirsalis,Crater,-12.49220,-60.50650,44.173,5577,"Sersale, Gerolamo; Italian astronomer (1584-1654)."
+Sisakyan,Crater,41.07380,109.12750,35.599,5578,Noraír Martirósovich; Soviet doctor and biochemist (1907-1966).
+Timocharis,Crater,26.71720,-13.10020,34.142,6012,Greek astronomer (unkn-fl. c. 280 B.C.).
+Tisserand,Crater,21.41310,48.16660,34.631,6029,Francois Felix; French astronomer (1845-1896).
+Sita,Crater,4.61330,120.70030,1.595,5582,Indian female name.
+Tiselius,Crater,6.89280,176.70310,53.750,6027,Arne Wilhelm Kaurin; Swedish biochemist; Nobel laureate (1902-1971).
+Smith,Crater,-31.78780,-151.00770,32.866,5604,Michael John; member of the Challenger crew (1945-1986).
+Sklodowska,Crater,-18.03520,96.14960,125.551,5592,"Marie (Madame Curie); Polish physicist, chemist, Nobel laureate (1867-1934)."
+Smithson,Crater,2.38230,53.63750,6.045,5605,"James; British chemist, mineralogist (1765-1829)."
+Somerville,Crater,-8.33190,64.96110,17.083,5644,"Mary Fairfax; Scottish physicist, mathematician (1780-1872)."
+Slipher,Crater,49.27900,160.26830,74.646,5599,Earl Charles; American astronomer (1883-1964); Vesto Melvin; American astronomer (1875-1969).
+Slocum,Crater,-3.15400,89.07460,12.152,5601,Frederick; American astronomer (1873-1944).
+Sommerfeld,Crater,64.82980,-161.54500,150.886,5645,Arnold Johannes Wilhelm; German physicist (1868-1951).
+Soraya,Crater,-12.86520,-1.63420,1.902,5652,Persian female name.
+Oberbeck,Crater,-83.55000,68.14000,58.000,16449,Verne R.; American planetary scientist (1936-2018).
+Sosigenes,Crater,8.70000,17.59550,16.987,5653,"Greek astronomer, chronologist (unkn-fl. 46 B.C.)."
+Spencer Jones,Crater,13.05880,165.83970,88.192,5666,Sir Harold; British astronomer (1890-1960).
+South,Crater,57.58070,-50.94150,119.036,5655,James; British astronomer (1785-1867).
+Volkov,Crater,-13.61890,131.66520,40.841,6428,"Vladislav Nikolayevich; Soviet engineer, cosmonaut (1935-1971)."
+St  John,Crater,10.07160,149.98230,66.742,5679,"Charles Edward; American solar physicist, astronomer (1857-1935)."
+Talbot,Crater,-2.47450,85.29710,12.364,5837,"William Henry Fox; British photographer, physicist, archaeologist (1800-1877)."
+Stadius,Crater,10.47580,-13.77370,68.481,5680,"Stade, Jan; Belgian astronomer, mathematician (1527-1579)."
+Stebbins,Crater,64.36270,-142.64060,129.742,5686,Joel; American astronomer (1878-1966).
+Stefan,Crater,46.33190,-108.77440,112.184,5687,Josef; Austrian physicist (1835-1893).
+Stein,Crater,6.99520,179.10680,30.722,5690,Johann Willem Jakob Antoon; Dutch astronomer (1871-1951).
+Steinheil,Crater,-48.70910,46.65620,63.279,5693,"Karl August von; German astronomer, physicist (1801-1870)."
+Sternfeld,Crater,-19.75060,-142.26730,109.802,5701,Ari Abramovich; Soviet space scientist (1905-1980).
+Stevinus,Crater,-32.49020,54.13720,71.538,5704,"Stevin, Simon; Belgian mathematician, physicist (1548-1620)."
+Stetson,Crater,-39.57930,-118.19560,63.124,5703,"Harlan True; American astronomer, geophysicist (1885-1964)."
+Theaetetus,Crater,37.01060,6.05540,24.593,5955,Greek mathematician (c. 417-369 B.C.).
+Stiborius,Crater,-34.49300,31.99080,43.757,5706,"Stoberl, Andreas; German astronomer, mathematician (1465-1515)."
+Stokes,Crater,52.36390,-88.10590,53.853,5711,"Sir George Gabriel; British mathematician, physicist (1819-1903)."
+Stoletov,Crater,44.82070,-155.50160,42.432,5713,Aleksandr Grigorievich; Russian physicist (1839-1896).
+Strabo,Crater,61.93820,54.42490,54.722,5721,Greek geographer (54 B.C.- A.D. 24).
+Turner,Crater,-1.39610,-13.24080,11.217,6144,Herbert Hall; British astronomer (1861-1930).
+Stoney,Crater,-55.57550,-156.37850,47.511,5716,George Johnstone; Irish physicist (1826-1911).
+Stratton,Crater,-5.60360,164.70210,69.763,5722,"Frederick John Marrion; British astronomer, astrophysicist (1881-1960)."
+Street,Crater,-46.57840,-10.73640,58.517,5724,Thomas; British astronomer (1621-1689).
+Struve,Crater,23.41320,-76.65230,164.338,5727,Otto Wilhelm von; German-born Russian astronomer (1819-1905); Otto; American astronomer (1897-1963); Friedrich Georg Wilhelm von; German-born Russian astronomer (1793-1864).
+Stromgren,Crater,-21.73980,-132.36770,62.175,5728,Elis; Danish astronomer (1870-1947).
+Stofler,Crater,-41.24160,5.92650,129.874,5736,"Johann; German astronomer, mathematician (1452-1531)."
+Subbotin,Crater,-29.32490,135.70520,71.663,5740,Mikhail Fedorovich; Soviet astronomer (1893-1966).
+Sverdrup,Crater,-88.32090,-153.38750,32.827,5782,Otto; Norwegian polar explorer (1855-1930).
+Swann,Crater,51.95710,112.52120,42.182,5786,William Francis Gray; Anglo-American physicist (1884-1962).
+Stormer,Crater,57.13870,146.64850,68.625,5737,"Fredrik Carl Mülertz; Norwegian mathematician and astronomer, aurora research (1874-1957)."
+Suess,Crater,4.35780,-47.71740,8.386,5746,Eduard; Austrian geologist (1831-1914).
+Sylvester,Crater,82.64920,-81.21810,59.277,5791,James Joseph; British mathematician (1814-1897).
+Szilard,Crater,33.70510,105.78320,127.224,5799,Leo; Hungarian-American physicist (1898-1964).
+Taruntius,Crater,5.50220,46.54260,57.316,5878,"Firmanus, Lucius; Roman philosopher (unkn-fl. 86 B.C.)."
+Tacitus,Crater,-16.20490,18.94950,39.806,5814,Cornelius; Roman historian (c. 55-120).
+Tacchini,Crater,5.08430,85.82450,42.577,5813,Pietro; Italian astronomer (1838-1905).
+Vitruvius,Crater,17.66270,31.27970,30.944,6414,"Vitruvius Pollio, Marcus; Roman engineer, architect (unkn-fl. c. 25 B.C.)."
+Tacquet,Crater,16.64120,19.20260,6.428,5816,Andre; Belgian mathematician (1612-1660).
+Tamm,Crater,-4.32010,146.38160,40.543,5846,"Igor Yevgenyevich; Soviet physicist, Nobel laureate (1895-1971)."
+Mons Kocher,Mons,-85.46000,-118.06000,67.000,16394,"Emil Theodor; Swiss surgeon, Nobel Prize winner 1909 (1841-1917)."
+Von Zeipel,Crater,42.19240,-141.92540,83.408,6447,Edvard Hugo; Swedish astronomer (1873-1959).
+Tannerus,Crater,-56.43760,21.92200,28.068,5856,"Tanner, Adam; Austrian mathematician (1572-1632)."
+Teisserenc,Crater,31.96290,-136.27520,62.309,5900,"de Bort, Leon-Philippe; French meteorologist (1855-1913)."
+Tempel,Crater,3.76120,11.85740,43.191,5917,Ernst Wilhelm Leberecht; German astronomer (1821-1889).
+Tereshkova,Crater,28.21070,143.84390,31.331,5926,Valentina Vladimirovna; Soviet cosmonaut (1937-Live).
+Whitaker,Crater,-84.67000,0.69000,20.000,16395,Ewen; British-American astronomer (1922-2016).
+Ten Bruggencate,Crater,-9.57650,134.66490,59.951,5919,Paul; German astronomer (1901-1961).
+Viviani,Crater,5.16220,117.15180,26.944,6419,"Vincenzo; Italian physicist, mathematician (1622-1703)."
+Tesla,Crater,38.36410,124.72510,41.149,5936,Nikola; American scientist of Serbian origin (1856-1943).
+Thales,Crater,61.73510,50.26750,30.747,5945,"Of Miletus; Greek mathematician, astronomer, philosopher (c. 636-546 B.C.)."
+Mons Cabeus,Mons,-83.67000,-36.16000,43.000,16396,Named from nearby crater Cabeus.
+Thebit,Crater,-22.01110,-4.01570,54.638,5957,Al-Sābi' al-Harrani Thābit Ibn Qurra; Iraqi astronomer (836-901).
+Theiler,Crater,13.36320,82.85000,8.279,5959,Max; South African bacteriologist; Nobel laureate (1899-1972).
+Theon Junior,Crater,-2.40940,15.79300,17.615,5962,Of Alexandria; Greek astronomer (unkn-c. 380).
+Theon Senior,Crater,-0.81430,15.41920,18.019,5963,Of Smyrna; Greek mathematician and astronomer (c. A.D. 130).
+Theophilus,Crater,-11.45240,26.28470,98.592,5965,Greek astronomer (unkn-A.D. 412).
+Mons Amundsen,Mons,-82.57000,75.71000,38.000,16397,Roald Engelbregt Gravning; Norwegian explorer (1872-1928).
+Thiessen,Crater,74.85760,-169.50410,66.391,5972,Georg Heinrich; German astronomer (1914-1961).
+Thomson,Crater,-32.31830,166.04170,117.253,5977,Sir Joseph John; British physicist; Nobel laureate (1856-1940).
+Tikhov,Crater,61.66260,172.29350,83.965,6002,Gavriil Adrianovich; Soviet astronomer (1875-1960).
+Warner,Crater,-3.98140,87.34840,34.508,6489,Worcester Reed; American inventor (1846-1929).
+Tiling,Crater,-52.85490,-133.11110,38.230,6006,Reinhold; German rocketry scientist (1890-1933).
+Timiryazev,Crater,-5.08660,-147.14670,52.155,6011,"Kliment Arkadievich; Russian botanist, physiologist (1843-1920)."
+Titius,Crater,-26.74750,100.66340,68.419,6035,Johann Daniel; German astronomer (1729-1796).
+Titov,Crater,28.55050,150.28520,29.606,6036,Gherman Stepanovich; Soviet cosmonaut (1935-2000).
+Tolansky,Crater,-9.51860,-15.98220,13.028,6049,Samuel; British physicist (1907-1973).
+Torricelli,Crater,-4.71970,28.40370,30.868,6065,Evangelista; Italian physicist (1608-1647).
+Trouvelot,Crater,49.37080,5.79470,8.503,6093,Étienne Léopold; French astronomer (1827-1895).
+Trumpler,Crater,29.32640,167.13510,76.168,6097,Robert Julius; American astronomer (1866-1956).
+Tsander  Zander,Crater,5.39350,-149.69310,159.945,6100,Friedrich Arturovich; Soviet rocketry scientist (1887-1933).
+Tseraskiy  Ceraski,Crater,-48.65990,142.63550,65.592,6104,Vitol'd Karlovich; Russian astronomer (1849-1925).
+Tsiolkovskiy,Crater,-20.37890,128.97150,184.389,6108,Konstantin E.; Soviet physicist (1857-1935).
+Tyndall,Crater,-35.20090,117.64420,20.943,6167,John; British physicist (1820-1893).
+Tsinger  Zinger,Crater,56.53630,175.71000,44.215,6107,Nikolai Iakovlevich; Russian astronomer (1842-1918).
+Tsu Chung Chi,Crater,17.16470,145.15930,28.531,6110,Chinese mathematician (430-501).
+Tycho,Crater,-43.29580,-11.21530,85.294,6163,Tycho Brahe; Danish astronomer (1546-1601).
+Ukert,Crater,7.70840,1.36600,21.707,6192,"Friedrich August; German historian, humanitarian (1780-1851)."
+Ulugh Beigh,Crater,32.66820,-81.95650,57.038,6207,"Ulugh-Beg; Mongolian astronomer, mathematician (1394-1449)."
+Urey,Crater,27.93350,87.42860,39.294,6242,Harold Clayton; American chemist; Nobel laureate (1893-1981).
+Valier,Crater,6.65480,174.26430,65.060,6286,Max; German rocketry engineer (1895-1930).
+van Albada,Crater,9.36070,64.35450,22.924,6303,Gale Bruno; Dutch astronomer (1912-1972).
+Van Biesbroeck,Crater,28.76640,-45.58720,9.081,6304,George A.; Belgian-American astronomer (1880-1974).
+Van den Bergh,Crater,30.90960,-159.20810,43.416,6306,George; Dutch astronomer (1890-1966).
+van den Bos,Crater,-5.26020,145.95370,25.183,6307,Willem Hendrik; South African astronomer (1896-1974).
+Van der Waals,Crater,-43.55640,119.98060,113.366,6308,Johannes Diderik; Dutch physicist; Nobel laureate (1837-1923).
+Van Gent,Crater,15.42170,160.27070,44.372,6311,Hendrik; Dutch astronomer (1900-1947).
+Virchow,Crater,9.87890,83.76580,18.828,6399,"Rudolph Ludwig Karl; German doctor, pathologist (1821-1902)."
+Van Maanen,Crater,36.03190,128.17760,46.425,6313,Adriaan; Dutch-American astronomer (1884-1946).
+van Rhijn,Crater,52.46680,146.36780,46.157,6314,Pieter Johannes; Dutch astronomer (1886-1960).
+Van Vleck,Crater,-1.77380,78.20150,33.481,6316,"John Monroe; American astronomer, mathematician (1833-1912)."
+Van Wijk,Crater,-62.49550,119.05650,31.060,6317,Uco; Dutch-American astronomer (1924-1966).
+van t Hoff,Crater,61.74930,-132.68220,107.300,6320,Jacobus Hendricus; Dutch chemist; Nobel laureate (1852-1911).
+Vasco da Gama,Crater,13.78070,-83.93860,93.516,6327,"Portuguese navigator, explorer (c. 1460-1524)."
+Vashakidze,Crater,43.65330,93.01370,44.993,6328,Mikheil Alekandres; Soviet astronomer (1909-1956).
+Vega,Crater,-45.40610,63.26590,73.506,6341,Georg Freiherr von; Slovenian-born German mathematician (1754-1802).
+Vernadskiy,Crater,23.11390,130.42560,91.969,6357,Vladimir Ivanovich; Soviet mineralogist (1863-1945).
+Vavilov,Crater,-0.87010,-138.77310,98.217,6336,Nikolai Ivanovich; Soviet botanist (1887-1943); Sergei Ivanovich; Soviet physicist (optics) (1891-1951).
+Vening Meinesz,Crater,-0.10200,162.50780,88.692,6348,"Felix Andries; Dutch geophysicist, geodesist (1887-1966)."
+Vendelinus,Crater,-16.45760,61.54560,141.211,6346,"Wendelin, Godefroid; Belgian astronomer (1580-1667)."
+Very,Crater,25.62280,25.34800,4.655,6363,Frank Washington; American astronomer (1852-1927).
+Vesalius,Crater,-3.23120,114.79360,64.646,6365,Andreas; Belgian doctor (1514-1564).
+Ventris,Crater,-4.77360,157.96690,100.736,6349,Michael George Francis; British decipherer of Linear B Cretan script (1922-1956).
+Vera,Crater,26.32700,-43.71280,2.266,6350,Latin female name.
+Vestine,Crater,33.87100,93.67850,97.808,6369,Ernest Harry; American geophysicist (1906-1968).
+Vetchinkin,Crater,9.76850,131.07510,94.290,6373,"Vladimir Petrovich; Soviet physicist, engineer (1888-1950)."
+Vil ev,Crater,-5.75610,144.39240,45.826,6390,Mikhail; Russian astronomer (1893-1919).
+Vogel,Crater,-15.10710,5.83070,26.305,6425,Hermann Carl; German astronomer (1841-1907).
+Vieta,Crater,-29.31060,-56.52690,87.162,6384,Francois; French mathematician (1540-1603).
+Vlacq,Crater,-53.38940,38.69020,89.208,6420,Adriaan; Dutch mathematician (c. 1600-1667).
+Volta,Crater,53.90050,-84.76560,117.147,6430,Count Allessandro Guiseppe Antonio Anastasio; Italian physicist (1745-1827).
+Volterra,Crater,56.55410,131.64320,55.096,6432,"Vito; Italian mathematician, physicist (1860-1940)."
+von Behring,Crater,-7.74960,71.72220,37.646,6436,Emil Adolf; German bacteriologist; Nobel laureate (1854-1917).
+von Bekesy,Crater,51.92300,126.73390,96.247,6438,Georg; Hungarian otological physicist; Nobel laureate (1899-1972).
+von Braun,Crater,41.04310,-78.08450,61.828,6437,"Wernher, German-American rocket pioneer (1912-1977)."
+Vaisala,Crater,25.90250,-47.89750,8.123,6463,Yrjo; Finnish astronomer (1891-1971).
+Von der Pahlen,Crater,-24.83610,-133.00940,53.886,6439,Emanuel; German astronomer (1882-1952).
+Voskresenskiy,Crater,27.90590,-88.12010,49.374,6449,Leonid A.; Soviet rocketry scientist (1913-1965).
+Von Neumann,Crater,40.28460,153.24940,74.826,6442,John; American mathematician (1903-1957).
+Walker,Crater,-25.81900,-161.92100,32.937,6475,Joseph Albert; American test pilot (1921-1966).
+Wan Hoo  Van Gu,Crater,-9.96320,-138.90620,53.279,6484,Legendary Chinese inventor.
+Waterman,Crater,-25.70210,128.17690,74.908,6495,Alan Tower; American physicist (1892-1967).
+Wargentin,Crater,-49.53130,-60.43860,84.689,6488,Pehr Wilhelm; Swedish astronomer (1717-1783).
+Watts,Crater,8.84430,46.30790,15.551,6498,Chester Burleigh; American astronomer (1889-1971).
+Wichmann,Crater,-7.53590,-38.12970,9.772,6538,Moritz Ludwig Georg; German astronomer (1821-1859).
+Watson,Crater,-62.59290,-124.04690,59.427,6496,James Craig; American astronomer (1838-1880).
+Webb,Crater,-0.98190,59.99930,21.412,6504,Thomas William; British astronomer (1806-1885).
+Watt,Crater,-49.59720,48.47730,66.543,6497,James; Scottish inventor (1736-1819).
+Weierstrass,Crater,-1.25800,77.14720,31.321,6509,Karl; German mathematician (1815-1897).
+Weber,Crater,50.06180,-123.79320,43.945,6505,Wilhelm Eduard; German physicist (1804-1891).
+Wegener,Crater,45.20550,-113.81070,95.781,6507,"Alfred Lothar; German geophysicist, meteorologist (1880-1930)."
+Weigel,Crater,-58.38500,-39.33610,34.847,6510,Erhard; German mathematician (1625-1699).
+Weinek,Crater,-27.56510,37.06140,32.010,6513,Ladislaus; Czechoslovakian astronomer (1848-1913).
+Weiss,Crater,-31.76180,-19.58730,66.555,6515,"Edmund; German astronomer, mathematician, physicist (1837-1917)."
+Werner,Crater,-28.02630,3.29270,70.591,6523,Johann; German mathematician (1468-1528).
+Wexler,Crater,-68.88430,90.71060,52.444,6527,Harry; American meteorologist (1911-1962).
+Weyl,Crater,15.96960,-120.53410,122.822,6528,Hermann; German-American mathematician (1885-1955).
+Whewell,Crater,4.16040,13.73380,13.046,6533,William; British philosopher (1794-1866).
+White,Crater,-44.79540,-159.03540,42.338,6534,Edward Higgins II; American astronaut (1930-1967).
+Widmannstatten,Crater,-6.09290,85.43350,52.882,6540,Aloys Joseph Beck Edler von; German physicist (1754-1849). (Spelling changed from Widmanstätten.)
+Wiechert,Crater,-84.03340,164.70100,40.823,6541,Emil Johann; German geophysicist (1861-1928).
+Wiener,Crater,40.90210,146.51370,113.388,6544,Norbert; American mathematician (1894-1964).
+Wildt,Crater,9.02400,75.82800,12.308,6547,Rupert; German-American astronomer (1905-1976).
+Wilhelm,Crater,-43.21270,-20.94060,100.827,6548,"Wilhelm IV, Landgrave of Hesse; German astronomer (1532-1592)."
+Wilkins,Crater,-29.58010,19.57670,59.440,6549,Hugh Percy; British selenographer (1896-1960).
+Williams,Crater,42.02030,37.30560,36.357,6551,Arthur Stanley; British astronomer (1861-1938).
+Wilsing,Crater,-20.97060,-155.05460,66.796,6555,Johannes; German astronomer (1856-1943).
+Wilson,Crater,-69.32860,-42.82560,66.573,6556,Alexander; Scottish astronomer (1714-1786); Charles Thomson Rees; Scottish physicist (1869-1959); Ralph Elmer; American astronomer (1886-1960).
+Winkler,Crater,42.22850,-178.80830,22.849,6560,Johannes; German rocketry scientist (1897-1947).
+Winlock,Crater,35.39710,-105.92410,63.929,6561,Joseph; American astronomer (1826-1875).
+Winthrop,Crater,-10.76010,-44.46000,17.251,6563,John; American astronomer (1714-1779).
+Wolf,Crater,-22.78560,-16.62580,25.745,6569,Maxmilian Franz Joseph Cornelius; German astronomer (1863-1932).
+Wollaston,Crater,30.59930,-46.97930,9.643,6570,"William Hyde; British chemist, physicist (1766-1828)."
+Woltjer,Crater,44.87170,-159.82960,44.502,6572,Jan; Dutch astronomer (1891-1946).
+Wohler,Crater,-38.25180,31.35310,28.071,6594,Friedrich; German chemist (1800-1882).
+Wright,Crater,-31.54790,-86.74340,40.165,6581,Frederick Eugene; American petrologist and astronomer (1877-1953); Thomas; British philosopher (1711-1786); William Hammond; American astronomer (1871-1959).
+Wrottesley,Crater,-23.89640,56.61930,58.383,6583,"John, Baron Wrottesley; British astronomer (1798-1867)."
+Wood,Crater,43.66210,-121.82540,84.152,6573,Robert Williams; American physicist (1868-1955).
+Zahringer,Crater,5.50990,40.21370,11.189,6772,Josef; German physicist (1929-1970).
+Wroblewski,Crater,-24.00230,152.79550,21.785,6584,Sigmund von; Polish physicist (1845-1888).
+Wurzelbauer,Crater,-34.04090,-16.05640,86.769,6590,Johann Philipp von; German astronomer (1651-1725).
+Wyld,Crater,-1.41610,98.10090,103.402,6591,James Hart; American rocketry scientist (1913-1953).
+Yerkes,Crater,14.60390,51.69750,34.937,6658,Charles Tyson; American benefactor (1837-1905).
+Xenophanes,Crater,57.48890,-82.00590,117.572,6606,Of Colophon; Greek philosopher (570(?)-478(?) B.C.).
+Xenophon,Crater,-22.79370,122.04930,25.501,6607,"Greek natural philosopher, historian (c. 430-354 B.C.)."
+Mareta,Crater,36.45000,-40.81000,0.150,16401,English female first name.
+Yablochkov,Crater,60.77580,127.57580,101.487,6623,Pavel Nikoaevich; Russian electrical engineer (1847-1894).
+Yakovkin,Crater,-54.41800,-78.92880,35.922,6626,A. A.; Soviet astronomer (1887-1974).
+Yamamoto,Crater,58.15930,161.87000,77.459,6634,Issei; Japanese astronomer (1889-1959).
+Yangel,Crater,16.95650,4.68780,7.873,6637,Mikhail Kuzmich; Soviet rocketry scientist (1911-1971).
+Young,Crater,-41.54190,50.97630,71.445,6675,"Thomas; British doctor, physicist (1773-1829)."
+Zagut,Crater,-31.94120,21.88930,78.919,6691,Abraham Ben Samuel; Spanish astronomer (c. 1450-c. 1522).
+Zach,Crater,-60.91830,5.24550,68.539,6690,"Franz Xaver, Freiherr von; Hungarian astronomer (1754-1832)."
+Zanstra,Crater,2.92990,124.68970,39.498,6700,Herman; Dutch astronomer (1894-1972).
+Zelinskiy,Crater,-28.73850,166.86380,53.952,6713,Nikolay Dimitrievich; Soviet chemist (1860-1953).
+Zeno,Crater,45.14880,72.98220,66.776,6717,Of Citium; Greek philosopher (c. 335-263 B.C.).
+Zernike,Crater,18.33790,168.40180,50.675,6724,Frits; Dutch physicist; Nobel laureate (1888-1966).
+Zhiritskiy,Crater,-24.83830,120.25910,33.355,6732,Georgii Sergeevich; Soviet rocketry scientist (1893-1966).
+Zhukovskiy,Crater,7.55190,-167.27660,82.073,6735,Nikolay Egorovich; Russian physicist (1847-1921).
+Zucchius,Crater,-61.38220,-50.64840,63.180,6757,"Zucchi, Niccolo; Italian mathematician, astronomer (1586-1670)."
+Zsigmondy,Crater,59.51510,-105.29910,66.884,6755,Richard Adolf; Austrian chemist; Nobel laureate (1865-1929).
+Zupus,Crater,-17.17830,-52.37430,35.292,6766,"Zupi, Giovanni Battista; Italian astronomer (c. 1590-1650)."
+Zwicky,Crater,-16.17460,167.64430,126.063,6770,Fritz; Swiss astrophysicist (1898-1974).
+Zollner,Crater,-7.96680,18.89930,47.694,6773,"Johann Karl Friedrich; German astrophysicist, astronomer (1834-1882)."
+Safarik,Crater,10.43900,176.70380,31.421,6942,Vojtech; Czechoslovakian astronomer (1829-1902).
+Mons Heng,Mons,42.56000,-52.12000,10.600,15989,"Named from terrestrial Mount Heng, in Hunan, China."
+Rima Toscanelli,Rima,29.18000,-47.16000,62.000,16522,"Paolo Dal Pozza; Italian doctor, cartographer (1397-1482)."
+Rima Wollaston,Rima,29.13000,-48.00000,44.000,16521,"William Hyde; British chemist, physicist (1766-1828)."
+Wargo,Crater,27.68000,-148.62000,13.900,15611,Michael J.; American planetary scientist (1951 – 2013).
+Mons Malapert,Mons,-85.98000,-1.67000,67.000,16338,"Named for nearby crater, Malapert."
+8 Homeward,Crater,-12.02490,97.09320,12.524,9340,"Crater visible in the iconic “Earthrise” colour photograph, taken aboard Apollo 8 by W. A. Anders on December 24, 1968, symbolizes the safe return to Earth of Apollo 8. The crater was previously designated Ganskiy (Hansky) M."
+Duner,Crater,44.68120,179.45550,65.071,1670,Nils Christofer; Swedish astronomer (1839-1914).
+D  Brown,Crater,-41.64790,-147.15980,16.117,14138,"David McDowell; American astronaut, Space Shuttle Columbia Mission Specialist (1956-2003)."
+M.  Anderson,Crater,-41.20830,-148.99080,16.938,14137,"Michael Phillip; American astronaut, Space Shuttle Columbia Payload Commander (1959-2003)."
+Chawla,Crater,-42.47840,-147.48520,14.245,14139,"Kalpana; American astronaut, Space Shuttle Columbia Mission Specialist (1961-2003)."
+Husband,Crater,-40.31520,-147.84300,31.260,14140,"Rick Douglas; American astronaut, Space Shuttle Columbia Commander (1957-2003)."
+McCool,Crater,-41.27790,-146.25620,20.470,14141,"William Cameron; American astronaut, Space Shuttle Columbia Pilot (1961-2003)."
+Emden,Crater,62.76240,-176.51200,114.639,1789,"Robert; Swiss astrophysicist, meteorologist (1862-1940)."
+Ramon,Crater,-41.22800,-148.07790,17.234,14142,"Ilan; Israeli astronaut, Space Shuttle Columbia Payload Specialist (1954-2003)."
+L  Clark,Crater,-43.33690,-147.69740,15.302,14143,"Laurel Blair Salton; American astronaut, Space Shuttle Columbia Mission Specialist (1961-2003)."
+Nefed ev,Crater,-81.07190,135.77230,52.936,14538,Anatoly Alexeevich; Russian astronomer (1910-1976).
+Svedberg,Crater,-81.68060,65.15050,15.340,14539,"Theodor; Swedish chemist, Nobel Prize winner 1926 (1884-1971)."
+von Baeyer,Crater,-81.80130,61.87380,13.457,14540,"Adolf Johann Friedrich Wilhelm; German chemist, Nobel Prize winner 1905 (1835-1917)."
+Larmor,Crater,31.84630,-179.67210,99.487,3282,"Sir Joseph; British mathematician, physicist (1857-1942)."
+Leeuwenhoek,Crater,-29.28340,-178.87100,124.995,3329,Antony van; Dutch microscopist (1632-1723).
+Montes Cordillera,Mons,-19.43580,-94.93100,963.501,4008,"Spanish for ""mountain chain."""
+Gena,Crater,38.27000,-35.01240,0.200,15005,Greek-derived male name Gennady in Russian diminutive form (Lunokhod-1 landing site feature).
+Igor,Crater,38.25360,-35.00630,0.100,15006,Norse male name Ingvar adopted as Russian name (Lunokhod-1 landing site feature).
+Kolya,Crater,38.31300,-34.99890,0.140,15007,"Russian male name, diminutive from Greek-derived Nicholas (Lunokhod-1 landing site feature)."
+Kostya,Crater,38.26420,-35.02030,0.130,15008,Latin-derived male name Konstantin in Russian diminutive form (Lunokhod-1 landing site feature).
+Leonid,Crater,38.31350,-35.00720,0.120,15009,Russian male name of Greek origin (Lunokhod-1 landing site feature).
+Nikolya,Crater,38.20240,-34.98400,0.120,15010,Russian diminutive form of the Greek-derived male name Nicholas (Lunokhod-1 landing site feature).
+Slava,Crater,38.22820,-35.00400,0.100,15011,"Slavic male name, diminutive from Vyacheslav (Lunokhod-1 landing site feature)."
+Aepinus,Crater,87.95820,-109.68690,16.745,14523,Franz Maria Ulrich Theodor Hoch; German-Russian astronomer (1724-1802).
+Bosch,Crater,86.81750,133.54290,19.583,14524,"Carl; German chemist, Nobel Prize winner 1931 (1874-1940)."
+Erlanger,Crater,86.98830,28.61660,10.937,14525,"Joseph; American physiologist, Nobel Prize winner 1944 (1874-1965)."
+Fibiger,Crater,86.13960,37.13300,21.097,14526,"Joahnnes Andreas Grib; Danish pathologist, Nobel Prize winner 1926 (1867-1928)."
+Gore,Crater,86.17610,-62.31120,9.410,14528,John Ellard; Irish astronomer (1845-1910).
+Grignard,Crater,84.53520,-75.83400,12.951,14529,"Victor; French chemist, Nobel Prize winner 1912 (1871-1935)."
+Haber,Crater,83.39970,-94.62760,56.787,14530,"Fritz; German-Swiss chemist, Nobel Prize winner 1918 (1868-1934)."
+Hevesy,Crater,83.08500,149.15440,49.985,14531,"Georg Karl; Hungarian chemist, Nobel Prize winner 1943 (1885-1966)."
+Haskin,Crater,81.51140,133.15890,66.566,14532,"Larry A.; American chemist, geochemist (1934-2005)."
+Kocher,Crater,-84.46710,-134.02440,24.031,14535,"Emil Theodor; Swiss surgeon, Nobel Prize winner 1909 (1841-1917)."
+Kuhn,Crater,-84.48200,-152.47790,16.614,14536,"Richard; Austrian chemist, Nobel Prize winner 1938; (1900-1967)."
+Houssay,Crater,83.11480,98.52260,31.413,14533,"Bernardo Alberto; Argentinean physiologist, Nobel Prize winner 1947 (1887-1971)."
+Ibn Bajja,Crater,-86.29640,-75.03610,11.977,14534,Spanish-Arab astronomer and philosopher (c. 1095-1138).
+Laveran,Crater,-81.79890,-159.78410,12.515,14537,"Charles Louis Alphonse; French physician, Nobel Prize winner 1907 (1845-1922)."
+Wapowski,Crater,-83.07770,53.78930,11.450,14541,"Bernard; Polish cartographer, the ""Father of Polish Cartography"" (1450-1535)."
+Braude,Crater,-81.82010,158.88020,11.278,14564,Semion Ya.; Ukranian radio astronomer (1911-2003).
+Hinshelwood,Crater,89.40920,-51.88840,13.345,14565,"Sir Cyril Norman; English chemist, Nobel Prize winner 1956 (1897-1967)."
+Whipple,Crater,89.13730,120.01920,14.530,14566,Fred Lawrence; American astronomer (1906-2004).
+Daedalus,Crater,-5.83290,179.39830,93.606,1381,Greek mythological character.
+Dante,Crater,25.35520,179.99600,53.825,1405,Alighieri; Italian poet (1265-1321).
+Leibnitz,Crater,-38.23670,179.34900,236.668,3335,"Gottfried Wilhelm; German mathematician, philosopher (1646-1716)."
+Lipskiy,Crater,-2.15180,-179.37520,91.150,3419,Yurii Naumovich; Soviet selenographer (1909-1978).
+Minnaert,Crater,-67.53650,178.56860,137.312,3914,"Marcel Gilles Jozef; Dutch astronomer, astrophysicist (1893-1970)."
+Racah,Crater,-13.50280,-179.86930,71.912,4913,Giulio; Italian-Israeli physicist (1909-1965).
+Ricco,Crater,74.91800,177.05190,65.825,5024,Annibale; Italian astronomer (1844-1911).
+Shackleton,Crater,-89.67000,129.78000,20.925,5450,Sir Ernest Henry; Irish-born British Antarctic explorer (1874-1922).
+Byrd,Crater,85.42830,10.06990,97.489,941,"Richard Edwin; American explorer, aviator, navigator (1888-1957)."
+Gioja,Crater,83.34690,1.75950,42.470,2171,Flavio; Italian inventor (unkn-fl. 1302).
+Gylden,Crater,-5.37370,0.23230,48.154,2300,Johan August Hugo; Swedish astronomer (1841-1896).
+Peary,Crater,88.62510,24.40240,78.745,4627,Robert Edwin; American explorer (1856-1920).
+Ptolemaeus,Crater,-9.16050,-1.83730,153.669,4860,"Ptolemy, Claudius; Greek astronomer, mathematician, geographer (c. 87-150)."
+Purbach,Crater,-25.51200,-2.03040,114.973,4872,"Georg von; Austrian mathematician, astronomer (1423-1461)."
+Regiomontanus,Crater,-28.27940,-1.08610,126.641,4979,"Muller, Johann; German astronomer, mathematician (1436-1476)."
+Statio Tranquillitatis,LandingSite,0.67410,23.47320,0.009,5684,"""Tranquility Base,"" Apollo 11 landing site."
+Mare Frigoris,Mare,57.59230,-0.00640,1446.406,3674,"""Sea of Cold."""
+Mare Imbrium,Mare,34.72440,-14.90860,1145.527,3678,"""Sea of Showers."""
+Walther,Crater,-33.24850,0.61560,134.227,6483,Bernard; German astronomer (1430-1504). (Spelling changed from Walter.)
+Miller,Crater,-39.37190,0.78270,61.375,3899,William Allen; British chemist (1817-1870).
+Mons Bradley,Mons,21.72760,0.38140,76.491,3975,James; British astronomer (1693-1762).
+Montes Apenninus,Mons,19.87140,0.02530,599.675,4004,Named from terrestrial Apennines.
+Nasireddin,Crater,-41.03870,0.14270,51.993,4157,Nasir-Al-Din (Mohammed Ibn Hassan); Persian astronomer (1201-1274).
+Goldschmidt,Crater,73.03670,-3.36860,115.259,2210,"Hermann; French astronomer of German origin, discoverer of asteroid (21) Lutetia (1802-1866)."
+Montes Rook,Mons,-19.48680,-94.94770,682.275,4015,Lawrence; British astronomer (1622-1666).
+La Caille,Crater,-23.67630,1.08360,67.223,3185,Nicholas-Louis De; French astronomer (1713-1762).
+Florey,Crater,87.03720,-19.74660,69.058,14527,"Howard Walter; Australian-born British pathologist, Nobel Prize winner 1945 (1898-1968)."
+Malinkin,Crater,-87.22170,75.93660,8.281,15242,"Egor Ivanovich, Russian meteorite researcher (1923-2008)."
+Tooley,Crater,-88.04000,51.31000,7.000,15938,"Craig; NASA Engineer, LRO Project Manager (1960-2017)."
+Vasya,Crater,38.19940,-34.98190,0.100,15013,Russian diminutive form of male name Vasily of Greek origin (Lunokhod-1 landing site feature).
+Albert,Crater,38.31670,-35.01230,0.100,15003,Male name of German origin (Lunokhod-1 landing site feature).
+Borya,Crater,38.28390,-35.00680,0.400,15004,Slavic male name Boris in Russian diminutive form (Lunokhod-1 landing site feature).
+Valera,Crater,38.28960,-35.01850,0.130,15012,Male name Valery of Latin origin in Russian diminutive form (Lunokhod-1 landing site feature).
+Vitya,Crater,38.26870,-35.02800,0.130,15014,Latin male name Victor in Russian diminutive form (Lunokhod-1 landing site feature).
+Hawke,Crater,-66.61000,128.65000,13.200,15723,Bernard Ray; American lunar scientist (1946-2015).
+Pierazzo,Crater,3.30480,-100.23930,9.289,15328,Elisabetta; Italian planetary scientist (1963-2011).
+Tharp,Crater,-30.59900,145.63080,13.450,15310,"Marie; Geologist and oceanographer, created first comprehensive map of the ocean floor and is credited with discovering the Mid-Atlantic Ridge (1920-2006)."
+Slater,Crater,-88.07920,111.28810,25.119,15325,"David Charles; American planetary scientist, specialist in optics and detectors (1957-2011)."
+Zi Wei,Crater,44.12180,-19.52000,0.423,15412,One of three enclosures in Chinese ancient star map.
+Tian Shi,Crater,44.09670,-19.44740,0.475,15413,One of three enclosures in Chinese ancient star map.
+Tai Wei,Crater,44.15340,-19.49280,0.482,15414,One of three enclosures in Chinese ancient star map.
+Guang Han Gong,LandingSite,44.11840,-19.51230,0.077,15415,Moon palace where Chang-E and Yutu lived in Chinese mythology; Chang’e-3 landing site.
+Guest,Crater,-19.79000,117.39000,19.790,15613,John E.; British volcanologist (1938-2012).
+Anders Earthrise,Crater,-11.72970,100.46510,40.151,11867,"Crater visible in the foreground of the iconic “Earthrise” colour photograph, taken aboard Apollo 8 by W. A. Anders on December 24, 1968, showing the Earth and part of the Moon’s surface. The crater was previously designated Pasteur T."
+Zhinyu,Crater,-45.34000,176.15000,3.800,15782,"Constellation name in the ancient Chinese star map, and the name of the fairy in the Chinese folk tale “The Cowherd and the Weaver Girl.”"
+Statio Tianhe,LandingSite,-45.45000,177.60000,0.010,15781,"Ancient Chinese name for the Milky Way, a sky river that separates Niulang and Zhinyu in the Chinese folk tale “The Cowherd and the Weaver Girl""; Chang’e-4 landing site."
+Hegu,Crater,-46.30000,177.57000,2.200,15783,"Constellation name in the ancient Chinese star map, which contains the star Altair, also known as Niulang, the cowherd who marries Zhinyu in the Chinese folk tale “The Cowherd and the Weaver Girl.”"
+Tianjin,Crater,-44.93000,178.81000,3.900,15784,Constellation name in the ancient Chinese star map; means “celestial ford” or “Galaxy’s ferry.”
+Mons Tai,Mons,-44.56000,175.83000,24.000,15785,"Named from terrestrial Mount Tai, in Shandong, China."
+Shioli,Crater,-13.32660,25.22990,0.270,15851,Japanese female first name.
+Hildegard,Crater,-51.67970,127.74460,122.000,15476,"Hildegard von Bingen; German writer, composer, mystic and visionary. In Germany she is considered the founder of the scientific study of natural history (1098- 1179)."
+Lev,Crater,12.71300,62.21380,0.060,14952,Russian male name of Hebrew origin.
+Ballet,Crater,20.17450,30.56560,0.010,15894,"Astronaut-named feature, Apollo 17 site."
+Easley,Crater,-23.69000,87.97000,9.000,15959,"Annie Jean; American computer scientist, mathematician, and rocket scientist (1933-2011)."
+Mons Latreille,Mons,18.47000,61.92000,6.400,15996,Pierre André; French entomologist (1762-1833).
+Stose,Crater,-86.38000,32.13000,16.700,16011,Anna Isabel Jonas; American geologist (1881-1974).
+Mons Mouton,Mons,-84.60000,31.00000,130.000,16070,Melba Roy; American mathematician (1929-1990).
+Xu Guangqi,Crater,43.06000,-51.93000,0.400,15995,"Chinese agronomist, astronomer, mathematician during the Ming dynasty (1562-1633)."
+Bandfield,Crater,-5.40000,90.77000,1.000,16090,Joshua; American planetary scientist (1974-2019).
+Grimaldi,Crater,-5.38000,-68.36000,235.000,2252,"Francesco Maria; Italian astronomer, physicist (1618-1663)."
+Montes Alpes,Mons,48.36000,-0.58000,334.479,4003,Named from terrestrial Alps.
+Haworth,Crater,-87.45000,-5.17000,51.423,14502,"Sir Walter Norman; English chemist, 1937 Nobel Prize winner for chemistry (1883-1950)."
+Reaumur,Crater,-2.45000,0.73000,51.254,5251,René-Antoine Ferchault de; French physicist (1683-1757).
+Mons Hua,Mons,45.71000,-52.26000,65.000,15988,"Named from terrestrial Mount Hua, in Shaanxi, China."
+Statio Tianchuan,LandingSite,43.06000,-51.92000,0.042,15994,"Chinese constellation name, which means ship sailing in the Milky Way; Chang’e-5 landing site."
+Timaeus,Crater,62.91000,-0.55000,32.808,6008,Greek astronomer (unkn-c. 400 B.C.).
+Murchison,Crater,5.07000,-0.21000,57.831,4072,Sir Roderick Impey; Scottish geologist (1792-1871).
+Oppolzer,Crater,-1.52000,-0.45000,40.866,4481,Theodor Ritter von; Austrian astronomer (1841-1886).

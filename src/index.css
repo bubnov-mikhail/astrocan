@@ -176,11 +176,62 @@ input {
 }
 
 .panel h2 {
-  margin: 0 0 8px;
+  margin: 0;
   font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 0.12em;
   color: var(--muted);
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.panel:not(.collapsed) .panel-head {
+  margin-bottom: 8px;
+}
+
+.panel-toggle {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
+.panel-toggle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.panel-chevron {
+  width: 0;
+  height: 0;
+  border-style: solid;
+  border-width: 4px 0 4px 6px;
+  border-color: transparent transparent transparent var(--muted);
+  transform: rotate(90deg);
+  flex: 0 0 auto;
+}
+
+.panel.collapsed .panel-chevron {
+  transform: rotate(0deg);
+}
+
+.panel-head .toggle {
+  align-self: center;
+  flex: 0 0 auto;
 }
 
 .grid-2 {
@@ -208,6 +259,17 @@ input[type="text"] {
   line-height: 32px;
   appearance: none;
   -webkit-appearance: none;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  appearance: none;
+  margin: 0;
 }
 
 .select {
@@ -825,6 +887,11 @@ input[type="text"] {
   box-shadow: none;
 }
 
+[data-theme="night"] .toggle:not(.on) .toggle-knob {
+  background: #3a0c0c;
+  border-color: #5a1414;
+}
+
 [data-theme="night"] .toggle.on .toggle-knob {
   background: #1a0505;
   border-color: transparent;
@@ -871,6 +938,73 @@ input[type="text"] {
   color: var(--muted);
   position: relative;
   z-index: 5;
+}
+
+.status-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.status-link {
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: var(--accent);
+  font: inherit;
+  cursor: pointer;
+}
+
+.status-link:hover {
+  text-decoration: underline;
+}
+
+.boosty-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.boosty-dialog {
+  width: min(420px, calc(100% - 32px));
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--bg-elev);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.boosty-dialog h2 {
+  margin: 0 0 8px;
+  font-size: 18px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--title);
+}
+
+.boosty-dialog p {
+  margin: 0 0 14px;
+  color: var(--muted);
+}
+
+.boosty-hide {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 13px;
+}
+
+.boosty-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .debug-anchor {
@@ -966,8 +1100,226 @@ input[type="text"] {
   margin: 0;
 }
 
+.ar-group {
+  margin-top: 10px;
+}
+
+.ar-group h3 {
+  margin: 0 0 6px;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.ar-place {
+  display: grid;
+  grid-template-columns: 74px 78px minmax(0, 1fr);
+  gap: 6px;
+}
+
+.ar-place input[type="number"],
+.ar-place input[type="text"] {
+  padding: 0 5px;
+  font-size: 12px;
+}
+
+.ar-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.ar-label-toggles {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 6px 12px;
+}
+
+.ar-label-toggles > .field,
+.ar-star-limit-row > .field {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ar-label-toggles .toggle {
+  align-self: center;
+  flex: 0 0 auto;
+}
+
+.ar-star-limit-row {
+  display: contents;
+}
+
+.ar-star-limit input[type="number"] {
+  width: 64px;
+  height: 26px;
+  padding: 0 6px;
+  line-height: 24px;
+  flex: 0 0 auto;
+}
+
+.sky-pointing {
+  margin-top: 8px;
+}
+
+.ar-label-toggles > .ar-planet-search {
+  grid-column: 1 / -1;
+  flex-direction: column;
+  align-items: stretch;
+  position: relative;
+}
+
+.ar-planet-search input::placeholder {
+  color: #4a4a4a;
+  opacity: 1;
+}
+
+.ar-planet-suggest {
+  display: flex;
+  flex-direction: column;
+  margin-top: 4px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--bg-elev);
+}
+
+.ar-planet-suggest button {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  padding: 7px 10px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ar-planet-suggest button span {
+  color: var(--muted);
+}
+
+.ar-planet-suggest button:hover {
+  background: var(--chip);
+}
+
+.swatches {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  height: 34px;
+}
+
+.swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--line);
+  padding: 0;
+  cursor: pointer;
+}
+
+.swatch.active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--bg-elev), 0 0 0 3px var(--accent);
+}
+
 .path {
   font-size: 12px;
   word-break: break-all;
   color: var(--text);
+}
+
+.lunar-card {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  right: 12px;
+  width: min(340px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  overflow: auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--bg-elev) 92%, transparent);
+  color: var(--text);
+  box-shadow: var(--shadow);
+}
+
+.lunar-card-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.lunar-card h2 {
+  margin: 0;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--title);
+}
+
+.lunar-card-head p,
+.lunar-card figcaption,
+.lunar-card-origin {
+  margin: 2px 0 0;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.lunar-card-photos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.lunar-card-photos figure {
+  margin: 0;
+}
+
+.lunar-card-photos img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 8px;
+  background: #000;
+}
+
+.lunar-card-facts {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 8px;
+  margin: 10px 0 0;
+}
+
+.lunar-card-facts dt {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.lunar-card-facts dd {
+  margin: 2px 0 0;
+  font-size: 13px;
+}
+
+.lunar-card-extract {
+  margin: 10px 0 0;
+  font-size: 12px;
+  line-height: 1.4;
+  max-height: 140px;
+  overflow: auto;
+}
+
+.lunar-card-links {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
 }
