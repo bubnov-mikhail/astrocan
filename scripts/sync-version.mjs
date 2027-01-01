@@ -17,10 +17,13 @@ function updateJson(path, mutate) {
 
 function replaceOnce(path, pattern, replacement) {
   const text = readFileSync(path, "utf8");
-  if (!pattern.test(text)) {
+  const newline = text.includes("\r\n") ? "\r\n" : "\n";
+  const normalized = text.replace(/\r\n/g, "\n");
+  if (!pattern.test(normalized)) {
     throw new Error(`Could not update version in ${path}`);
   }
-  writeFileSync(path, text.replace(pattern, replacement));
+  const updated = normalized.replace(pattern, replacement);
+  writeFileSync(path, newline === "\r\n" ? updated.replace(/\n/g, "\r\n") : updated);
 }
 
 updateJson(join(root, "package.json"), (pkg) => {
